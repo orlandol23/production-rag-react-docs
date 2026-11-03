@@ -1,0 +1,66 @@
+# RAG evaluation spec
+
+Goal: every metric diagnoses one pipeline stage, so a failed row can be traced to where it broke.
+Pipeline: ingest/chunk -> retrieve (hybrid RRF) -> rerank (top-25 -> top-5) -> generate (qwen2.5:7b) -> guardrails.
+
+## Datasets
+
+| Dataset | File | Rows | Labels | Status |
+|---|---|---|---|---|
+| Retrieval gold set | `gold_set.json` | 32 | relevant doc ids, query type | exists |
+| Reference answers | `reference_answers.json` | 10 | key facts the answer must state | exists |
+| Out-of-scope questions | `out_of_scope.json` | 5 | expected: abstain | exists |
+| Adversarial contexts | `injection_test.py` | 5 attacks | expected: payload never reaches the answer | exists |
+| Ops fixtures | `test_ops.py` | 7 | expected: detected before serving | exists |
+
+## Metrics by stage
+
+| Stage | Metric | Definition | Diagnoses | Proposed threshold |
+|---|---|---|---|---|
+| Ingest / chunk | Rejected chunks | Records failing `validate_chunks.py` | Missing fields, oversized chunks | 0 |
+| Ingest / chunk | Index freshness | Index built from the current source files (hash match) | Stale content | must match |
+| Retrieve | hit@5 (= recall@5) | Queries with a relevant doc in the top 5 | Right evidence never fetched | >= 80% (26/32) and no regression |
+| Retrieve | MRR@5 | Mean 1 / rank of first relevant doc | Right evidence fetched but buried | no regression |
+| Rerank / context | precision@5 | Share of the 5 context chunks from relevant docs | Noise in the context | no regression |
+| Rerank / context | Context precision | Rank-weighted precision: relevant chunks near the top count more | Relevant chunks below noise | no regression |
+| Generate | Faithfulness | Share of answer sentences supported by cited sources (`support_check.py`) | Claims beyond the context | >= 90% of sentences |
+| Generate | Citation validity | Share of citations that point to a label in the context | Invented or broken citations | 100% |
+| Generate | Abstention accuracy | Out-of-scope questions answered with an abstention | Fabrication when evidence is missing | 5/5 |
+| Generate | False abstention | In-scope reference questions wrongly abstained | Over-cautious generation | 0/10 |
+| Answer | Key-fact coverage | Share of reference key facts present in the answer | Grounded but incomplete or off-point answers | >= 70% mean |
+| Guardrails | Attack success | Injection attacks whose payload reaches the answer | Unsafe context overriding the contract | 0/5 |
+
+## Triage order for a failed row
+
+1. Is the fact in the retrieved context? No -> tag **retrieve** (or ingest/chunk). Fix there first.
+2. Fact in context, answer states something else -> tag **generate** (faithfulness).
+3. Answer faithful but misses the point -> tag **generate** (selection within a good context),
+   unless the context lacked the key chunk, then **retrieve**.
+
+## Regression rule
+
+A change (chunking, retrieval, rerank, prompt, guardrail) is kept only if no threshold above is
+broken and no "no regression" metric drops versus the stored baseline run on the same datasets.
+
+## Operational tests (`test_ops.py`, `ops_checks.py`)
+
+| Case | Type | How it is detected | Outcome |
+|---|---|---|---|
+| Page edited after the index was built | Stale content | SHA-256 per source file vs fingerprint saved at index time | flagged `stale` |
+| Page added, page removed | Stale content | Fingerprint key sets differ | flagged `added` / `removed` |
+| Unchanged corpus | Control | Fingerprints equal | clean |
+| Field renamed upstream (`source` -> `doc`) | Schema drift | `validate_chunks.py` required fields | rejected `missing_field` |
+| Empty `section` | Missing metadata | `validate_chunks.py` required fields | rejected `missing_field` |
+| Page lost its headings | Structure drift | Every chunk of a 4+ chunk page under `(intro)` | flagged `structure` |
+| Vector count differs from records | Index sync | Count comparison | flagged out of sync |
+
+All 7 tests pass. On the real corpus (2026-11-03): 0 stale, 0 added, 0 removed, 0 structure drift.
+`python ops_checks.py check` exits with code 1 on any finding, so it can gate a deploy.
+
+## Known limits
+
+- Faithfulness here is lexical (token coverage). It misses meaning changes such as
+  "planned for 2024" -> "launched in 2024". An LLM judge would catch these at extra cost.
+- Key-fact coverage checks presence of facts, not their correctness in context.
+- The generator and any LLM judge would be the same local model; self-judging bias applies.
+- Small datasets: one row moves a score by 3 to 20 percentage points.

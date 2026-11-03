@@ -1,0 +1,43 @@
+{
+  "classes": {
+    "identifier": "Bare API name or code token, little or no natural language",
+    "identifier_in_context": "Natural-language question built around an identifier",
+    "shared_vocabulary": "Natural language that reuses the key terms of the answering page",
+    "user_wording": "Describes a goal or symptom in the user's own words; the page uses different terms",
+    "broad_topic": "Asks about a whole area; several pages are partly relevant"
+  },
+  "labels": {
+    "q01": "user_wording",
+    "q02": "identifier_in_context",
+    "q03": "user_wording",
+    "q04": "shared_vocabulary",
+    "q05": "shared_vocabulary",
+    "q06": "identifier_in_context",
+    "q07": "user_wording",
+    "q08": "shared_vocabulary",
+    "q09": "shared_vocabulary",
+    "q10": "shared_vocabulary",
+    "q11": "shared_vocabulary",
+    "q12": "user_wording",
+    "q13": "identifier",
+    "q14": "shared_vocabulary",
+    "q15": "shared_vocabulary",
+    "q16": "user_wording",
+    "q17": "shared_vocabulary",
+    "q18": "shared_vocabulary",
+    "q19": "identifier",
+    "q20": "shared_vocabulary",
+    "q21": "broad_topic",
+    "q22": "shared_vocabulary",
+    "q23": "identifier",
+    "q24": "identifier",
+    "q25": "identifier_in_context",
+    "q26": "identifier",
+    "q27": "identifier",
+    "q28": "identifier",
+    "q29": "identifier",
+    "q30": "identifier",
+    "q31": "identifier",
+    "q32": "identifier"
+  }
+}

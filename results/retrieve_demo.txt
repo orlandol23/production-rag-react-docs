@@ -1,0 +1,26 @@
+query: 'how do I clean up an effect?' | model=all-MiniLM-L6-v2 | strategy=structure
+
+1. 0.602  you-might-not-need-an-effect::structure::001
+   section: How to remove unnecessary Effects | type: prose
+   ## How to remove unnecessary Effects {/*how-to-remove-unnecessary-effects*/}  There are two common cases in which you don't need Effects:...
+
+2. 0.514  lifecycle-of-reactive-effects::structure::005
+   section: The lifecycle of an Effect | type: prose
+   <Note>  Some Effects don't return a cleanup function at all. [More often than not,](/learn/synchronizing-with-effects#how-to-handle-the-effect-firing-twice-in-d...
+
+3. 0.506  escape-hatches::structure::046
+   section: Removing Effect dependencies | type: prose
+   </Sandpack>  Notice that you didn't start by editing the dependency list to remove the `options` dependency. That would be wrong. Instead, you changed the surro...
+
+4. 0.496  removing-effect-dependencies::structure::026
+   section: Removing unnecessary dependencies | type: prose
+   ## Removing unnecessary dependencies {/*removing-unnecessary-dependencies*/}  Every time you adjust the Effect's dependencies to reflect the code, look at the d...
+
+5. 0.493  escape-hatches::structure::002
+   section: (intro) | type: prose
+   * [How to make your Effect re-run less often](/learn/removing-effect-dependencies) * [How to share logic between components](/learn/reusing-logic-with-custom-ho...
+
+score spread top1-top5: 0.109 (flat curves often mean a vague query)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 12162.54it/s]
+EMPTY RETRIEVAL: filter source='page-that-does-not-exist' matched no chunks

@@ -1,0 +1,7 @@
+{"trace_id": "a20e3e59b0c3", "type": "request", "question": "How do I clean up an effect?"}
+{"trace_id": "a20e3e59b0c3", "type": "span", "stage": "retrieve", "status": "ok", "attrs": {"n_candidates": 25, "source_filter": null, "top_chunk_ids": ["escape-hatches::structure::012", "synchronizing-with-effects::structure::006", "synchronizing-with-effects::structure::008", "reusing-logic-with-custom-hooks::structure::124", "removing-effect-dependencies::structure::000"]}, "ms": 28.1}
+{"trace_id": "a20e3e59b0c3", "type": "span", "stage": "rerank", "status": "ok", "attrs": {"pool": 25, "top_logits": [5.05, 4.89, 3.7, 3.02, 2.13], "from_pool_ranks": [3, 14, 1, 8, 18]}, "ms": 597.0}
+{"trace_id": "a20e3e59b0c3", "type": "event", "stage": "confidence_gate", "attrs": {"top_score": 5.05, "threshold": -2.5, "decision": "continue"}}
+{"trace_id": "a20e3e59b0c3", "type": "span", "stage": "generate", "status": "ok", "attrs": {"model": "qwen2.5:7b", "attempt": 1, "n_sentences": 2, "abstained": false}, "ms": 5011.5}
+{"trace_id": "a20e3e59b0c3", "type": "span", "stage": "validate", "status": "ok", "attrs": {"passed": true, "citation_coverage": 1.0, "failing_sentences": []}, "ms": 0.3}
+{"trace_id": "a20e3e59b0c3", "type": "event", "stage": "final", "attrs": {"status": "answered", "branch": "happy_path", "notice": null, "n_sentences": 2}}

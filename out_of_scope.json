@@ -1,0 +1,7 @@
+[
+  {"query_id": "oos1", "question": "How do I write a GraphQL resolver in Apollo Server?"},
+  {"query_id": "oos2", "question": "How do I define a Kubernetes Deployment with three replicas?"},
+  {"query_id": "oos3", "question": "How do I filter records with the Django ORM?"},
+  {"query_id": "oos4", "question": "How do computed properties work in Vue?"},
+  {"query_id": "oos5", "question": "What does the Rust borrow checker prevent?"}
+]

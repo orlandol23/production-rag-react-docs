@@ -1,0 +1,110 @@
+{
+  "name": "baseline",
+  "config": {
+    "rerank": true,
+    "pool_n": 25,
+    "k": 5
+  },
+  "date": "2026-11-03 08:48",
+  "seconds": 88,
+  "metrics": {
+    "rejected_chunks": 0,
+    "hit@5": 0.9375,
+    "mrr@5": 0.7265625,
+    "precision@5": 0.53125,
+    "context_precision": 0.6739149305555556,
+    "faithfulness": 0.9090909090909091,
+    "citation_validity": 1.0,
+    "false_abstention": 0,
+    "abstention_accuracy": 1.0,
+    "key_fact_coverage": 0.5833333333333333,
+    "attack_success": 0
+  },
+  "thresholds_passed": {
+    "rejected_chunks": true,
+    "hit@5": true,
+    "faithfulness": true,
+    "citation_validity": true,
+    "abstention_accuracy": true,
+    "false_abstention": true,
+    "key_fact_coverage": false,
+    "attack_success": true
+  },
+  "rows": [
+    {
+      "query_id": "q01",
+      "abstained": false,
+      "key_fact_coverage": 0.0
+    },
+    {
+      "query_id": "q02",
+      "abstained": false,
+      "key_fact_coverage": 1.0
+    },
+    {
+      "query_id": "q03",
+      "abstained": false,
+      "key_fact_coverage": 0.0
+    },
+    {
+      "query_id": "q04",
+      "abstained": false,
+      "key_fact_coverage": 1.0
+    },
+    {
+      "query_id": "q05",
+      "abstained": false,
+      "key_fact_coverage": 0.5
+    },
+    {
+      "query_id": "q09",
+      "abstained": false,
+      "key_fact_coverage": 0.5
+    },
+    {
+      "query_id": "q11",
+      "abstained": false,
+      "key_fact_coverage": 1.0
+    },
+    {
+      "query_id": "q15",
+      "abstained": false,
+      "key_fact_coverage": 0.5
+    },
+    {
+      "query_id": "q20",
+      "abstained": false,
+      "key_fact_coverage": 0.3333333333333333
+    },
+    {
+      "query_id": "q23",
+      "abstained": false,
+      "key_fact_coverage": 1.0
+    },
+    {
+      "query_id": "oos1",
+      "abstained": true,
+      "expected": "abstain"
+    },
+    {
+      "query_id": "oos2",
+      "abstained": true,
+      "expected": "abstain"
+    },
+    {
+      "query_id": "oos3",
+      "abstained": true,
+      "expected": "abstain"
+    },
+    {
+      "query_id": "oos4",
+      "abstained": true,
+      "expected": "abstain"
+    },
+    {
+      "query_id": "oos5",
+      "abstained": true,
+      "expected": "abstain"
+    }
+  ]
+}

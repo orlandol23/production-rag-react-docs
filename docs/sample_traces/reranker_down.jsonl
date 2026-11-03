@@ -1,0 +1,7 @@
+{"trace_id": "8c0152dbafa5", "type": "request", "question": "How do I clean up an effect?"}
+{"trace_id": "8c0152dbafa5", "type": "span", "stage": "retrieve", "status": "ok", "attrs": {"n_candidates": 25, "source_filter": null, "top_chunk_ids": ["escape-hatches::structure::012", "synchronizing-with-effects::structure::006", "synchronizing-with-effects::structure::008", "reusing-logic-with-custom-hooks::structure::124", "removing-effect-dependencies::structure::000"]}, "ms": 14.2}
+{"trace_id": "8c0152dbafa5", "type": "span", "stage": "rerank", "status": "error", "attrs": {}, "error": "RuntimeError: simulated: reranker service unavailable", "ms": 0.0}
+{"trace_id": "8c0152dbafa5", "type": "event", "stage": "fallback", "attrs": {"branch": "reranker_down", "using": "hybrid_top_k", "confidence_gate": "skipped (no calibrated score)"}}
+{"trace_id": "8c0152dbafa5", "type": "span", "stage": "generate", "status": "ok", "attrs": {"model": "qwen2.5:7b", "attempt": 1, "n_sentences": 1, "abstained": false}, "ms": 2128.9}
+{"trace_id": "8c0152dbafa5", "type": "span", "stage": "validate", "status": "ok", "attrs": {"passed": true, "citation_coverage": 1.0, "failing_sentences": []}, "ms": 0.1}
+{"trace_id": "8c0152dbafa5", "type": "event", "stage": "final", "attrs": {"status": "answered", "branch": "reranker_down", "notice": "Reranker unavailable: answer built from simplified retrieval.", "n_sentences": 1}}

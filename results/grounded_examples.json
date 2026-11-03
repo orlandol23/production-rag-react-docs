@@ -1,0 +1,301 @@
+[
+  {
+    "question": "How do I clean up an effect?",
+    "abstained": false,
+    "abstain_reason": null,
+    "answer_sentences": [
+      {
+        "text": "Some Effects need to specify how to stop, undo, or clean up whatever they were doing. For example, 'connect' needs 'disconnect', 'subscribe' needs 'unsubscribe', and 'fetch' needs either 'cancel' or 'ignore'. You will learn how to do this by returning a *cleanup function*.",
+        "citations": [
+          "S1"
+        ]
+      },
+      {
+        "text": "Many Effects also 'clean up' after themselves. For example, an Effect that sets up a connection to a chat server should return a *cleanup function* that tells React how to disconnect your component from that server:",
+        "citations": [
+          "S3"
+        ]
+      }
+    ],
+    "sources": {
+      "S1": {
+        "chunk_id": "synchronizing-with-effects::structure::008",
+        "page": "synchronizing-with-effects",
+        "section": "How to write an Effect",
+        "text": "3. **Add cleanup if needed.** Some Effects need to specify how to stop, undo, or clean up whatever they were doing. For example, \"connect\" needs \"disconnect\", \"subscribe\" needs \"unsubscribe\", and \"fetch\" needs either \"cancel\" or \"ignore\". You will learn how to do this by returning a *cleanup function*."
+      },
+      "S2": {
+        "chunk_id": "synchronizing-with-effects::structure::076",
+        "page": "synchronizing-with-effects",
+        "section": "Putting it all together",
+        "text": "Now edit the input to say `abc`. If you do it fast enough, you'll see `Schedule \"ab\" log` immediately followed by `Cancel \"ab\" log` and `Schedule \"abc\" log`. **React always cleans up the previous render's Effect before the next render's Effect.** This is why even if you type into the input fast, there is at most one timeout scheduled at a time. Edit the input a few times and watch the console to get a feel for how Effects get cleaned up.\n\nType something into the input and then immediately press \"Unmount the component\". Notice how unmounting cleans up the last render's Effect. Here, it clears the last timeout before it has a chance to fire."
+      },
+      "S3": {
+        "chunk_id": "escape-hatches::structure::012",
+        "page": "escape-hatches",
+        "section": "Synchronizing with Effects",
+        "text": "</Sandpack>\n\nMany Effects also \"clean up\" after themselves. For example, an Effect that sets up a connection to a chat server should return a *cleanup function* that tells React how to disconnect your component from that server:\n\n<Sandpack>\n\n```js\nimport { useState, useEffect } from 'react';\nimport { createConnection } from './chat.js';\n\nexport default function ChatRoom() {\n  useEffect(() => {\n    const connection = createConnection();\n    connection.connect();\n    return () => connection.disconnect();\n  }, []);\n  return <h1>Welcome to the chat!</h1>;\n}\n```"
+      },
+      "S4": {
+        "chunk_id": "synchronizing-with-effects::structure::048",
+        "page": "synchronizing-with-effects",
+        "section": "How to handle the Effect firing twice in development?",
+        "text": "## How to handle the Effect firing twice in development? {/*how-to-handle-the-effect-firing-twice-in-development*/}\n\nReact intentionally remounts your components in development to find bugs like in the last example. **The right question isn't \"how to run an Effect once\", but \"how to fix my Effect so that it works after remounting\".**\n\nUsually, the answer is to implement the cleanup function.  The cleanup function should stop or undo whatever the Effect was doing. The rule of thumb is that the user shouldn't be able to distinguish between the Effect running once (as in production) and a _setup → cleanup → setup_ sequence (as you'd see in development).\n\nMost of the Effects you'll write will fit into one of the common patterns below.\n\n<Pitfall>"
+      },
+      "S5": {
+        "chunk_id": "lifecycle-of-reactive-effects::structure::009",
+        "page": "lifecycle-of-reactive-effects",
+        "section": "Why synchronization may need to happen more than once",
+        "text": "At this point, you want React to do two things:\n\n1. Stop synchronizing with the old `roomId` (disconnect from the `\"general\"` room)\n2. Start synchronizing with the new `roomId` (connect to the `\"travel\"` room)\n\n**Luckily, you've already taught React how to do both of these things!** Your Effect's body specifies how to start synchronizing, and your cleanup function specifies how to stop synchronizing. All that React needs to do now is to call them in the correct order and with the correct props and state. Let's see how exactly that happens."
+      }
+    }
+  },
+  {
+    "question": "Why does my counter only go up by one when I call setCount three times?",
+    "abstained": false,
+    "abstain_reason": null,
+    "answer_sentences": [
+      {
+        "text": "You might expect that clicking the \"+3\" button will increment the counter three times because it calls `setNumber(number + 1)` three times:",
+        "citations": [
+          "S1"
+        ]
+      }
+    ],
+    "sources": {
+      "S1": {
+        "chunk_id": "queueing-a-series-of-state-updates::structure::001",
+        "page": "queueing-a-series-of-state-updates",
+        "section": "React batches state updates",
+        "text": "## React batches state updates {/*react-batches-state-updates*/}\n\nYou might expect that clicking the \"+3\" button will increment the counter three times because it calls `setNumber(number + 1)` three times:\n\n<Sandpack>\n\n```js\nimport { useState } from 'react';\n\nexport default function Counter() {\n  const [number, setNumber] = useState(0);\n\n  return (\n    <>\n      <h1>{number}</h1>\n      <button onClick={() => {\n        setNumber(number + 1);\n        setNumber(number + 1);\n        setNumber(number + 1);\n      }}>+3</button>\n    </>\n  )\n}\n```"
+      },
+      "S2": {
+        "chunk_id": "removing-effect-dependencies::structure::024",
+        "page": "removing-effect-dependencies",
+        "section": "To change the dependencies, change the code",
+        "text": "This counter was supposed to increment every second by the amount configurable with the two buttons. However, since you \"lied\" to React that this Effect doesn't depend on anything, React forever keeps using the `onTick` function from the initial render. [During that render,](/learn/state-as-a-snapshot#rendering-takes-a-snapshot-in-time) `count` was `0` and `increment` was `1`. This is why `onTick` from that render always calls `setCount(0 + 1)` every second, and you always see `1`. Bugs like this are harder to fix when they're spread across multiple components."
+      },
+      "S3": {
+        "chunk_id": "separating-events-from-effects::structure::062",
+        "page": "separating-events-from-effects",
+        "section": "Limitations of Effect Events",
+        "text": "However, no matter how many times you click the plus button, the counter is still incremented by one every second. What's wrong with this code? Why is `increment` always equal to `1` inside the Effect's code? Find the mistake and fix it.\n\n<Hint>\n\nTo fix this code, it's enough to follow the rules.\n\n</Hint>\n\n<Sandpack>\n\n```js {expectedErrors: {'react-compiler': [14]}}\nimport { useState, useEffect } from 'react';\n\nexport default function Timer() {\n  const [count, setCount] = useState(0);\n  const [increment, setIncrement] = useState(1);"
+      },
+      "S4": {
+        "chunk_id": "queueing-a-series-of-state-updates::structure::022",
+        "page": "queueing-a-series-of-state-updates",
+        "section": "Naming conventions",
+        "text": "However, the \"Pending\" counter does not behave as intended. When you press \"Buy\", it decreases to `-1` (which should not be possible!). And if you click fast twice, both counters seem to behave unpredictably.\n\nWhy does this happen? Fix both counters.\n\n<Sandpack>\n\n```js\nimport { useState } from 'react';\n\nexport default function RequestTracker() {\n  const [pending, setPending] = useState(0);\n  const [completed, setCompleted] = useState(0);\n\n  async function handleClick() {\n    setPending(pending + 1);\n    await delay(3000);\n    setPending(pending - 1);\n    setCompleted(completed + 1);\n  }"
+      },
+      "S5": {
+        "chunk_id": "index::structure::019",
+        "page": "index",
+        "section": "Updating the screen",
+        "text": "You’ll get two things from `useState`: the current state (`count`), and the function that lets you update it (`setCount`). You can give them any names, but the convention is to write `[something, setSomething]`.\n\nThe first time the button is displayed, `count` will be `0` because you passed `0` to `useState()`. When you want to change state, call `setCount()` and pass the new value to it. Clicking this button will increment the counter:\n\n```js {5}\nfunction MyButton() {\n  const [count, setCount] = useState(0);\n\n  function handleClick() {\n    setCount(count + 1);\n  }\n\n  return (\n    <button onClick={handleClick}>\n      Clicked {count} times\n    </button>\n  );\n}\n```"
+      }
+    }
+  },
+  {
+    "question": "How do I focus a text input programmatically?",
+    "abstained": false,
+    "abstain_reason": null,
+    "answer_sentences": [
+      {
+        "text": "In this example, clicking the button will focus the input:",
+        "citations": [
+          "S1"
+        ]
+      },
+      {
+        "text": "To implement this, declare `inputRef` with the `useRef` Hook.",
+        "citations": [
+          "S3"
+        ]
+      },
+      {
+        "text": "Pass it as `<input ref={inputRef}>`. This tells React to put this `<input>`'s DOM node into `inputRef.current`.",
+        "citations": [
+          "S3"
+        ]
+      },
+      {
+        "text": "In the `handleClick` function, read the input DOM node from `inputRef.current` and call `focus()` on it with `inputRef.current.focus()`.",
+        "citations": [
+          "S3"
+        ]
+      }
+    ],
+    "sources": {
+      "S1": {
+        "chunk_id": "manipulating-the-dom-with-refs::structure::003",
+        "page": "manipulating-the-dom-with-refs",
+        "section": "Example: Focusing a text input",
+        "text": "### Example: Focusing a text input {/*example-focusing-a-text-input*/}\n\nIn this example, clicking the button will focus the input:\n\n<Sandpack>\n\n```js\nimport { useRef } from 'react';\n\nexport default function Form() {\n  const inputRef = useRef(null);\n\n  function handleClick() {\n    inputRef.current.focus();\n  }\n\n  return (\n    <>\n      <input ref={inputRef} />\n      <button onClick={handleClick}>\n        Focus the input\n      </button>\n    </>\n  );\n}\n```\n\n</Sandpack>\n\nTo implement this:"
+      },
+      "S2": {
+        "chunk_id": "synchronizing-with-effects::structure::089",
+        "page": "synchronizing-with-effects",
+        "section": "Putting it all together",
+        "text": "</Recap>\n\n<Challenges>\n\n#### Focus a field on mount {/*focus-a-field-on-mount*/}\n\nIn this example, the form renders a `<MyInput />` component.\n\nUse the input's [`focus()`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/focus) method to make `MyInput` automatically focus when it appears on the screen. There is already a commented out implementation, but it doesn't quite work. Figure out why it doesn't work, and fix it. (If you're familiar with the `autoFocus` attribute, pretend that it does not exist: we are reimplementing the same functionality from scratch.)\n\n<Sandpack>"
+      },
+      "S3": {
+        "chunk_id": "manipulating-the-dom-with-refs::structure::004",
+        "page": "manipulating-the-dom-with-refs",
+        "section": "Example: Focusing a text input",
+        "text": "</Sandpack>\n\nTo implement this:\n\n1. Declare `inputRef` with the `useRef` Hook.\n2. Pass it as `<input ref={inputRef}>`. This tells React to **put this `<input>`'s DOM node into `inputRef.current`.**\n3. In the `handleClick` function, read the input DOM node from `inputRef.current` and call [`focus()`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/focus) on it with `inputRef.current.focus()`.\n4. Pass the `handleClick` event handler to `<button>` with `onClick`."
+      },
+      "S4": {
+        "chunk_id": "synchronizing-with-effects::structure::093",
+        "page": "synchronizing-with-effects",
+        "section": "Putting it all together",
+        "text": "```css\nlabel {\n  display: block;\n  margin-top: 20px;\n  margin-bottom: 20px;\n}\n\nbody {\n  min-height: 150px;\n}\n```\n\n</Sandpack>\n\n\nTo verify that your solution works, press \"Show form\" and verify that the input receives focus (becomes highlighted and the cursor is placed inside). Press \"Hide form\" and \"Show form\" again. Verify the input is highlighted again.\n\n`MyInput` should only focus _on mount_ rather than after every render. To verify that the behavior is right, press \"Show form\" and then repeatedly press the \"Make it uppercase\" checkbox. Clicking the checkbox should _not_ focus the input above it.\n\n<Solution>"
+      },
+      "S5": {
+        "chunk_id": "synchronizing-with-effects::structure::098",
+        "page": "synchronizing-with-effects",
+        "section": "Putting it all together",
+        "text": "```css\nlabel {\n  display: block;\n  margin-top: 20px;\n  margin-bottom: 20px;\n}\n\nbody {\n  min-height: 150px;\n}\n```\n\n</Sandpack>\n\n</Solution>\n\n#### Focus a field conditionally {/*focus-a-field-conditionally*/}\n\nThis form renders two `<MyInput />` components.\n\nPress \"Show form\" and notice that the second field automatically gets focused. This is because both of the `<MyInput />` components try to focus the field inside. When you call `focus()` for two input fields in a row, the last one always \"wins\"."
+      }
+    }
+  },
+  {
+    "question": "How can I avoid passing props through many levels of components?",
+    "abstained": false,
+    "abstain_reason": null,
+    "answer_sentences": [
+      {
+        "text": "Start by [passing props.](/learn/passing-props-to-a-component) If your components are not trivial, it's not unusual to pass a dozen props down through a dozen components. It may feel like a slog, but it makes it very clear which components use which data! The person maintaining your code will be glad you've made the data flow explicit with props.",
+        "citations": [
+          "S4"
+        ]
+      },
+      {
+        "text": "If you pass some data through many layers of intermediate components that don't use that data (and only pass it further down), this often means that you forgot to extract some components along the way. For example, maybe you pass data props like `posts` to visual components that don't use them directly, like `<Layout posts={posts} />`. Instead, make `Layout` take `children` as a prop, and render `<Layout><Posts posts={posts} /></Layout>`. This reduces the number of layers between the component specifying the data and the one that needs it.",
+        "citations": [
+          "S5"
+        ]
+      }
+    ],
+    "sources": {
+      "S1": {
+        "chunk_id": "managing-state::structure::035",
+        "page": "managing-state",
+        "section": "Passing data deeply with context",
+        "text": "## Passing data deeply with context {/*passing-data-deeply-with-context*/}\n\nUsually, you will pass information from a parent component to a child component via props. But passing props can become inconvenient if you need to pass some prop through many components, or if many components need the same information. Context lets the parent component make some information available to any component in the tree below it—no matter how deep it is—without passing it explicitly through props.\n\nHere, the `Heading` component determines its heading level by \"asking\" the closest `Section` for its level. Each `Section` tracks its own level by asking the parent `Section` and adding one to it. Every `Section` provides information to all components below it without passing props--it does that through context.\n\n<Sandpack>\n\n```js\nimport Heading from './Heading.js';\nimport Section from './Section.js';"
+      },
+      "S2": {
+        "chunk_id": "passing-data-deeply-with-context::structure::001",
+        "page": "passing-data-deeply-with-context",
+        "section": "The problem with passing props",
+        "text": "## The problem with passing props {/*the-problem-with-passing-props*/}\n\n[Passing props](/learn/passing-props-to-a-component) is a great way to explicitly pipe data through your UI tree to the components that use it.\n\nBut passing props can become verbose and inconvenient when you need to pass some prop deeply through the tree, or if many components need the same prop. The nearest common ancestor could be far removed from the components that need data, and [lifting state up](/learn/sharing-state-between-components) that high can lead to a situation called \"prop drilling\".\n\n<DiagramGroup>"
+      },
+      "S3": {
+        "chunk_id": "passing-data-deeply-with-context::structure::000",
+        "page": "passing-data-deeply-with-context",
+        "section": "(intro)",
+        "text": "<Intro>\n\nUsually, you will pass information from a parent component to a child component via props. But passing props can become verbose and inconvenient if you have to pass them through many components in the middle, or if many components in your app need the same information. *Context* lets the parent component make some information available to any component in the tree below it—no matter how deep—without passing it explicitly through props.\n\n</Intro>\n\n<YouWillLearn>\n\n- What \"prop drilling\" is\n- How to replace repetitive prop passing with context\n- Common use cases for context\n- Common alternatives to context\n\n</YouWillLearn>"
+      },
+      "S4": {
+        "chunk_id": "passing-data-deeply-with-context::structure::050",
+        "page": "passing-data-deeply-with-context",
+        "section": "Before you use context",
+        "text": "1. **Start by [passing props.](/learn/passing-props-to-a-component)** If your components are not trivial, it's not unusual to pass a dozen props down through a dozen components. It may feel like a slog, but it makes it very clear which components use which data! The person maintaining your code will be glad you've made the data flow explicit with props."
+      },
+      "S5": {
+        "chunk_id": "passing-data-deeply-with-context::structure::051",
+        "page": "passing-data-deeply-with-context",
+        "section": "Before you use context",
+        "text": "2. **Extract components and [pass JSX as `children`](/learn/passing-props-to-a-component#passing-jsx-as-children) to them.** If you pass some data through many layers of intermediate components that don't use that data (and only pass it further down), this often means that you forgot to extract some components along the way. For example, maybe you pass data props like `posts` to visual components that don't use them directly, like `<Layout posts={posts} />`. Instead, make `Layout` take `children` as a prop, and render `<Layout><Posts posts={posts} /></Layout>`. This reduces the number of layers between the component specifying the data and the one that needs it."
+      }
+    }
+  },
+  {
+    "question": "What does flushSync do?",
+    "abstained": false,
+    "abstain_reason": null,
+    "answer_sentences": [
+      {
+        "text": "To fix this issue, you can force React to update ('flush') the DOM synchronously. To do this, import `flushSync` from `react-dom` and **wrap the state update** into a `flushSync` call: (S2)",
+        "citations": [
+          "S2"
+        ]
+      },
+      {
+        "text": "This will instruct React to update the DOM synchronously right after the code wrapped in `flushSync` executes. As a result, the last todo will already be in the DOM by the time you try to scroll to it: (S2)",
+        "citations": [
+          "S2"
+        ]
+      }
+    ],
+    "sources": {
+      "S1": {
+        "chunk_id": "manipulating-the-dom-with-refs::structure::047",
+        "page": "manipulating-the-dom-with-refs",
+        "section": "Best practices for DOM manipulation with refs",
+        "text": "<Hint>\n\nYou don't need to have a ref to every image for this exercise. It should be enough to have a ref to the currently active image, or to the list itself. Use `flushSync` to ensure the DOM is updated *before* you scroll.\n\n</Hint>\n\n<Sandpack>\n\n```js\nimport { useState } from 'react';"
+      },
+      "S2": {
+        "chunk_id": "manipulating-the-dom-with-refs::structure::031",
+        "page": "manipulating-the-dom-with-refs",
+        "section": "When React attaches the refs",
+        "text": "To fix this issue, you can force React to update (\"flush\") the DOM synchronously. To do this, import `flushSync` from `react-dom` and **wrap the state update** into a `flushSync` call:\n\n```js\nflushSync(() => {\n  setTodos([ ...todos, newTodo]);\n});\nlistRef.current.lastChild.scrollIntoView();\n```\n\nThis will instruct React to update the DOM synchronously right after the code wrapped in `flushSync` executes. As a result, the last todo will already be in the DOM by the time you try to scroll to it:\n\n<Sandpack>\n\n```js\nimport { useState, useRef } from 'react';\nimport { flushSync } from 'react-dom';"
+      },
+      "S3": {
+        "chunk_id": "manipulating-the-dom-with-refs::structure::027",
+        "page": "manipulating-the-dom-with-refs",
+        "section": "When React attaches the refs",
+        "text": "**Usually, you will access refs from event handlers.** If you want to do something with a ref, but there is no particular event to do it in, you might need an Effect. We will discuss Effects on the next pages.\n\n<DeepDive>\n\n#### Flushing state updates synchronously with flushSync {/*flushing-state-updates-synchronously-with-flush-sync*/}\n\nConsider code like this, which adds a new todo and scrolls the screen down to the last child of the list. Notice how, for some reason, it always scrolls to the todo that was *just before* the last added one:\n\n<Sandpack>\n\n```js\nimport { useState, useRef } from 'react';"
+      },
+      "S4": {
+        "chunk_id": "manipulating-the-dom-with-refs::structure::051",
+        "page": "manipulating-the-dom-with-refs",
+        "section": "Best practices for DOM manipulation with refs",
+        "text": "```js\n<li ref={index === i ? selectedRef : null}>\n```\n\nWhen `index === i`, meaning that the image is the selected one, the `<li>` will receive the `selectedRef`. React will make sure that `selectedRef.current` always points at the correct DOM node.\n\nNote that the `flushSync` call is necessary to force React to update the DOM before the scroll. Otherwise, `selectedRef.current` would always point at the previously selected item.\n\n<Sandpack>\n\n```js\nimport { useRef, useState } from 'react';\nimport { flushSync } from 'react-dom';\n\nexport default function CatFriends() {\n  const selectedRef = useRef(null);\n  const [index, setIndex] = useState(0);"
+      },
+      "S5": {
+        "chunk_id": "manipulating-the-dom-with-refs::structure::032",
+        "page": "manipulating-the-dom-with-refs",
+        "section": "When React attaches the refs",
+        "text": "export default function TodoList() {\n  const listRef = useRef(null);\n  const [text, setText] = useState('');\n  const [todos, setTodos] = useState(\n    initialTodos\n  );\n\n  function handleAdd() {\n    const newTodo = { id: nextId++, text: text };\n    flushSync(() => {\n      setText('');\n      setTodos([ ...todos, newTodo]);\n    });\n    listRef.current.lastChild.scrollIntoView({\n      behavior: 'smooth',\n      block: 'nearest'\n    });\n  }"
+      }
+    }
+  },
+  {
+    "question": "How do I write a GraphQL resolver in Apollo Server?",
+    "abstained": true,
+    "abstain_reason": "The provided sources do not contain any information about writing a GraphQL resolver in Apollo Server.",
+    "answer_sentences": [],
+    "sources": {
+      "S1": {
+        "chunk_id": "build-a-react-app-from-scratch::structure::013",
+        "page": "build-a-react-app-from-scratch",
+        "section": "Data Fetching",
+        "text": "If you're fetching data from most backends or REST-style APIs, we suggest using:\n\n- [TanStack Query](https://tanstack.com/query/)\n- [SWR](https://swr.vercel.app/)\n- [RTK Query](https://redux-toolkit.js.org/rtk-query/overview)\n\nIf you're fetching data from a GraphQL API, we suggest using:\n\n- [Apollo](https://www.apollographql.com/docs/react)\n- [Relay](https://relay.dev/)"
+      },
+      "S2": {
+        "chunk_id": "lifecycle-of-reactive-effects::structure::135",
+        "page": "lifecycle-of-reactive-effects",
+        "section": "What to do when you don't want to re-synchronize",
+        "text": "async function fetchPlanets() {\n  return new Promise(resolve => {\n    setTimeout(() => {\n      resolve([{\n        id: 'earth',\n        name: 'Earth'\n      }, {\n        id: 'venus',\n        name: 'Venus'\n      }, {\n        id: 'mars',\n        name: 'Mars'\n      }]);\n    }, 1000);\n  });\n}"
+      },
+      "S3": {
+        "chunk_id": "lifecycle-of-reactive-effects::structure::145",
+        "page": "lifecycle-of-reactive-effects",
+        "section": "What to do when you don't want to re-synchronize",
+        "text": "async function fetchPlanets() {\n  return new Promise(resolve => {\n    setTimeout(() => {\n      resolve([{\n        id: 'earth',\n        name: 'Earth'\n      }, {\n        id: 'venus',\n        name: 'Venus'\n      }, {\n        id: 'mars',\n        name: 'Mars'\n      }]);\n    }, 1000);\n  });\n}"
+      },
+      "S4": {
+        "chunk_id": "lifecycle-of-reactive-effects::structure::126",
+        "page": "lifecycle-of-reactive-effects",
+        "section": "What to do when you don't want to re-synchronize",
+        "text": "async function fetchPlaces(planetId) {\n  if (typeof planetId !== 'string') {\n    throw Error(\n      'fetchPlaces(planetId) expects a string argument. ' +\n      'Instead received: ' + planetId + '.'\n    );\n  }\n  return new Promise(resolve => {\n    setTimeout(() => {\n      if (planetId === 'earth') {\n        resolve([{\n          id: 'laos',\n          name: 'Laos'\n        }, {\n          id: 'spain',\n          name: 'Spain'\n        }, {\n          id: 'vietnam',\n          name: 'Vietnam'\n        }]);\n      } else if (planetId === 'venus') {\n        resolve([{\n          id: 'aurelia',\n          name: 'Aurelia'\n        }, {\n          id: 'diana-chasma',\n          name: 'Diana Chasma'\n        }, {"
+      },
+      "S5": {
+        "chunk_id": "removing-effect-dependencies::structure::001",
+        "page": "removing-effect-dependencies",
+        "section": "Dependencies should match the code",
+        "text": "## Dependencies should match the code {/*dependencies-should-match-the-code*/}\n\nWhen you write an Effect, you first specify how to [start and stop](/learn/lifecycle-of-reactive-effects#the-lifecycle-of-an-effect) whatever you want your Effect to be doing:\n\n```js {5-7}\nconst serverUrl = 'https://localhost:1234';\n\nfunction ChatRoom({ roomId }) {\n  useEffect(() => {\n    const connection = createConnection(serverUrl, roomId);\n    connection.connect();\n    return () => connection.disconnect();\n  \t// ...\n}\n```\n\nThen, if you leave the Effect dependencies empty (`[]`), the linter will suggest the correct dependencies:\n\n<Sandpack>"
+      }
+    }
+  }
+]

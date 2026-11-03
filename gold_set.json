@@ -1,0 +1,325 @@
+[
+  {
+    "query_id": "q01",
+    "type": "paraphrase",
+    "query": "How do I make a component remember a value between renders?",
+    "relevant_doc_ids": [
+      "state-a-components-memory"
+    ],
+    "rationale": "Core definition of state, without using the word state.",
+    "reviewed": true
+  },
+  {
+    "query_id": "q02",
+    "type": "exact_term",
+    "query": "useEffect cleanup function",
+    "relevant_doc_ids": [
+      "synchronizing-with-effects"
+    ],
+    "rationale": "Cleanup is introduced on the main Effects page.",
+    "reviewed": true
+  },
+  {
+    "query_id": "q03",
+    "type": "paraphrase",
+    "query": "Why does my counter only go up by one when I call setCount three times?",
+    "relevant_doc_ids": [
+      "queueing-a-series-of-state-updates",
+      "state-as-a-snapshot"
+    ],
+    "rationale": "Batching and snapshot behavior explain the bug.",
+    "reviewed": true
+  },
+  {
+    "query_id": "q04",
+    "type": "paraphrase",
+    "query": "How do I focus a text input programmatically?",
+    "relevant_doc_ids": [
+      "manipulating-the-dom-with-refs"
+    ],
+    "rationale": "Focusing an input is the classic DOM ref example.",
+    "reviewed": true
+  },
+  {
+    "query_id": "q05",
+    "type": "paraphrase",
+    "query": "How to avoid prop drilling?",
+    "relevant_doc_ids": [
+      "passing-data-deeply-with-context"
+    ],
+    "rationale": "Context is the documented answer to prop drilling.",
+    "reviewed": true
+  },
+  {
+    "query_id": "q06",
+    "type": "exact_term",
+    "query": "key prop when rendering an array",
+    "relevant_doc_ids": [
+      "rendering-lists"
+    ],
+    "rationale": "Keys are explained on the lists page.",
+    "reviewed": true
+  },
+  {
+    "query_id": "q07",
+    "type": "paraphrase",
+    "query": "Show a button only if the user is logged in",
+    "relevant_doc_ids": [
+      "conditional-rendering"
+    ],
+    "rationale": "Conditional JSX without saying conditional.",
+    "reviewed": true
+  },
+  {
+    "query_id": "q08",
+    "type": "paraphrase",
+    "query": "Copy an object before changing a nested field in state",
+    "relevant_doc_ids": [
+      "updating-objects-in-state"
+    ],
+    "rationale": "Immutable object updates, including nested ones.",
+    "reviewed": true
+  },
+  {
+    "query_id": "q09",
+    "type": "paraphrase",
+    "query": "Add an item to a list in state without mutating it",
+    "relevant_doc_ids": [
+      "updating-arrays-in-state"
+    ],
+    "rationale": "Immutable array updates.",
+    "reviewed": true
+  },
+  {
+    "query_id": "q10",
+    "type": "deep_detail",
+    "query": "My effect re-runs on every render because an object is in the dependency array",
+    "relevant_doc_ids": [
+      "removing-effect-dependencies"
+    ],
+    "rationale": "Object dependencies are a section deep in the page, tests truncation.",
+    "reviewed": true
+  },
+  {
+    "query_id": "q11",
+    "type": "paraphrase",
+    "query": "Should I compute derived data inside an effect?",
+    "relevant_doc_ids": [
+      "you-might-not-need-an-effect"
+    ],
+    "rationale": "Page argues against effects for derived values.",
+    "reviewed": true
+  },
+  {
+    "query_id": "q12",
+    "type": "paraphrase",
+    "query": "Two components need to always show the same value",
+    "relevant_doc_ids": [
+      "sharing-state-between-components"
+    ],
+    "rationale": "Lifting state up, described without the term.",
+    "reviewed": true
+  },
+  {
+    "query_id": "q13",
+    "type": "exact_term",
+    "query": "useReducer",
+    "relevant_doc_ids": [
+      "extracting-state-logic-into-a-reducer"
+    ],
+    "rationale": "Main page introducing reducers.",
+    "reviewed": true
+  },
+  {
+    "query_id": "q14",
+    "type": "paraphrase",
+    "query": "Share stateful logic between components without copying code",
+    "relevant_doc_ids": [
+      "reusing-logic-with-custom-hooks"
+    ],
+    "rationale": "Custom hooks, described without the term.",
+    "reviewed": true
+  },
+  {
+    "query_id": "q15",
+    "type": "paraphrase",
+    "query": "Store a timeout ID without causing a re-render",
+    "relevant_doc_ids": [
+      "referencing-values-with-refs"
+    ],
+    "rationale": "Refs as non-rendering storage.",
+    "reviewed": true
+  },
+  {
+    "query_id": "q16",
+    "type": "paraphrase",
+    "query": "Why does my input lose its value when I switch tabs in the UI?",
+    "relevant_doc_ids": [
+      "preserving-and-resetting-state"
+    ],
+    "rationale": "State tied to position in the tree.",
+    "reviewed": true
+  },
+  {
+    "query_id": "q17",
+    "type": "paraphrase",
+    "query": "How do I type component props with TypeScript?",
+    "relevant_doc_ids": [
+      "typescript"
+    ],
+    "rationale": "TypeScript page covers typing props.",
+    "reviewed": true
+  },
+  {
+    "query_id": "q18",
+    "type": "paraphrase",
+    "query": "Is it okay to change a variable outside the component while rendering?",
+    "relevant_doc_ids": [
+      "keeping-components-pure"
+    ],
+    "rationale": "Purity and side effects during render.",
+    "reviewed": true
+  },
+  {
+    "query_id": "q19",
+    "type": "exact_term",
+    "query": "useEffectEvent",
+    "relevant_doc_ids": [
+      "separating-events-from-effects"
+    ],
+    "rationale": "Effect Events are introduced on this page.",
+    "reviewed": true
+  },
+  {
+    "query_id": "q20",
+    "type": "paraphrase",
+    "query": "When does React actually update the DOM after a state change?",
+    "relevant_doc_ids": [
+      "render-and-commit"
+    ],
+    "rationale": "Render vs commit phases.",
+    "reviewed": true
+  },
+  {
+    "query_id": "q21",
+    "type": "ambiguous",
+    "query": "How to manage complex state across the whole app",
+    "relevant_doc_ids": [
+      "scaling-up-with-reducer-and-context",
+      "managing-state"
+    ],
+    "rationale": "Overview page and the detailed page both fit.",
+    "reviewed": true
+  },
+  {
+    "query_id": "q22",
+    "type": "paraphrase",
+    "query": "Use React in an existing website without rewriting it",
+    "relevant_doc_ids": [
+      "add-react-to-an-existing-project"
+    ],
+    "rationale": "Incremental adoption.",
+    "reviewed": true
+  },
+  {
+    "query_id": "q23",
+    "type": "exact_term",
+    "query": "flushSync",
+    "relevant_doc_ids": [
+      "manipulating-the-dom-with-refs"
+    ],
+    "rationale": "flushSync is used to update the DOM synchronously before scrolling.",
+    "reviewed": true
+  },
+  {
+    "query_id": "q24",
+    "type": "exact_term",
+    "query": "useImperativeHandle",
+    "relevant_doc_ids": [
+      "manipulating-the-dom-with-refs"
+    ],
+    "rationale": "Exposing a limited API from a ref.",
+    "reviewed": true
+  },
+  {
+    "query_id": "q25",
+    "type": "exact_term",
+    "query": "StrictMode runs my effect twice in development",
+    "relevant_doc_ids": [
+      "synchronizing-with-effects"
+    ],
+    "rationale": "Effect firing twice in development.",
+    "reviewed": true
+  },
+  {
+    "query_id": "q26",
+    "type": "exact_term",
+    "query": "useSyncExternalStore",
+    "relevant_doc_ids": [
+      "you-might-not-need-an-effect"
+    ],
+    "rationale": "Subscribing to an external store.",
+    "reviewed": true
+  },
+  {
+    "query_id": "q27",
+    "type": "exact_term",
+    "query": "useMemo",
+    "relevant_doc_ids": [
+      "you-might-not-need-an-effect"
+    ],
+    "rationale": "Caching expensive calculations.",
+    "reviewed": true
+  },
+  {
+    "query_id": "q28",
+    "type": "exact_term",
+    "query": "useImmer",
+    "relevant_doc_ids": [
+      "updating-objects-in-state",
+      "updating-arrays-in-state"
+    ],
+    "rationale": "Immer for concise immutable updates.",
+    "reviewed": true
+  },
+  {
+    "query_id": "q29",
+    "type": "exact_term",
+    "query": "createContext",
+    "relevant_doc_ids": [
+      "passing-data-deeply-with-context"
+    ],
+    "rationale": "Creating a context.",
+    "reviewed": true
+  },
+  {
+    "query_id": "q30",
+    "type": "exact_term",
+    "query": "e.stopPropagation()",
+    "relevant_doc_ids": [
+      "responding-to-events"
+    ],
+    "rationale": "Stopping event propagation.",
+    "reviewed": true
+  },
+  {
+    "query_id": "q31",
+    "type": "exact_term",
+    "query": "e.preventDefault()",
+    "relevant_doc_ids": [
+      "responding-to-events"
+    ],
+    "rationale": "Preventing default browser behavior.",
+    "reviewed": true
+  },
+  {
+    "query_id": "q32",
+    "type": "exact_term",
+    "query": "className",
+    "relevant_doc_ids": [
+      "writing-markup-with-jsx"
+    ],
+    "rationale": "JSX attribute naming in camelCase.",
+    "reviewed": true
+  }
+]
