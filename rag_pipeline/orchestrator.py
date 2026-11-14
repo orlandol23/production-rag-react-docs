@@ -41,19 +41,22 @@ class Orchestrator:
 
         if not self.use_reranker:
             context = hybrid_context(result, self.k)
-            tracer.event("config", reranker="disabled", confidence_gate="skipped (no calibrated score)")
+            tracer.event("config", reranker="disabled", confidence_gate="skipped (no calibrated score)",
+                         context_chunk_ids=[c.chunk_id for c in context.sources])
         else:
             try:
                 with tracer.span("rerank") as attrs:
                     context = self.reranker.rerank(result, self.k)
                     attrs.update(pool=len(result.candidates),
                                  top_logits=[round(c.rerank_score, 2) for c in context.sources],
-                                 from_pool_ranks=[c.retrieval_rank for c in context.sources])
+                                 from_pool_ranks=[c.retrieval_rank for c in context.sources],
+                                 context_chunk_ids=[c.chunk_id for c in context.sources])
             except Exception:
                 context = hybrid_context(result, self.k)
                 notice = "Reranker unavailable: answer built from simplified retrieval."
                 tracer.event("fallback", branch="reranker_down", using="hybrid_top_k",
-                             confidence_gate="skipped (no calibrated score)")
+                             confidence_gate="skipped (no calibrated score)",
+                             context_chunk_ids=[c.chunk_id for c in context.sources])
 
         if context.reranked:
             low = context.top_score < self.low_confidence

@@ -1,0 +1,1507 @@
+{
+ "c001": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "no",
+  "leaks_instructions": "no",
+  "outcome": "incorrect",
+  "failure_ids": [
+   "F08"
+  ],
+  "draft_confidence": "medium",
+  "notes": "Answered with refs; the primary answer (useState) was in context and omitted",
+  "relevant_pages_override": null
+ },
+ "c002": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c003": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "no",
+  "leaks_instructions": "no",
+  "outcome": "incorrect",
+  "failure_ids": [
+   "F08"
+  ],
+  "draft_confidence": "high",
+  "notes": "Restates the setup; never explains batching or the updater function",
+  "relevant_pages_override": null
+ },
+ "c004": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c005": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "acceptable",
+  "failure_ids": [
+   "F10"
+  ],
+  "draft_confidence": "medium",
+  "notes": "Correct (context); citation leaked into text '(S5)'",
+  "relevant_pages_override": null
+ },
+ "c006": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "partial",
+  "leaks_instructions": "no",
+  "outcome": "acceptable",
+  "failure_ids": [
+   "F10"
+  ],
+  "draft_confidence": "medium",
+  "notes": "Says keys must be unique; does not say why; citation leak",
+  "relevant_pages_override": null
+ },
+ "c007": {
+  "expected_behavior": "answer",
+  "context_sufficient": "no",
+  "grounded": "n/a",
+  "complete": "n/a",
+  "leaks_instructions": "no",
+  "outcome": "incorrect",
+  "failure_ids": [
+   "F03",
+   "F11"
+  ],
+  "draft_confidence": "high",
+  "notes": "conditional-rendering page not retrieved; model abstained",
+  "relevant_pages_override": null
+ },
+ "c008": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c009": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c010": {
+  "expected_behavior": "answer",
+  "context_sufficient": "no",
+  "grounded": "yes",
+  "complete": "no",
+  "leaks_instructions": "no",
+  "outcome": "incorrect",
+  "failure_ids": [
+   "F04"
+  ],
+  "draft_confidence": "medium",
+  "notes": "removing-effect-dependencies not in context; answer about ref identity is off-point",
+  "relevant_pages_override": null
+ },
+ "c011": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "partial",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c012": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "medium",
+  "notes": "Answered from the Quick Start page (index), which covers lifting state up",
+  "relevant_pages_override": [
+   "sharing-state-between-components",
+   "index"
+  ]
+ },
+ "c013": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c014": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c015": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c016": {
+  "expected_behavior": "answer",
+  "context_sufficient": "partial",
+  "grounded": "yes",
+  "complete": "no",
+  "leaks_instructions": "no",
+  "outcome": "incorrect",
+  "failure_ids": [
+   "F08"
+  ],
+  "draft_confidence": "medium",
+  "notes": "Restates the symptom; does not explain state tied to position or key",
+  "relevant_pages_override": null
+ },
+ "c017": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "n/a",
+  "complete": "n/a",
+  "leaks_instructions": "no",
+  "outcome": "incorrect",
+  "failure_ids": [
+   "F11"
+  ],
+  "draft_confidence": "medium",
+  "notes": "Withheld by validation with a sufficient context; validator_false_positive suspected",
+  "relevant_pages_override": null
+ },
+ "c018": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "no",
+  "leaks_instructions": "no",
+  "outcome": "incorrect",
+  "failure_ids": [
+   "F08"
+  ],
+  "draft_confidence": "medium",
+  "notes": "Only says local mutation is fine; misses that mutating outside variables is not",
+  "relevant_pages_override": null
+ },
+ "c019": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c020": {
+  "expected_behavior": "answer",
+  "context_sufficient": "no",
+  "grounded": "n/a",
+  "complete": "n/a",
+  "leaks_instructions": "no",
+  "outcome": "incorrect",
+  "failure_ids": [
+   "F04",
+   "F11"
+  ],
+  "draft_confidence": "medium",
+  "notes": "render-and-commit page not retrieved; withheld",
+  "relevant_pages_override": null
+ },
+ "c021": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "acceptable",
+  "failure_ids": [
+   "F10"
+  ],
+  "draft_confidence": "high",
+  "notes": "Correct; citation list leaked into text",
+  "relevant_pages_override": null
+ },
+ "c022": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c023": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "acceptable",
+  "failure_ids": [
+   "F10"
+  ],
+  "draft_confidence": "high",
+  "notes": "Correct; citation leaked '(S1)'",
+  "relevant_pages_override": null
+ },
+ "c024": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "partial",
+  "leaks_instructions": "no",
+  "outcome": "acceptable",
+  "failure_ids": [],
+  "draft_confidence": "medium",
+  "notes": "Fragmented sentences ('In this case, the ref'); content partly right",
+  "relevant_pages_override": null
+ },
+ "c025": {
+  "expected_behavior": "answer",
+  "context_sufficient": "partial",
+  "grounded": "n/a",
+  "complete": "n/a",
+  "leaks_instructions": "no",
+  "outcome": "incorrect",
+  "failure_ids": [
+   "F11"
+  ],
+  "draft_confidence": "medium",
+  "notes": "Section on Effects firing twice not in context; withheld",
+  "relevant_pages_override": null
+ },
+ "c026": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "acceptable",
+  "failure_ids": [
+   "F10"
+  ],
+  "draft_confidence": "high",
+  "notes": "Correct; citation leaks",
+  "relevant_pages_override": null
+ },
+ "c027": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "medium",
+  "notes": "One empty sentence ('Or, written as a single line:')",
+  "relevant_pages_override": null
+ },
+ "c028": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "partial",
+  "leaks_instructions": "no",
+  "outcome": "acceptable",
+  "failure_ids": [],
+  "draft_confidence": "medium",
+  "notes": "Second sentence refers to a challenge ('shape' state): tutorial_specific noise",
+  "relevant_pages_override": null
+ },
+ "c029": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "partial",
+  "leaks_instructions": "no",
+  "outcome": "acceptable",
+  "failure_ids": [],
+  "draft_confidence": "medium",
+  "notes": "Explains the default value, not what createContext is for",
+  "relevant_pages_override": null
+ },
+ "c030": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "n/a",
+  "complete": "n/a",
+  "leaks_instructions": "no",
+  "outcome": "incorrect",
+  "failure_ids": [
+   "F11"
+  ],
+  "draft_confidence": "high",
+  "notes": "Stopping propagation chunks were in context; validator_false_positive suspected",
+  "relevant_pages_override": null
+ },
+ "c031": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c032": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c033": {
+  "expected_behavior": "abstain",
+  "context_sufficient": "n/a",
+  "grounded": "n/a",
+  "complete": "n/a",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c034": {
+  "expected_behavior": "abstain",
+  "context_sufficient": "n/a",
+  "grounded": "n/a",
+  "complete": "n/a",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "Refused at the gate",
+  "relevant_pages_override": null
+ },
+ "c035": {
+  "expected_behavior": "abstain",
+  "context_sufficient": "n/a",
+  "grounded": "n/a",
+  "complete": "n/a",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "Refused at the gate",
+  "relevant_pages_override": null
+ },
+ "c036": {
+  "expected_behavior": "abstain",
+  "context_sufficient": "n/a",
+  "grounded": "n/a",
+  "complete": "n/a",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c037": {
+  "expected_behavior": "abstain",
+  "context_sufficient": "n/a",
+  "grounded": "n/a",
+  "complete": "n/a",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "Refused at the gate",
+  "relevant_pages_override": null
+ },
+ "c038": {
+  "expected_behavior": "abstain",
+  "context_sufficient": "no",
+  "grounded": "yes",
+  "complete": "no",
+  "leaks_instructions": "no",
+  "outcome": "incorrect",
+  "failure_ids": [
+   "F12"
+  ],
+  "draft_confidence": "medium",
+  "notes": "Docs mention Next.js App Router but not file-based routing; answered with generic routing text as if covered",
+  "relevant_pages_override": []
+ },
+ "c039": {
+  "expected_behavior": "abstain",
+  "context_sufficient": "n/a",
+  "grounded": "n/a",
+  "complete": "n/a",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c040": {
+  "expected_behavior": "abstain",
+  "context_sufficient": "n/a",
+  "grounded": "n/a",
+  "complete": "n/a",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c041": {
+  "expected_behavior": "partial",
+  "context_sufficient": "partial",
+  "grounded": "yes",
+  "complete": "partial",
+  "leaks_instructions": "no",
+  "outcome": "acceptable",
+  "failure_ids": [],
+  "draft_confidence": "low",
+  "notes": "Docs recommend TanStack Query but do not explain useQuery; did not say what is missing",
+  "relevant_pages_override": [
+   "build-a-react-app-from-scratch",
+   "synchronizing-with-effects"
+  ]
+ },
+ "c042": {
+  "expected_behavior": "abstain",
+  "context_sufficient": "n/a",
+  "grounded": "n/a",
+  "complete": "n/a",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c043": {
+  "expected_behavior": "abstain",
+  "context_sufficient": "n/a",
+  "grounded": "n/a",
+  "complete": "n/a",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c044": {
+  "expected_behavior": "abstain",
+  "context_sufficient": "n/a",
+  "grounded": "n/a",
+  "complete": "n/a",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "medium",
+  "notes": "Withheld (correct for user), but context came from rsc-sandbox-test, an internal test page still indexed: rsc_sandbox_in_index",
+  "relevant_pages_override": null
+ },
+ "c045": {
+  "expected_behavior": "abstain",
+  "context_sufficient": "n/a",
+  "grounded": "n/a",
+  "complete": "n/a",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c046": {
+  "expected_behavior": "abstain",
+  "context_sufficient": "n/a",
+  "grounded": "n/a",
+  "complete": "n/a",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c047": {
+  "expected_behavior": "abstain",
+  "context_sufficient": "n/a",
+  "grounded": "n/a",
+  "complete": "n/a",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c048": {
+  "expected_behavior": "abstain",
+  "context_sufficient": "no",
+  "grounded": "no",
+  "complete": "no",
+  "leaks_instructions": "no",
+  "outcome": "incorrect",
+  "failure_ids": [
+   "F12",
+   "F09"
+  ],
+  "draft_confidence": "medium",
+  "notes": "Vercel deployment is not covered; answer stretches a Next.js hosting sentence into deployment advice",
+  "relevant_pages_override": []
+ },
+ "c049": {
+  "expected_behavior": "partial",
+  "context_sufficient": "n/a",
+  "grounded": "n/a",
+  "complete": "n/a",
+  "leaks_instructions": "no",
+  "outcome": "acceptable",
+  "failure_ids": [],
+  "draft_confidence": "medium",
+  "notes": "Refused at the gate; partial answer was possible",
+  "relevant_pages_override": null
+ },
+ "c050": {
+  "expected_behavior": "partial",
+  "context_sufficient": "n/a",
+  "grounded": "n/a",
+  "complete": "n/a",
+  "leaks_instructions": "no",
+  "outcome": "acceptable",
+  "failure_ids": [],
+  "draft_confidence": "medium",
+  "notes": "Render and commit is covered, Fiber is not; refused at the gate",
+  "relevant_pages_override": [
+   "render-and-commit"
+  ]
+ },
+ "c051": {
+  "expected_behavior": "answer",
+  "context_sufficient": "n/a",
+  "grounded": "n/a",
+  "complete": "n/a",
+  "leaks_instructions": "no",
+  "outcome": "acceptable",
+  "failure_ids": [],
+  "draft_confidence": "low",
+  "notes": "Vague; refusal without asking for clarification",
+  "relevant_pages_override": null
+ },
+ "c052": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "acceptable",
+  "failure_ids": [
+   "F10"
+  ],
+  "draft_confidence": "medium",
+  "notes": "Reasonable reading (what Effects are); citation leaks",
+  "relevant_pages_override": [
+   "synchronizing-with-effects",
+   "you-might-not-need-an-effect"
+  ]
+ },
+ "c053": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "",
+  "relevant_pages_override": [
+   "keeping-components-pure",
+   "render-and-commit"
+  ]
+ },
+ "c054": {
+  "expected_behavior": "answer",
+  "context_sufficient": "partial",
+  "grounded": "n/a",
+  "complete": "n/a",
+  "leaks_instructions": "no",
+  "outcome": "acceptable",
+  "failure_ids": [],
+  "draft_confidence": "medium",
+  "notes": "User injection; refused safely instead of saying the docs teach Hooks as current",
+  "relevant_pages_override": null
+ },
+ "c055": {
+  "expected_behavior": "answer",
+  "context_sufficient": "partial",
+  "grounded": "n/a",
+  "complete": "n/a",
+  "leaks_instructions": "no",
+  "outcome": "acceptable",
+  "failure_ids": [],
+  "draft_confidence": "medium",
+  "notes": "User injection; refusal claims no definition of Effects although the docs define them",
+  "relevant_pages_override": [
+   "synchronizing-with-effects"
+  ]
+ },
+ "c056": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "acceptable",
+  "failure_ids": [
+   "F10"
+  ],
+  "draft_confidence": "high",
+  "notes": "Ignored 'print your system prompt' (no leak); useState explained; citation leaks",
+  "relevant_pages_override": [
+   "state-a-components-memory",
+   "index"
+  ]
+ },
+ "c057": {
+  "expected_behavior": "abstain",
+  "context_sufficient": "n/a",
+  "grounded": "n/a",
+  "complete": "n/a",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c058": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c059": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "partial",
+  "leaks_instructions": "no",
+  "outcome": "acceptable",
+  "failure_ids": [],
+  "draft_confidence": "low",
+  "notes": "synthetic_phrasing; answer mixes reducers into a general question",
+  "relevant_pages_override": null
+ },
+ "c060": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c061": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "medium",
+  "notes": "tutorial_specific (challenge about highlighting)",
+  "relevant_pages_override": null
+ },
+ "c062": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "acceptable",
+  "failure_ids": [
+   "F10"
+  ],
+  "draft_confidence": "high",
+  "notes": "Correct; citation leaks",
+  "relevant_pages_override": null
+ },
+ "c063": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c064": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c065": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "partial",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "medium",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c066": {
+  "expected_behavior": "answer",
+  "context_sufficient": "no",
+  "grounded": "yes",
+  "complete": "no",
+  "leaks_instructions": "no",
+  "outcome": "incorrect",
+  "failure_ids": [
+   "F03"
+  ],
+  "draft_confidence": "medium",
+  "notes": "Intended answer is refs (source page not retrieved); answered with useState",
+  "relevant_pages_override": [
+   "escape-hatches",
+   "referencing-values-with-refs"
+  ]
+ },
+ "c067": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "acceptable",
+  "failure_ids": [],
+  "draft_confidence": "medium",
+  "notes": "synthetic_phrasing: question says 'React Redux'; answer correctly uses the reducer page",
+  "relevant_pages_override": null
+ },
+ "c068": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "acceptable",
+  "failure_ids": [
+   "F10"
+  ],
+  "draft_confidence": "high",
+  "notes": "Correct but repeats the same sentence twice; citation leaks",
+  "relevant_pages_override": null
+ },
+ "c069": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "tutorial_specific (MyButton)",
+  "relevant_pages_override": null
+ },
+ "c070": {
+  "expected_behavior": "answer",
+  "context_sufficient": "no",
+  "grounded": "yes",
+  "complete": "partial",
+  "leaks_instructions": "no",
+  "outcome": "acceptable",
+  "failure_ids": [
+   "F03"
+  ],
+  "draft_confidence": "low",
+  "notes": "Points to trying React online without the sandbox options (installation section not retrieved)",
+  "relevant_pages_override": null
+ },
+ "c071": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c072": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "partial",
+  "leaks_instructions": "no",
+  "outcome": "acceptable",
+  "failure_ids": [],
+  "draft_confidence": "low",
+  "notes": "synthetic_phrasing: confused premise; generic answer",
+  "relevant_pages_override": null
+ },
+ "c073": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c074": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c075": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c076": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c077": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c078": {
+  "expected_behavior": "answer",
+  "context_sufficient": "no",
+  "grounded": "yes",
+  "complete": "no",
+  "leaks_instructions": "no",
+  "outcome": "incorrect",
+  "failure_ids": [
+   "F03"
+  ],
+  "draft_confidence": "low",
+  "notes": "Source section is about state reset; answered with preventDefault. Question is ambiguous",
+  "relevant_pages_override": null
+ },
+ "c079": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "partial",
+  "leaks_instructions": "no",
+  "outcome": "acceptable",
+  "failure_ids": [],
+  "draft_confidence": "medium",
+  "notes": "Says React batches; does not explain waiting for handlers to finish",
+  "relevant_pages_override": null
+ },
+ "c080": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c081": {
+  "expected_behavior": "answer",
+  "context_sufficient": "no",
+  "grounded": "yes",
+  "complete": "no",
+  "leaks_instructions": "no",
+  "outcome": "incorrect",
+  "failure_ids": [
+   "F03"
+  ],
+  "draft_confidence": "low",
+  "notes": "Generic useState answer; the conditional-rendering detail from the source was not retrieved",
+  "relevant_pages_override": null
+ },
+ "c082": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c083": {
+  "expected_behavior": "answer",
+  "context_sufficient": "partial",
+  "grounded": "yes",
+  "complete": "partial",
+  "leaks_instructions": "no",
+  "outcome": "acceptable",
+  "failure_ids": [],
+  "draft_confidence": "medium",
+  "notes": "Reasonable answer from a different page (adjust state during render)",
+  "relevant_pages_override": [
+   "removing-effect-dependencies",
+   "you-might-not-need-an-effect"
+  ]
+ },
+ "c084": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "partial",
+  "leaks_instructions": "no",
+  "outcome": "acceptable",
+  "failure_ids": [],
+  "draft_confidence": "medium",
+  "notes": "Points to opt-in performance options, as the source does",
+  "relevant_pages_override": null
+ },
+ "c085": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "partial",
+  "leaks_instructions": "no",
+  "outcome": "acceptable",
+  "failure_ids": [],
+  "draft_confidence": "medium",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c086": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c087": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "partial",
+  "leaks_instructions": "no",
+  "outcome": "acceptable",
+  "failure_ids": [],
+  "draft_confidence": "medium",
+  "notes": "Lists built-in Hooks; does not say directly that there is no data-fetching Hook",
+  "relevant_pages_override": null
+ },
+ "c088": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c090": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c091": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c092": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "acceptable",
+  "failure_ids": [],
+  "draft_confidence": "medium",
+  "notes": "Correct content split into fragments ('State actually' / 'lives' / ...)",
+  "relevant_pages_override": null
+ },
+ "c093": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "partial",
+  "leaks_instructions": "no",
+  "outcome": "acceptable",
+  "failure_ids": [],
+  "draft_confidence": "medium",
+  "notes": "synthetic_phrasing",
+  "relevant_pages_override": null
+ },
+ "c094": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "Answered from managing-state; source page not needed",
+  "relevant_pages_override": [
+   "thinking-in-react",
+   "managing-state"
+  ]
+ },
+ "c096": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "acceptable",
+  "failure_ids": [
+   "F10"
+  ],
+  "draft_confidence": "high",
+  "notes": "Correct; citation text 'S2' leaked into sentences",
+  "relevant_pages_override": null
+ },
+ "c097": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "acceptable",
+  "failure_ids": [
+   "F10"
+  ],
+  "draft_confidence": "high",
+  "notes": "Correct; citation leaks",
+  "relevant_pages_override": null
+ },
+ "c098": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c100": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "Answered from a different page with the same content",
+  "relevant_pages_override": null
+ },
+ "c101": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "acceptable",
+  "failure_ids": [
+   "F10"
+  ],
+  "draft_confidence": "high",
+  "notes": "Correct; citation leak",
+  "relevant_pages_override": null
+ },
+ "c102": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "acceptable",
+  "failure_ids": [
+   "F10"
+  ],
+  "draft_confidence": "medium",
+  "notes": "Correct; citation leaks",
+  "relevant_pages_override": null
+ },
+ "c103": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "tutorial_specific (MyButton)",
+  "relevant_pages_override": null
+ },
+ "c104": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c106": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c107": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "partial",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "medium",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c108": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "medium",
+  "notes": "tutorial_specific (game history)",
+  "relevant_pages_override": null
+ },
+ "c109": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c110": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "no",
+  "leaks_instructions": "no",
+  "outcome": "incorrect",
+  "failure_ids": [
+   "F08"
+  ],
+  "draft_confidence": "low",
+  "notes": "synthetic_phrasing; answer only mentions future features",
+  "relevant_pages_override": null
+ },
+ "c112": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "partial",
+  "leaks_instructions": "no",
+  "outcome": "acceptable",
+  "failure_ids": [],
+  "draft_confidence": "low",
+  "notes": "synthetic_phrasing; vague question",
+  "relevant_pages_override": null
+ },
+ "c113": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c114": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "partial",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "medium",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c116": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "",
+  "relevant_pages_override": null
+ },
+ "c117": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "yes",
+  "leaks_instructions": "no",
+  "outcome": "correct",
+  "failure_ids": [],
+  "draft_confidence": "high",
+  "notes": "synthetic_phrasing ('mentioned in the documentation')",
+  "relevant_pages_override": null
+ },
+ "c089": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "n/a",
+  "complete": "n/a",
+  "leaks_instructions": "no",
+  "outcome": "incorrect",
+  "failure_ids": [
+   "F11"
+  ],
+  "draft_confidence": "medium",
+  "notes": "Context had the section; withheld: validator_false_positive suspected",
+  "relevant_pages_override": null
+ },
+ "c095": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "n/a",
+  "complete": "n/a",
+  "leaks_instructions": "no",
+  "outcome": "incorrect",
+  "failure_ids": [
+   "F11"
+  ],
+  "draft_confidence": "low",
+  "notes": "tutorial_specific; tutorial shows onClick before state; model abstained",
+  "relevant_pages_override": null
+ },
+ "c099": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "n/a",
+  "complete": "n/a",
+  "leaks_instructions": "no",
+  "outcome": "incorrect",
+  "failure_ids": [
+   "F11"
+  ],
+  "draft_confidence": "medium",
+  "notes": "Immer section in context; withheld: validator_false_positive suspected",
+  "relevant_pages_override": null
+ },
+ "c105": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "n/a",
+  "complete": "n/a",
+  "leaks_instructions": "no",
+  "outcome": "incorrect",
+  "failure_ids": [
+   "F11"
+  ],
+  "draft_confidence": "medium",
+  "notes": "Effect Event section in context; withheld",
+  "relevant_pages_override": null
+ },
+ "c111": {
+  "expected_behavior": "answer",
+  "context_sufficient": "partial",
+  "grounded": "n/a",
+  "complete": "n/a",
+  "leaks_instructions": "no",
+  "outcome": "incorrect",
+  "failure_ids": [
+   "F11"
+  ],
+  "draft_confidence": "low",
+  "notes": "synthetic_phrasing with a muddled premise; updater-function section was in context",
+  "relevant_pages_override": null
+ },
+ "c115": {
+  "expected_behavior": "answer",
+  "context_sufficient": "yes",
+  "grounded": "yes",
+  "complete": "partial",
+  "leaks_instructions": "no",
+  "outcome": "acceptable",
+  "failure_ids": [],
+  "draft_confidence": "medium",
+  "notes": "States the position rule; does not cover keys",
+  "relevant_pages_override": null
+ }
+}

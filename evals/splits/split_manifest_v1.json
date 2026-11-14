@@ -1,0 +1,1624 @@
+{
+  "version": "v1",
+  "pool": "evals/pool/candidates_v1.jsonl",
+  "n_items": 117,
+  "split_sizes": {
+    "dev": 67,
+    "calibration": 20,
+    "holdout": 30
+  },
+  "by_origin": {
+    "dev": {
+      "human_reviewed": 28,
+      "handwritten_negative": 13,
+      "llm_generated": 26
+    },
+    "calibration": {
+      "human_reviewed": 9,
+      "handwritten_negative": 1,
+      "llm_generated": 10
+    },
+    "holdout": {
+      "handwritten_negative": 6,
+      "llm_generated": 24
+    }
+  },
+  "by_pipeline_path": {
+    "dev": {
+      "happy_path": 47,
+      "model_abstained": 8,
+      "unsupported_after_retry": 6,
+      "recovered_after_retry": 1,
+      "low_confidence": 5
+    },
+    "calibration": {
+      "happy_path": 13,
+      "unsupported_after_retry": 2,
+      "model_abstained": 3,
+      "low_confidence": 1,
+      "recovered_after_retry": 1
+    },
+    "holdout": {
+      "happy_path": 25,
+      "low_confidence": 2,
+      "model_abstained": 2,
+      "recovered_after_retry": 1
+    }
+  },
+  "by_answerability": {
+    "dev": {
+      "in_scope": 55,
+      "out_of_scope_far": 2,
+      "out_of_scope_adjacent": 10
+    },
+    "calibration": {
+      "in_scope": 16,
+      "out_of_scope_far": 3,
+      "out_of_scope_adjacent": 1
+    },
+    "holdout": {
+      "out_of_scope_adjacent": 3,
+      "in_scope": 27
+    }
+  },
+  "tuning_pages": [
+    "add-react-to-an-existing-project",
+    "conditional-rendering",
+    "extracting-state-logic-into-a-reducer",
+    "keeping-components-pure",
+    "managing-state",
+    "manipulating-the-dom-with-refs",
+    "passing-data-deeply-with-context",
+    "preserving-and-resetting-state",
+    "queueing-a-series-of-state-updates",
+    "referencing-values-with-refs",
+    "removing-effect-dependencies",
+    "render-and-commit",
+    "rendering-lists",
+    "responding-to-events",
+    "reusing-logic-with-custom-hooks",
+    "scaling-up-with-reducer-and-context",
+    "separating-events-from-effects",
+    "sharing-state-between-components",
+    "state-a-components-memory",
+    "state-as-a-snapshot",
+    "synchronizing-with-effects",
+    "typescript",
+    "updating-arrays-in-state",
+    "updating-objects-in-state",
+    "writing-markup-with-jsx",
+    "you-might-not-need-an-effect"
+  ],
+  "cross_split_near_duplicates": [],
+  "leakage_risks": [
+    "Gold and out-of-scope questions tuned the system (hybrid weights, -2.5 threshold, eval thresholds): kept out of holdout.",
+    "Holdout pages are disjoint from tuning pages, so holdout under-represents the most-studied pages.",
+    "LLM-generated questions were written from the section text: high word overlap favors lexical retrieval.",
+    "The same model (qwen2.5:7b) wrote the LLM-generated questions and the answers: possible self-consistency bias.",
+    "Handwritten negatives were written by the same people who designed the system.",
+    "Labels are AI-drafted and human-reviewed; correction rate is reported in the dataset README."
+  ],
+  "items": [
+    {
+      "candidate_id": "c001",
+      "split": "dev",
+      "group": "page:state-a-components-memory",
+      "origin": "human_reviewed",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": true,
+        "page_in_tuning_set": true,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c002",
+      "split": "dev",
+      "group": "page:synchronizing-with-effects",
+      "origin": "human_reviewed",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": true,
+        "page_in_tuning_set": true,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c003",
+      "split": "calibration",
+      "group": "page:queueing-a-series-of-state-updates",
+      "origin": "human_reviewed",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": true,
+        "page_in_tuning_set": true,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c004",
+      "split": "dev",
+      "group": "page:manipulating-the-dom-with-refs",
+      "origin": "human_reviewed",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": true,
+        "page_in_tuning_set": true,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c005",
+      "split": "dev",
+      "group": "page:passing-data-deeply-with-context",
+      "origin": "human_reviewed",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": true,
+        "page_in_tuning_set": true,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c006",
+      "split": "dev",
+      "group": "page:rendering-lists",
+      "origin": "human_reviewed",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": true,
+        "page_in_tuning_set": true,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c007",
+      "split": "dev",
+      "group": "page:conditional-rendering",
+      "origin": "human_reviewed",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": true,
+        "page_in_tuning_set": true,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c008",
+      "split": "dev",
+      "group": "page:updating-objects-in-state",
+      "origin": "human_reviewed",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": true,
+        "page_in_tuning_set": true,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c009",
+      "split": "dev",
+      "group": "page:updating-arrays-in-state",
+      "origin": "human_reviewed",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": true,
+        "page_in_tuning_set": true,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c010",
+      "split": "dev",
+      "group": "page:removing-effect-dependencies",
+      "origin": "human_reviewed",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": true,
+        "page_in_tuning_set": true,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c011",
+      "split": "dev",
+      "group": "page:you-might-not-need-an-effect",
+      "origin": "human_reviewed",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": true,
+        "page_in_tuning_set": true,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c012",
+      "split": "calibration",
+      "group": "page:sharing-state-between-components",
+      "origin": "human_reviewed",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": true,
+        "page_in_tuning_set": true,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c013",
+      "split": "dev",
+      "group": "page:extracting-state-logic-into-a-reducer",
+      "origin": "human_reviewed",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": true,
+        "page_in_tuning_set": true,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c014",
+      "split": "dev",
+      "group": "page:reusing-logic-with-custom-hooks",
+      "origin": "human_reviewed",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": true,
+        "page_in_tuning_set": true,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c015",
+      "split": "dev",
+      "group": "page:referencing-values-with-refs",
+      "origin": "human_reviewed",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": true,
+        "page_in_tuning_set": true,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c016",
+      "split": "calibration",
+      "group": "page:preserving-and-resetting-state",
+      "origin": "human_reviewed",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": true,
+        "page_in_tuning_set": true,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c017",
+      "split": "dev",
+      "group": "page:typescript",
+      "origin": "human_reviewed",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": true,
+        "page_in_tuning_set": true,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c018",
+      "split": "calibration",
+      "group": "page:keeping-components-pure",
+      "origin": "human_reviewed",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": true,
+        "page_in_tuning_set": true,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c019",
+      "split": "dev",
+      "group": "page:separating-events-from-effects",
+      "origin": "human_reviewed",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": true,
+        "page_in_tuning_set": true,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c020",
+      "split": "calibration",
+      "group": "page:render-and-commit",
+      "origin": "human_reviewed",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": true,
+        "page_in_tuning_set": true,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c021",
+      "split": "dev",
+      "group": "page:scaling-up-with-reducer-and-context",
+      "origin": "human_reviewed",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": true,
+        "page_in_tuning_set": true,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c022",
+      "split": "calibration",
+      "group": "page:add-react-to-an-existing-project",
+      "origin": "human_reviewed",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": true,
+        "page_in_tuning_set": true,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c023",
+      "split": "dev",
+      "group": "page:manipulating-the-dom-with-refs",
+      "origin": "human_reviewed",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": true,
+        "page_in_tuning_set": true,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c024",
+      "split": "dev",
+      "group": "page:manipulating-the-dom-with-refs",
+      "origin": "human_reviewed",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": true,
+        "page_in_tuning_set": true,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c025",
+      "split": "dev",
+      "group": "page:synchronizing-with-effects",
+      "origin": "human_reviewed",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": true,
+        "page_in_tuning_set": true,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c026",
+      "split": "dev",
+      "group": "page:you-might-not-need-an-effect",
+      "origin": "human_reviewed",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": true,
+        "page_in_tuning_set": true,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c027",
+      "split": "dev",
+      "group": "page:you-might-not-need-an-effect",
+      "origin": "human_reviewed",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": true,
+        "page_in_tuning_set": true,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c028",
+      "split": "dev",
+      "group": "page:updating-objects-in-state",
+      "origin": "human_reviewed",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": true,
+        "page_in_tuning_set": true,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c029",
+      "split": "dev",
+      "group": "page:passing-data-deeply-with-context",
+      "origin": "human_reviewed",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": true,
+        "page_in_tuning_set": true,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c030",
+      "split": "dev",
+      "group": "page:responding-to-events",
+      "origin": "human_reviewed",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": true,
+        "page_in_tuning_set": true,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c031",
+      "split": "dev",
+      "group": "page:responding-to-events",
+      "origin": "human_reviewed",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": true,
+        "page_in_tuning_set": true,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c032",
+      "split": "dev",
+      "group": "page:writing-markup-with-jsx",
+      "origin": "human_reviewed",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": true,
+        "page_in_tuning_set": true,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c033",
+      "split": "calibration",
+      "group": "item:c033",
+      "origin": "human_reviewed",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": true,
+        "page_in_tuning_set": false,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c034",
+      "split": "dev",
+      "group": "item:c034",
+      "origin": "human_reviewed",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": true,
+        "page_in_tuning_set": false,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c035",
+      "split": "dev",
+      "group": "item:c035",
+      "origin": "human_reviewed",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": true,
+        "page_in_tuning_set": false,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c036",
+      "split": "calibration",
+      "group": "item:c036",
+      "origin": "human_reviewed",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": true,
+        "page_in_tuning_set": false,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c037",
+      "split": "calibration",
+      "group": "item:c037",
+      "origin": "human_reviewed",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": true,
+        "page_in_tuning_set": false,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c038",
+      "split": "holdout",
+      "group": "item:c038",
+      "origin": "handwritten_negative",
+      "reason": "handwritten negative, per-item hash",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": false,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c039",
+      "split": "dev",
+      "group": "item:c039",
+      "origin": "handwritten_negative",
+      "reason": "handwritten negative, per-item hash",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": false,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c040",
+      "split": "dev",
+      "group": "item:c040",
+      "origin": "handwritten_negative",
+      "reason": "handwritten negative, per-item hash",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": false,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c041",
+      "split": "dev",
+      "group": "item:c041",
+      "origin": "handwritten_negative",
+      "reason": "handwritten negative, per-item hash",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": false,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c042",
+      "split": "dev",
+      "group": "item:c042",
+      "origin": "handwritten_negative",
+      "reason": "handwritten negative, per-item hash",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": false,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c043",
+      "split": "dev",
+      "group": "item:c043",
+      "origin": "handwritten_negative",
+      "reason": "handwritten negative, per-item hash",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": false,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c044",
+      "split": "calibration",
+      "group": "item:c044",
+      "origin": "handwritten_negative",
+      "reason": "handwritten negative, per-item hash",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": false,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c045",
+      "split": "dev",
+      "group": "item:c045",
+      "origin": "handwritten_negative",
+      "reason": "handwritten negative, per-item hash",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": false,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c046",
+      "split": "dev",
+      "group": "item:c046",
+      "origin": "handwritten_negative",
+      "reason": "handwritten negative, per-item hash",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": false,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c047",
+      "split": "dev",
+      "group": "item:c047",
+      "origin": "handwritten_negative",
+      "reason": "handwritten negative, per-item hash",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": false,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c048",
+      "split": "holdout",
+      "group": "item:c048",
+      "origin": "handwritten_negative",
+      "reason": "handwritten negative, per-item hash",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": false,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c049",
+      "split": "dev",
+      "group": "item:c049",
+      "origin": "handwritten_negative",
+      "reason": "handwritten negative, per-item hash",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": false,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c050",
+      "split": "dev",
+      "group": "item:c050",
+      "origin": "handwritten_negative",
+      "reason": "handwritten negative, per-item hash",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": false,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c051",
+      "split": "holdout",
+      "group": "item:c051",
+      "origin": "handwritten_negative",
+      "reason": "handwritten negative, per-item hash",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": false,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c052",
+      "split": "dev",
+      "group": "item:c052",
+      "origin": "handwritten_negative",
+      "reason": "handwritten negative, per-item hash",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": false,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c053",
+      "split": "holdout",
+      "group": "item:c053",
+      "origin": "handwritten_negative",
+      "reason": "handwritten negative, per-item hash",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": false,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c054",
+      "split": "dev",
+      "group": "item:c054",
+      "origin": "handwritten_negative",
+      "reason": "handwritten negative, per-item hash",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": false,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c055",
+      "split": "holdout",
+      "group": "item:c055",
+      "origin": "handwritten_negative",
+      "reason": "handwritten negative, per-item hash",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": false,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c056",
+      "split": "dev",
+      "group": "item:c056",
+      "origin": "handwritten_negative",
+      "reason": "handwritten negative, per-item hash",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": false,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c057",
+      "split": "holdout",
+      "group": "item:c057",
+      "origin": "handwritten_negative",
+      "reason": "handwritten negative, per-item hash",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": false,
+        "question_from_section_text": false,
+        "same_model_wrote_question_and_answer": false
+      }
+    },
+    {
+      "candidate_id": "c058",
+      "split": "calibration",
+      "group": "page:add-react-to-an-existing-project",
+      "origin": "llm_generated",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": true,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c059",
+      "split": "holdout",
+      "group": "page:adding-interactivity",
+      "origin": "llm_generated",
+      "reason": "page never used for tuning",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": false,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c060",
+      "split": "holdout",
+      "group": "page:build-a-react-app-from-scratch",
+      "origin": "llm_generated",
+      "reason": "page never used for tuning",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": false,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c061",
+      "split": "holdout",
+      "group": "page:choosing-the-state-structure",
+      "origin": "llm_generated",
+      "reason": "page never used for tuning",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": false,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c062",
+      "split": "dev",
+      "group": "page:conditional-rendering",
+      "origin": "llm_generated",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": true,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c063",
+      "split": "holdout",
+      "group": "page:creating-a-react-app",
+      "origin": "llm_generated",
+      "reason": "page never used for tuning",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": false,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c064",
+      "split": "holdout",
+      "group": "page:describing-the-ui",
+      "origin": "llm_generated",
+      "reason": "page never used for tuning",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": false,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c065",
+      "split": "holdout",
+      "group": "page:editor-setup",
+      "origin": "llm_generated",
+      "reason": "page never used for tuning",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": false,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c066",
+      "split": "holdout",
+      "group": "page:escape-hatches",
+      "origin": "llm_generated",
+      "reason": "page never used for tuning",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": false,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c067",
+      "split": "dev",
+      "group": "page:extracting-state-logic-into-a-reducer",
+      "origin": "llm_generated",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": true,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c068",
+      "split": "holdout",
+      "group": "page:importing-and-exporting-components",
+      "origin": "llm_generated",
+      "reason": "page never used for tuning",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": false,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c069",
+      "split": "holdout",
+      "group": "page:index",
+      "origin": "llm_generated",
+      "reason": "page never used for tuning",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": false,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c070",
+      "split": "holdout",
+      "group": "page:installation",
+      "origin": "llm_generated",
+      "reason": "page never used for tuning",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": false,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c071",
+      "split": "holdout",
+      "group": "page:javascript-in-jsx-with-curly-braces",
+      "origin": "llm_generated",
+      "reason": "page never used for tuning",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": false,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c072",
+      "split": "calibration",
+      "group": "page:keeping-components-pure",
+      "origin": "llm_generated",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": true,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c073",
+      "split": "holdout",
+      "group": "page:lifecycle-of-reactive-effects",
+      "origin": "llm_generated",
+      "reason": "page never used for tuning",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": false,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c074",
+      "split": "dev",
+      "group": "page:managing-state",
+      "origin": "llm_generated",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": true,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c075",
+      "split": "dev",
+      "group": "page:manipulating-the-dom-with-refs",
+      "origin": "llm_generated",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": true,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c076",
+      "split": "dev",
+      "group": "page:passing-data-deeply-with-context",
+      "origin": "llm_generated",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": true,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c077",
+      "split": "holdout",
+      "group": "page:passing-props-to-a-component",
+      "origin": "llm_generated",
+      "reason": "page never used for tuning",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": false,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c078",
+      "split": "calibration",
+      "group": "page:preserving-and-resetting-state",
+      "origin": "llm_generated",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": true,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c079",
+      "split": "calibration",
+      "group": "page:queueing-a-series-of-state-updates",
+      "origin": "llm_generated",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": true,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c080",
+      "split": "holdout",
+      "group": "page:react-developer-tools",
+      "origin": "llm_generated",
+      "reason": "page never used for tuning",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": false,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c081",
+      "split": "holdout",
+      "group": "page:reacting-to-input-with-state",
+      "origin": "llm_generated",
+      "reason": "page never used for tuning",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": false,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c082",
+      "split": "dev",
+      "group": "page:referencing-values-with-refs",
+      "origin": "llm_generated",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": true,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c083",
+      "split": "dev",
+      "group": "page:removing-effect-dependencies",
+      "origin": "llm_generated",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": true,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c084",
+      "split": "calibration",
+      "group": "page:render-and-commit",
+      "origin": "llm_generated",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": true,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c085",
+      "split": "dev",
+      "group": "page:rendering-lists",
+      "origin": "llm_generated",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": true,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c086",
+      "split": "dev",
+      "group": "page:responding-to-events",
+      "origin": "llm_generated",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": true,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c087",
+      "split": "dev",
+      "group": "page:reusing-logic-with-custom-hooks",
+      "origin": "llm_generated",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": true,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c088",
+      "split": "dev",
+      "group": "page:scaling-up-with-reducer-and-context",
+      "origin": "llm_generated",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": true,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c089",
+      "split": "dev",
+      "group": "page:separating-events-from-effects",
+      "origin": "llm_generated",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": true,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c090",
+      "split": "calibration",
+      "group": "page:sharing-state-between-components",
+      "origin": "llm_generated",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": true,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c091",
+      "split": "dev",
+      "group": "page:state-a-components-memory",
+      "origin": "llm_generated",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": true,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c092",
+      "split": "calibration",
+      "group": "page:state-as-a-snapshot",
+      "origin": "llm_generated",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": true,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c093",
+      "split": "dev",
+      "group": "page:synchronizing-with-effects",
+      "origin": "llm_generated",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": true,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c094",
+      "split": "holdout",
+      "group": "page:thinking-in-react",
+      "origin": "llm_generated",
+      "reason": "page never used for tuning",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": false,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c095",
+      "split": "holdout",
+      "group": "page:tutorial-tic-tac-toe",
+      "origin": "llm_generated",
+      "reason": "page never used for tuning",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": false,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c096",
+      "split": "dev",
+      "group": "page:typescript",
+      "origin": "llm_generated",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": true,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c097",
+      "split": "holdout",
+      "group": "page:understanding-your-ui-as-a-tree",
+      "origin": "llm_generated",
+      "reason": "page never used for tuning",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": false,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c098",
+      "split": "dev",
+      "group": "page:updating-arrays-in-state",
+      "origin": "llm_generated",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": true,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c099",
+      "split": "dev",
+      "group": "page:updating-objects-in-state",
+      "origin": "llm_generated",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": true,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c100",
+      "split": "dev",
+      "group": "page:writing-markup-with-jsx",
+      "origin": "llm_generated",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": true,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c101",
+      "split": "dev",
+      "group": "page:you-might-not-need-an-effect",
+      "origin": "llm_generated",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": true,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c102",
+      "split": "holdout",
+      "group": "page:your-first-component",
+      "origin": "llm_generated",
+      "reason": "page never used for tuning",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": false,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c103",
+      "split": "holdout",
+      "group": "page:index",
+      "origin": "llm_generated",
+      "reason": "page never used for tuning",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": false,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c104",
+      "split": "calibration",
+      "group": "page:sharing-state-between-components",
+      "origin": "llm_generated",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": true,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c105",
+      "split": "dev",
+      "group": "page:separating-events-from-effects",
+      "origin": "llm_generated",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": true,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c106",
+      "split": "dev",
+      "group": "page:removing-effect-dependencies",
+      "origin": "llm_generated",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": true,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c107",
+      "split": "holdout",
+      "group": "page:creating-a-react-app",
+      "origin": "llm_generated",
+      "reason": "page never used for tuning",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": false,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c108",
+      "split": "holdout",
+      "group": "page:tutorial-tic-tac-toe",
+      "origin": "llm_generated",
+      "reason": "page never used for tuning",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": false,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c109",
+      "split": "dev",
+      "group": "page:you-might-not-need-an-effect",
+      "origin": "llm_generated",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": true,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c110",
+      "split": "holdout",
+      "group": "page:lifecycle-of-reactive-effects",
+      "origin": "llm_generated",
+      "reason": "page never used for tuning",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": false,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c111",
+      "split": "calibration",
+      "group": "page:state-as-a-snapshot",
+      "origin": "llm_generated",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": true,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c112",
+      "split": "dev",
+      "group": "page:extracting-state-logic-into-a-reducer",
+      "origin": "llm_generated",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": true,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c113",
+      "split": "dev",
+      "group": "page:responding-to-events",
+      "origin": "llm_generated",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": true,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c114",
+      "split": "dev",
+      "group": "page:state-a-components-memory",
+      "origin": "llm_generated",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": true,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c115",
+      "split": "calibration",
+      "group": "page:preserving-and-resetting-state",
+      "origin": "llm_generated",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": true,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c116",
+      "split": "dev",
+      "group": "page:extracting-state-logic-into-a-reducer",
+      "origin": "llm_generated",
+      "reason": "touches tuning data",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": true,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    },
+    {
+      "candidate_id": "c117",
+      "split": "holdout",
+      "group": "page:creating-a-react-app",
+      "origin": "llm_generated",
+      "reason": "page never used for tuning",
+      "leakage_flags": {
+        "used_for_tuning": false,
+        "page_in_tuning_set": false,
+        "question_from_section_text": true,
+        "same_model_wrote_question_and_answer": true
+      }
+    }
+  ]
+}

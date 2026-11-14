@@ -1,0 +1,662 @@
+[
+  {
+    "id": "llm001",
+    "question": "How do I render a React component without removing existing HTML elements on the page?",
+    "style": "user_wording",
+    "source_chunk_id": "add-react-to-an-existing-project::structure::011",
+    "relevant_doc_ids": [
+      "add-react-to-an-existing-project"
+    ],
+    "evidence_type": "mixed",
+    "evidence_depth": "deep_section"
+  },
+  {
+    "id": "llm002",
+    "question": "What are the key concepts for managing state and handling events in React components?",
+    "style": "with_term",
+    "source_chunk_id": "adding-interactivity::structure::001",
+    "relevant_doc_ids": [
+      "adding-interactivity"
+    ],
+    "evidence_type": "prose",
+    "evidence_depth": "page_intro"
+  },
+  {
+    "id": "llm003",
+    "question": "How can I avoid building a custom framework when starting a React app, and what are the potential drawbacks?",
+    "style": "user_wording",
+    "source_chunk_id": "build-a-react-app-from-scratch::structure::000",
+    "relevant_doc_ids": [
+      "build-a-react-app-from-scratch"
+    ],
+    "evidence_type": "prose",
+    "evidence_depth": "page_intro"
+  },
+  {
+    "id": "llm004",
+    "question": "How can I fix the highlight issue in my React component using state hooks?",
+    "style": "with_term",
+    "source_chunk_id": "choosing-the-state-structure::structure::099",
+    "relevant_doc_ids": [
+      "choosing-the-state-structure"
+    ],
+    "evidence_type": "prose",
+    "evidence_depth": "deep_section"
+  },
+  {
+    "id": "llm005",
+    "question": "How can I render JSX only if a condition is true, without using complex logic?",
+    "style": "user_wording",
+    "source_chunk_id": "conditional-rendering::structure::013",
+    "relevant_doc_ids": [
+      "conditional-rendering"
+    ],
+    "evidence_type": "prose",
+    "evidence_depth": "deep_section"
+  },
+  {
+    "id": "llm006",
+    "question": "What command creates a new Next.js app using the App Router architecture?",
+    "style": "with_term",
+    "source_chunk_id": "creating-a-react-app::structure::004",
+    "relevant_doc_ids": [
+      "creating-a-react-app"
+    ],
+    "evidence_type": "prose",
+    "evidence_depth": "page_intro"
+  },
+  {
+    "id": "llm007",
+    "question": "How can I include dynamic values in my JSX elements?",
+    "style": "user_wording",
+    "source_chunk_id": "describing-the-ui::structure::012",
+    "relevant_doc_ids": [
+      "describing-the-ui"
+    ],
+    "evidence_type": "mixed",
+    "evidence_depth": "deep_section"
+  },
+  {
+    "id": "llm008",
+    "question": "Which text editors support JSX and TypeScript in the React community?",
+    "style": "with_term",
+    "source_chunk_id": "editor-setup::structure::002",
+    "relevant_doc_ids": [
+      "editor-setup"
+    ],
+    "evidence_type": "prose",
+    "evidence_depth": "page_intro"
+  },
+  {
+    "id": "llm009",
+    "question": "How can I keep a value outside of React's rendering logic and still update and use it in my button click handler?",
+    "style": "user_wording",
+    "source_chunk_id": "escape-hatches::structure::005",
+    "relevant_doc_ids": [
+      "escape-hatches"
+    ],
+    "evidence_type": "mixed",
+    "evidence_depth": "page_intro"
+  },
+  {
+    "id": "llm010",
+    "question": "How do I create an action object to use with dispatch in React Redux?",
+    "style": "with_term",
+    "source_chunk_id": "extracting-state-logic-into-a-reducer::structure::062",
+    "relevant_doc_ids": [
+      "extracting-state-logic-into-a-reducer"
+    ],
+    "evidence_type": "mixed",
+    "evidence_depth": "deep_section"
+  },
+  {
+    "id": "llm011",
+    "question": "How do I import and export components using default and named exports in React?",
+    "style": "user_wording",
+    "source_chunk_id": "importing-and-exporting-components::structure::016",
+    "relevant_doc_ids": [
+      "importing-and-exporting-components"
+    ],
+    "evidence_type": "prose",
+    "evidence_depth": "deep_section"
+  },
+  {
+    "id": "llm012",
+    "question": "How can I make multiple MyButton components share and update the same count state in React?",
+    "style": "with_term",
+    "source_chunk_id": "index::structure::024",
+    "relevant_doc_ids": [
+      "index"
+    ],
+    "evidence_type": "prose",
+    "evidence_depth": "deep_section"
+  },
+  {
+    "id": "llm013",
+    "question": "How can I quickly test React components without setting up a project?",
+    "style": "user_wording",
+    "source_chunk_id": "installation::structure::001",
+    "relevant_doc_ids": [
+      "installation"
+    ],
+    "evidence_type": "mixed",
+    "evidence_depth": "page_intro"
+  },
+  {
+    "id": "llm014",
+    "question": "What is the issue with using an object directly as JSX content?",
+    "style": "with_term",
+    "source_chunk_id": "javascript-in-jsx-with-curly-braces::structure::013",
+    "relevant_doc_ids": [
+      "javascript-in-jsx-with-curly-braces"
+    ],
+    "evidence_type": "mixed",
+    "evidence_depth": "deep_section"
+  },
+  {
+    "id": "llm015",
+    "question": "Why should I avoid attaching event handlers directly to JSX when I can use useEffect as an alternative?",
+    "style": "user_wording",
+    "source_chunk_id": "keeping-components-pure::structure::018",
+    "relevant_doc_ids": [
+      "keeping-components-pure"
+    ],
+    "evidence_type": "prose",
+    "evidence_depth": "deep_section"
+  },
+  {
+    "id": "llm016",
+    "question": "How does an Effect differ from a component's lifecycle methods in React?",
+    "style": "with_term",
+    "source_chunk_id": "lifecycle-of-reactive-effects::structure::002",
+    "relevant_doc_ids": [
+      "lifecycle-of-reactive-effects"
+    ],
+    "evidence_type": "prose",
+    "evidence_depth": "page_intro"
+  },
+  {
+    "id": "llm017",
+    "question": "How can I avoid redundant state and keep my app's state organized as it grows?",
+    "style": "user_wording",
+    "source_chunk_id": "managing-state::structure::000",
+    "relevant_doc_ids": [
+      "managing-state"
+    ],
+    "evidence_type": "prose",
+    "evidence_depth": "page_intro"
+  },
+  {
+    "id": "llm018",
+    "question": "How can I scroll to an element using the scrollIntoView method in React?",
+    "style": "with_term",
+    "source_chunk_id": "manipulating-the-dom-with-refs::structure::006",
+    "relevant_doc_ids": [
+      "manipulating-the-dom-with-refs"
+    ],
+    "evidence_type": "mixed",
+    "evidence_depth": "deep_section"
+  },
+  {
+    "id": "llm019",
+    "question": "How can I share a heading level value across multiple nested components without passing props down manually?",
+    "style": "user_wording",
+    "source_chunk_id": "passing-data-deeply-with-context::structure::013",
+    "relevant_doc_ids": [
+      "passing-data-deeply-with-context"
+    ],
+    "evidence_type": "prose",
+    "evidence_depth": "deep_section"
+  },
+  {
+    "id": "llm020",
+    "question": "How can I set a default value for a prop in React using destructuring assignment?",
+    "style": "with_term",
+    "source_chunk_id": "passing-props-to-a-component::structure::011",
+    "relevant_doc_ids": [
+      "passing-props-to-a-component"
+    ],
+    "evidence_type": "mixed",
+    "evidence_depth": "deep_section"
+  },
+  {
+    "id": "llm021",
+    "question": "How can I prevent the input field from clearing when I click the button that displays a message?",
+    "style": "user_wording",
+    "source_chunk_id": "preserving-and-resetting-state::structure::065",
+    "relevant_doc_ids": [
+      "preserving-and-resetting-state"
+    ],
+    "evidence_type": "mixed",
+    "evidence_depth": "deep_section"
+  },
+  {
+    "id": "llm022",
+    "question": "How does React batch state updates when setting multiple state variables in a row?",
+    "style": "with_term",
+    "source_chunk_id": "queueing-a-series-of-state-updates::structure::000",
+    "relevant_doc_ids": [
+      "queueing-a-series-of-state-updates"
+    ],
+    "evidence_type": "prose",
+    "evidence_depth": "page_intro"
+  },
+  {
+    "id": "llm023",
+    "question": "How can I debug a React application in different browsers?",
+    "style": "user_wording",
+    "source_chunk_id": "react-developer-tools::structure::001",
+    "relevant_doc_ids": [
+      "react-developer-tools"
+    ],
+    "evidence_type": "prose",
+    "evidence_depth": "page_intro"
+  },
+  {
+    "id": "llm024",
+    "question": "How can I ensure state persists when using conditional rendering with hooks in React?",
+    "style": "with_term",
+    "source_chunk_id": "reacting-to-input-with-state::structure::046",
+    "relevant_doc_ids": [
+      "reacting-to-input-with-state"
+    ],
+    "evidence_type": "mixed",
+    "evidence_depth": "deep_section"
+  },
+  {
+    "id": "llm025",
+    "question": "Why should I use state instead of a ref to track button state in a toggle button component?",
+    "style": "user_wording",
+    "source_chunk_id": "referencing-values-with-refs::structure::032",
+    "relevant_doc_ids": [
+      "referencing-values-with-refs"
+    ],
+    "evidence_type": "mixed",
+    "evidence_depth": "deep_section"
+  },
+  {
+    "id": "llm026",
+    "question": "How can I prevent the useEffect from triggering on every render when updating state inside the effect with React?",
+    "style": "with_term",
+    "source_chunk_id": "removing-effect-dependencies::structure::087",
+    "relevant_doc_ids": [
+      "removing-effect-dependencies"
+    ],
+    "evidence_type": "mixed",
+    "evidence_depth": "deep_section"
+  },
+  {
+    "id": "llm027",
+    "question": "How can I improve performance when a deeply nested component updates frequently?",
+    "style": "user_wording",
+    "source_chunk_id": "render-and-commit::structure::012",
+    "relevant_doc_ids": [
+      "render-and-commit"
+    ],
+    "evidence_type": "prose",
+    "evidence_depth": "deep_section"
+  },
+  {
+    "id": "llm028",
+    "question": "How can I reduce code duplication when rendering lists in React?",
+    "style": "with_term",
+    "source_chunk_id": "rendering-lists::structure::041",
+    "relevant_doc_ids": [
+      "rendering-lists"
+    ],
+    "evidence_type": "mixed",
+    "evidence_depth": "deep_section"
+  },
+  {
+    "id": "llm029",
+    "question": "Why does my alert fire on component render instead of just on click, and how can I fix it?",
+    "style": "user_wording",
+    "source_chunk_id": "responding-to-events::structure::007",
+    "relevant_doc_ids": [
+      "responding-to-events"
+    ],
+    "evidence_type": "mixed",
+    "evidence_depth": "deep_section"
+  },
+  {
+    "id": "llm030",
+    "question": "Does React offer any built-in hooks for data fetching?",
+    "style": "with_term",
+    "source_chunk_id": "reusing-logic-with-custom-hooks::structure::085",
+    "relevant_doc_ids": [
+      "reusing-logic-with-custom-hooks"
+    ],
+    "evidence_type": "prose",
+    "evidence_depth": "deep_section"
+  },
+  {
+    "id": "llm031",
+    "question": "How can I simplify state management and context propagation in my component tree without manually handling context and dispatch in every component?",
+    "style": "user_wording",
+    "source_chunk_id": "scaling-up-with-reducer-and-context::structure::044",
+    "relevant_doc_ids": [
+      "scaling-up-with-reducer-and-context"
+    ],
+    "evidence_type": "mixed",
+    "evidence_depth": "deep_section"
+  },
+  {
+    "id": "llm032",
+    "question": "How can I update my effect to use the latest props without suppressing the dependency linting?",
+    "style": "with_term",
+    "source_chunk_id": "separating-events-from-effects::structure::039",
+    "relevant_doc_ids": [
+      "separating-events-from-effects"
+    ],
+    "evidence_type": "mixed",
+    "evidence_depth": "deep_section"
+  },
+  {
+    "id": "llm033",
+    "question": "How can I make two separate components update together when a user interacts with them?",
+    "style": "user_wording",
+    "source_chunk_id": "sharing-state-between-components::structure::000",
+    "relevant_doc_ids": [
+      "sharing-state-between-components"
+    ],
+    "evidence_type": "prose",
+    "evidence_depth": "page_intro"
+  },
+  {
+    "id": "llm034",
+    "question": "When should I use a regular variable instead of a state variable in a React event handler?",
+    "style": "with_term",
+    "source_chunk_id": "state-a-components-memory::structure::123",
+    "relevant_doc_ids": [
+      "state-a-components-memory"
+    ],
+    "evidence_type": "mixed",
+    "evidence_depth": "deep_section"
+  },
+  {
+    "id": "llm035",
+    "question": "How does state persist between renders if it's not a regular variable in my function?",
+    "style": "user_wording",
+    "source_chunk_id": "state-as-a-snapshot::structure::006",
+    "relevant_doc_ids": [
+      "state-as-a-snapshot"
+    ],
+    "evidence_type": "prose",
+    "evidence_depth": "deep_section"
+  },
+  {
+    "id": "llm036",
+    "question": "What is included in the rendering output when using Effects in React?",
+    "style": "with_term",
+    "source_chunk_id": "synchronizing-with-effects::structure::080",
+    "relevant_doc_ids": [
+      "synchronizing-with-effects"
+    ],
+    "evidence_type": "mixed",
+    "evidence_depth": "deep_section"
+  },
+  {
+    "id": "llm037",
+    "question": "How can I avoid duplicating state for calculating derived values in my React app?",
+    "style": "user_wording",
+    "source_chunk_id": "thinking-in-react::structure::018",
+    "relevant_doc_ids": [
+      "thinking-in-react"
+    ],
+    "evidence_type": "prose",
+    "evidence_depth": "deep_section"
+  },
+  {
+    "id": "llm038",
+    "question": "How do I handle click events in React components like Square without using state?",
+    "style": "with_term",
+    "source_chunk_id": "tutorial-tic-tac-toe::structure::065",
+    "relevant_doc_ids": [
+      "tutorial-tic-tac-toe"
+    ],
+    "evidence_type": "mixed",
+    "evidence_depth": "deep_section"
+  },
+  {
+    "id": "llm039",
+    "question": "How do I configure TypeScript for React components?",
+    "style": "user_wording",
+    "source_chunk_id": "typescript::structure::004",
+    "relevant_doc_ids": [
+      "typescript"
+    ],
+    "evidence_type": "prose",
+    "evidence_depth": "page_intro"
+  },
+  {
+    "id": "llm040",
+    "question": "What is the render tree in React, and how does it relate to components?",
+    "style": "with_term",
+    "source_chunk_id": "understanding-your-ui-as-a-tree::structure::004",
+    "relevant_doc_ids": [
+      "understanding-your-ui-as-a-tree"
+    ],
+    "evidence_type": "mixed",
+    "evidence_depth": "deep_section"
+  },
+  {
+    "id": "llm041",
+    "question": "How can I handle state updates differently in the same component using Immer and non-mutative methods?",
+    "style": "user_wording",
+    "source_chunk_id": "updating-arrays-in-state::structure::088",
+    "relevant_doc_ids": [
+      "updating-arrays-in-state"
+    ],
+    "evidence_type": "mixed",
+    "evidence_depth": "deep_section"
+  },
+  {
+    "id": "llm042",
+    "question": "How can I update a nested state property in React without copying all state properties manually?",
+    "style": "with_term",
+    "source_chunk_id": "updating-objects-in-state::structure::015",
+    "relevant_doc_ids": [
+      "updating-objects-in-state"
+    ],
+    "evidence_type": "mixed",
+    "evidence_depth": "deep_section"
+  },
+  {
+    "id": "llm043",
+    "question": "How can I combine logic and markup in a single file to make my web app more cohesive and easier to maintain?",
+    "style": "user_wording",
+    "source_chunk_id": "writing-markup-with-jsx::structure::001",
+    "relevant_doc_ids": [
+      "writing-markup-with-jsx"
+    ],
+    "evidence_type": "prose",
+    "evidence_depth": "page_intro"
+  },
+  {
+    "id": "llm044",
+    "question": "Why should I avoid using unnecessary state and effects in React?",
+    "style": "with_term",
+    "source_chunk_id": "you-might-not-need-an-effect::structure::006",
+    "relevant_doc_ids": [
+      "you-might-not-need-an-effect"
+    ],
+    "evidence_type": "mixed",
+    "evidence_depth": "deep_section"
+  },
+  {
+    "id": "llm045",
+    "question": "How can my app display content before all JavaScript loads, and why should I use components for everything?",
+    "style": "user_wording",
+    "source_chunk_id": "your-first-component::structure::016",
+    "relevant_doc_ids": [
+      "your-first-component"
+    ],
+    "evidence_type": "prose",
+    "evidence_depth": "deep_section"
+  },
+  {
+    "id": "llm046",
+    "question": "How can I pass state and a click handler to MyButton using JSX curly braces in MyApp?",
+    "style": "with_term",
+    "source_chunk_id": "index::structure::028",
+    "relevant_doc_ids": [
+      "index"
+    ],
+    "evidence_type": "mixed",
+    "evidence_depth": "deep_section"
+  },
+  {
+    "id": "llm047",
+    "question": "How can I ensure two independent input fields stay in sync with each other in a React application?",
+    "style": "user_wording",
+    "source_chunk_id": "sharing-state-between-components::structure::024",
+    "relevant_doc_ids": [
+      "sharing-state-between-components"
+    ],
+    "evidence_type": "prose",
+    "evidence_depth": "deep_section"
+  },
+  {
+    "id": "llm048",
+    "question": "What is the issue with using an event handler in useEffect with dependencies [] and how does useEffectEvent solve it?",
+    "style": "with_term",
+    "source_chunk_id": "separating-events-from-effects::structure::054",
+    "relevant_doc_ids": [
+      "separating-events-from-effects"
+    ],
+    "evidence_type": "prose",
+    "evidence_depth": "deep_section"
+  },
+  {
+    "id": "llm049",
+    "question": "How can I prevent my effect from triggering every time the parent component re-renders?",
+    "style": "user_wording",
+    "source_chunk_id": "removing-effect-dependencies::structure::078",
+    "relevant_doc_ids": [
+      "removing-effect-dependencies"
+    ],
+    "evidence_type": "mixed",
+    "evidence_depth": "deep_section"
+  },
+  {
+    "id": "llm050",
+    "question": "Do full-stack frameworks like Next.js or Gatsby require a server to run?",
+    "style": "with_term",
+    "source_chunk_id": "creating-a-react-app::structure::001",
+    "relevant_doc_ids": [
+      "creating-a-react-app"
+    ],
+    "evidence_type": "prose",
+    "evidence_depth": "page_intro"
+  },
+  {
+    "id": "llm051",
+    "question": "How do I update the game history and next squares without breaking the UI?",
+    "style": "user_wording",
+    "source_chunk_id": "tutorial-tic-tac-toe::structure::124",
+    "relevant_doc_ids": [
+      "tutorial-tic-tac-toe"
+    ],
+    "evidence_type": "mixed",
+    "evidence_depth": "deep_section"
+  },
+  {
+    "id": "llm052",
+    "question": "How can I transform and filter data without using unnecessary state or Effects in React?",
+    "style": "with_term",
+    "source_chunk_id": "you-might-not-need-an-effect::structure::071",
+    "relevant_doc_ids": [
+      "you-might-not-need-an-effect"
+    ],
+    "evidence_type": "mixed",
+    "evidence_depth": "deep_section"
+  },
+  {
+    "id": "llm053",
+    "question": "How does React handle changes to code while the app is running, and what can I expect in the future?",
+    "style": "user_wording",
+    "source_chunk_id": "lifecycle-of-reactive-effects::structure::026",
+    "relevant_doc_ids": [
+      "lifecycle-of-reactive-effects"
+    ],
+    "evidence_type": "prose",
+    "evidence_depth": "deep_section"
+  },
+  {
+    "id": "llm054",
+    "question": "How can I use a state updater function to read the latest state before a re-render in React?",
+    "style": "with_term",
+    "source_chunk_id": "state-as-a-snapshot::structure::019",
+    "relevant_doc_ids": [
+      "state-as-a-snapshot"
+    ],
+    "evidence_type": "mixed",
+    "evidence_depth": "deep_section"
+  },
+  {
+    "id": "llm055",
+    "question": "How can I distinguish between editing and sending a message in my React application for better user experience?",
+    "style": "user_wording",
+    "source_chunk_id": "extracting-state-logic-into-a-reducer::structure::089",
+    "relevant_doc_ids": [
+      "extracting-state-logic-into-a-reducer"
+    ],
+    "evidence_type": "mixed",
+    "evidence_depth": "deep_section"
+  },
+  {
+    "id": "llm056",
+    "question": "How can a parent component pass its own click handler to a child component in React?",
+    "style": "with_term",
+    "source_chunk_id": "responding-to-events::structure::011",
+    "relevant_doc_ids": [
+      "responding-to-events"
+    ],
+    "evidence_type": "mixed",
+    "evidence_depth": "deep_section"
+  },
+  {
+    "id": "llm057",
+    "question": "How can I make sure a local variable's value persists and triggers a re-render in React?",
+    "style": "user_wording",
+    "source_chunk_id": "state-a-components-memory::structure::014",
+    "relevant_doc_ids": [
+      "state-a-components-memory"
+    ],
+    "evidence_type": "prose",
+    "evidence_depth": "deep_section"
+  },
+  {
+    "id": "llm058",
+    "question": "How does React decide whether to preserve or reset a component's state?",
+    "style": "with_term",
+    "source_chunk_id": "preserving-and-resetting-state::structure::000",
+    "relevant_doc_ids": [
+      "preserving-and-resetting-state"
+    ],
+    "evidence_type": "prose",
+    "evidence_depth": "page_intro"
+  },
+  {
+    "id": "llm059",
+    "question": "How do I handle state changes without directly setting state in React event handlers?",
+    "style": "user_wording",
+    "source_chunk_id": "extracting-state-logic-into-a-reducer::structure::010",
+    "relevant_doc_ids": [
+      "extracting-state-logic-into-a-reducer"
+    ],
+    "evidence_type": "prose",
+    "evidence_depth": "deep_section"
+  },
+  {
+    "id": "llm060",
+    "question": "What are some full-stack React frameworks mentioned in the documentation besides RedwoodSDK?",
+    "style": "with_term",
+    "source_chunk_id": "creating-a-react-app::structure::009",
+    "relevant_doc_ids": [
+      "creating-a-react-app"
+    ],
+    "evidence_type": "prose",
+    "evidence_depth": "deep_section"
+  }
+]
