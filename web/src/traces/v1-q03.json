@@ -1,0 +1,394 @@
+{
+ "id": "v1-q03",
+ "question": "Why does my counter only go up by one when I call setCount three times?",
+ "status": "answered",
+ "branch": "happy_path",
+ "notice": null,
+ "answerable": true,
+ "candidates": [
+  {
+   "id": "separating-events-from-effects::structure::062",
+   "page": "separating-events-from-effects",
+   "section": "Limitations of Effect Events",
+   "denseRank": 1,
+   "keywordRank": 13,
+   "fusedRank": 1,
+   "finalRank": 3,
+   "score": 0.75,
+   "kept": true
+  },
+  {
+   "id": "reusing-logic-with-custom-hooks::structure::119",
+   "page": "reusing-logic-with-custom-hooks",
+   "section": "There is more than one way to do it",
+   "denseRank": 7,
+   "keywordRank": 7,
+   "fusedRank": 2,
+   "finalRank": 10,
+   "score": -4.44,
+   "kept": false
+  },
+  {
+   "id": "removing-effect-dependencies::structure::022",
+   "page": "removing-effect-dependencies",
+   "section": "To change the dependencies, change the code",
+   "denseRank": 15,
+   "keywordRank": 8,
+   "fusedRank": 3,
+   "finalRank": 11,
+   "score": -5.11,
+   "kept": false
+  },
+  {
+   "id": "separating-events-from-effects::structure::071",
+   "page": "separating-events-from-effects",
+   "section": "Limitations of Effect Events",
+   "denseRank": 13,
+   "keywordRank": 11,
+   "fusedRank": 4,
+   "finalRank": 14,
+   "score": -5.24,
+   "kept": false
+  },
+  {
+   "id": "separating-events-from-effects::structure::064",
+   "page": "separating-events-from-effects",
+   "section": "Limitations of Effect Events",
+   "denseRank": 12,
+   "keywordRank": 12,
+   "fusedRank": 5,
+   "finalRank": 15,
+   "score": -5.24,
+   "kept": false
+  },
+  {
+   "id": "separating-events-from-effects::structure::078",
+   "page": "separating-events-from-effects",
+   "section": "Limitations of Effect Events",
+   "denseRank": 9,
+   "keywordRank": 16,
+   "fusedRank": 6,
+   "finalRank": 18,
+   "score": -6.67,
+   "kept": false
+  },
+  {
+   "id": "separating-events-from-effects::structure::082",
+   "page": "separating-events-from-effects",
+   "section": "Limitations of Effect Events",
+   "denseRank": 10,
+   "keywordRank": 15,
+   "fusedRank": 7,
+   "finalRank": 19,
+   "score": -6.67,
+   "kept": false
+  },
+  {
+   "id": "separating-events-from-effects::structure::067",
+   "page": "separating-events-from-effects",
+   "section": "Limitations of Effect Events",
+   "denseRank": 17,
+   "keywordRank": 9,
+   "fusedRank": 8,
+   "finalRank": 12,
+   "score": -5.11,
+   "kept": false
+  },
+  {
+   "id": "separating-events-from-effects::structure::074",
+   "page": "separating-events-from-effects",
+   "section": "Limitations of Effect Events",
+   "denseRank": 16,
+   "keywordRank": 10,
+   "fusedRank": 9,
+   "finalRank": 13,
+   "score": -5.11,
+   "kept": false
+  },
+  {
+   "id": "referencing-values-with-refs::structure::016",
+   "page": "referencing-values-with-refs",
+   "section": "Differences between refs and state",
+   "denseRank": 29,
+   "keywordRank": 4,
+   "fusedRank": 10,
+   "finalRank": 8,
+   "score": -3.41,
+   "kept": true
+  },
+  {
+   "id": "index::structure::019",
+   "page": "index",
+   "section": "Updating the screen",
+   "denseRank": 37,
+   "keywordRank": 1,
+   "fusedRank": 11,
+   "finalRank": 5,
+   "score": -0.65,
+   "kept": true
+  },
+  {
+   "id": "reusing-logic-with-custom-hooks::structure::113",
+   "page": "reusing-logic-with-custom-hooks",
+   "section": "There is more than one way to do it",
+   "denseRank": 14,
+   "keywordRank": 19,
+   "fusedRank": 12,
+   "finalRank": 24,
+   "score": -7.7,
+   "kept": false
+  },
+  {
+   "id": "index::structure::020",
+   "page": "index",
+   "section": "Updating the screen",
+   "denseRank": 44,
+   "keywordRank": 2,
+   "fusedRank": 13,
+   "finalRank": 7,
+   "score": -2.09,
+   "kept": true
+  },
+  {
+   "id": "reusing-logic-with-custom-hooks::structure::120",
+   "page": "reusing-logic-with-custom-hooks",
+   "section": "There is more than one way to do it",
+   "denseRank": 18,
+   "keywordRank": 20,
+   "fusedRank": 14,
+   "finalRank": 22,
+   "score": -7.55,
+   "kept": false
+  },
+  {
+   "id": "queueing-a-series-of-state-updates::structure::001",
+   "page": "queueing-a-series-of-state-updates",
+   "section": "React batches state updates",
+   "denseRank": 5,
+   "keywordRank": 41,
+   "fusedRank": 15,
+   "finalRank": 1,
+   "score": 3.96,
+   "kept": true
+  },
+  {
+   "id": "removing-effect-dependencies::structure::024",
+   "page": "removing-effect-dependencies",
+   "section": "To change the dependencies, change the code",
+   "denseRank": 6,
+   "keywordRank": 39,
+   "fusedRank": 16,
+   "finalRank": 2,
+   "score": 2.33,
+   "kept": true
+  },
+  {
+   "id": "index::structure::021",
+   "page": "index",
+   "section": "Updating the screen",
+   "denseRank": 8,
+   "keywordRank": 36,
+   "fusedRank": 17,
+   "finalRank": 23,
+   "score": -7.56,
+   "kept": false
+  },
+  {
+   "id": "queueing-a-series-of-state-updates::structure::021",
+   "page": "queueing-a-series-of-state-updates",
+   "section": "Naming conventions",
+   "denseRank": 23,
+   "keywordRank": 18,
+   "fusedRank": 18,
+   "finalRank": 9,
+   "score": -4.15,
+   "kept": false
+  },
+  {
+   "id": "separating-events-from-effects::structure::069",
+   "page": "separating-events-from-effects",
+   "section": "Limitations of Effect Events",
+   "denseRank": 11,
+   "keywordRank": 34,
+   "fusedRank": 19,
+   "finalRank": 6,
+   "score": -1.25,
+   "kept": true
+  },
+  {
+   "id": "synchronizing-with-effects::structure::112",
+   "page": "synchronizing-with-effects",
+   "section": "Putting it all together",
+   "denseRank": 19,
+   "keywordRank": 30,
+   "fusedRank": 20,
+   "finalRank": 25,
+   "score": -7.77,
+   "kept": false
+  },
+  {
+   "id": "queueing-a-series-of-state-updates::structure::022",
+   "page": "queueing-a-series-of-state-updates",
+   "section": "Naming conventions",
+   "denseRank": 2,
+   "keywordRank": 73,
+   "fusedRank": 21,
+   "finalRank": 4,
+   "score": -0.49,
+   "kept": true
+  },
+  {
+   "id": "index::structure::031",
+   "page": "index",
+   "section": "Sharing data between components",
+   "denseRank": 58,
+   "keywordRank": 6,
+   "fusedRank": 22,
+   "finalRank": 20,
+   "score": -6.89,
+   "kept": false
+  },
+  {
+   "id": "reusing-logic-with-custom-hooks::structure::112",
+   "page": "reusing-logic-with-custom-hooks",
+   "section": "There is more than one way to do it",
+   "denseRank": 22,
+   "keywordRank": 29,
+   "fusedRank": 23,
+   "finalRank": 21,
+   "score": -7.54,
+   "kept": false
+  },
+  {
+   "id": "index::structure::027",
+   "page": "index",
+   "section": "Sharing data between components",
+   "denseRank": 65,
+   "keywordRank": 5,
+   "fusedRank": 24,
+   "finalRank": 16,
+   "score": -5.82,
+   "kept": false
+  },
+  {
+   "id": "removing-effect-dependencies::structure::084",
+   "page": "removing-effect-dependencies",
+   "section": "Does some reactive value change unintentionally?",
+   "denseRank": 28,
+   "keywordRank": 24,
+   "fusedRank": 25,
+   "finalRank": 17,
+   "score": -6.41,
+   "kept": false
+  }
+ ],
+ "gate": {
+  "score": 3.96,
+  "threshold": -2.5
+ },
+ "sources": [
+  {
+   "label": "S1",
+   "page": "queueing-a-series-of-state-updates",
+   "section": "React batches state updates",
+   "text": "## React batches state updates {/*react-batches-state-updates*/}\n\nYou might expect that clicking the \"+3\" button will increment the counter three times because it calls `setNumber(number + 1)` three times:\n\n<Sandpack>\n\n```js\nimport { useState } from 'react';\n\nexport default function Counter() {\n  const [number, setNumber] = useState(0);\n\n  return (\n    <>\n      <h1>{number}</h1>\n      <button onClick={() => {\n        setNumber(number + 1);\n        setNumber(number + 1);\n        setNumber(number + 1);\n      }}>+3</button>\n    </>\n  )\n}\n```\n\n```css\nbutton { display: inline-block; margin: 10px; font-size: 20px; }\nh1 { display: inline-block; margin: 10px; width: 30px; text-align: center; }\n```\n\n</Sandpack>\n\nHowever, as you might recall from the previous section, [each render's state values are fixed](/learn/state-as-a-snapshot#rendering-takes-a-snapshot-in-time), so the value of `number` inside the first render's event handler is always `0`, no matter how many times you call `setNumber(1)`:\n\n```js\nsetNumber(0 + 1);\nsetNumber(0 + 1);\nsetNumber(0 + 1);\n```",
+   "id": "queueing-a-series-of-state-updates::structure::001"
+  },
+  {
+   "label": "S2",
+   "page": "removing-effect-dependencies",
+   "section": "To change the dependencies, change the code",
+   "text": "```css\nbutton { margin: 10px; }\n```\n\n</Sandpack>\n\nLet's say that you wanted to run the Effect \"only on mount\". You've read that [empty (`[]`) dependencies](/learn/lifecycle-of-reactive-effects#what-an-effect-with-empty-dependencies-means) do that, so you've decided to ignore the linter, and forcefully specified `[]` as the dependencies.\n\nThis counter was supposed to increment every second by the amount configurable with the two buttons. However, since you \"lied\" to React that this Effect doesn't depend on anything, React forever keeps using the `onTick` function from the initial render. [During that render,](/learn/state-as-a-snapshot#rendering-takes-a-snapshot-in-time) `count` was `0` and `increment` was `1`. This is why `onTick` from that render always calls `setCount(0 + 1)` every second, and you always see `1`. Bugs like this are harder to fix when they're spread across multiple components.\n\nThere's always a better solution than ignoring the linter! To fix this code, you need to add `onTick` to the dependency list. (To ensure the interval is only setup once, [make `onTick` an Effect Event.](/learn/separating-events-from-effects#reading-latest-props-and-state-with-effect-events))\n\n**We recommend treating the dependency lint error as a compilation error. If you don't suppress it, you will never see bugs like this.** The rest of this page documents the alternatives for this and other cases.\n\n</DeepDive>",
+   "id": "removing-effect-dependencies::structure::024"
+  },
+  {
+   "label": "S3",
+   "page": "separating-events-from-effects",
+   "section": "Limitations of Effect Events",
+   "text": "Effect Events are non-reactive \"pieces\" of your Effect code. They should be next to the Effect using them.\n\n<Recap>\n\n- Event handlers run in response to specific interactions.\n- Effects run whenever synchronization is needed.\n- Logic inside event handlers is not reactive.\n- Logic inside Effects is reactive.\n- You can move non-reactive logic from Effects into Effect Events.\n- Only call Effect Events from inside Effects.\n- Don't pass Effect Events to other components or Hooks.\n\n</Recap>\n\n<Challenges>\n\n#### Fix a variable that doesn't update {/*fix-a-variable-that-doesnt-update*/}\n\nThis `Timer` component keeps a `count` state variable which increases every second. The value by which it's increasing is stored in the `increment` state variable. You can control the `increment` variable with the plus and minus buttons.\n\nHowever, no matter how many times you click the plus button, the counter is still incremented by one every second. What's wrong with this code? Why is `increment` always equal to `1` inside the Effect's code? Find the mistake and fix it.\n\n<Hint>\n\nTo fix this code, it's enough to follow the rules.\n\n</Hint>\n\n<Sandpack>\n\n```js {expectedErrors: {'react-compiler': [14]}}\nimport { useState, useEffect } from 'react';\n\nexport default function Timer() {\n  const [count, setCount] = useState(0);\n  const [increment, setIncrement] = useState(1);\n\n  useEffect(() => {\n    const id = setInterval(() => {\n      setCount(c => c + increment);\n    }, 1000);\n    return () => {\n      clearInterval(id);\n    };\n    // eslint-disable-next-line react-hooks/exhaustive-deps\n  }, []);",
+   "id": "separating-events-from-effects::structure::062"
+  },
+  {
+   "label": "S4",
+   "page": "queueing-a-series-of-state-updates",
+   "section": "Naming conventions",
+   "text": "<Recap>\n\n* Setting state does not change the variable in the existing render, but it requests a new render.\n* React processes state updates after event handlers have finished running. This is called batching.\n* To update some state multiple times in one event, you can use `setNumber(n => n + 1)` updater function.\n\n</Recap>\n\n\n\n<Challenges>\n\n#### Fix a request counter {/*fix-a-request-counter*/}\n\nYou're working on an art marketplace app that lets the user submit multiple orders for an art item at the same time. Each time the user presses the \"Buy\" button, the \"Pending\" counter should increase by one. After three seconds, the \"Pending\" counter should decrease, and the \"Completed\" counter should increase.\n\nHowever, the \"Pending\" counter does not behave as intended. When you press \"Buy\", it decreases to `-1` (which should not be possible!). And if you click fast twice, both counters seem to behave unpredictably.\n\nWhy does this happen? Fix both counters.\n\n<Sandpack>\n\n```js\nimport { useState } from 'react';\n\nexport default function RequestTracker() {\n  const [pending, setPending] = useState(0);\n  const [completed, setCompleted] = useState(0);\n\n  async function handleClick() {\n    setPending(pending + 1);\n    await delay(3000);\n    setPending(pending - 1);\n    setCompleted(completed + 1);\n  }\n\n  return (\n    <>\n      <h3>\n        Pending: {pending}\n      </h3>\n      <h3>\n        Completed: {completed}\n      </h3>\n      <button onClick={handleClick}>\n        Buy\n      </button>\n    </>\n  );\n}\n\nfunction delay(ms) {\n  return new Promise(resolve => {\n    setTimeout(resolve, ms);\n  });\n}\n```\n\n</Sandpack>\n\n<Solution>",
+   "id": "queueing-a-series-of-state-updates::structure::022"
+  },
+  {
+   "label": "S5",
+   "page": "index",
+   "section": "Updating the screen",
+   "text": "## Updating the screen {/*updating-the-screen*/}\n\nOften, you'll want your component to \"remember\" some information and display it. For example, maybe you want to count the number of times a button is clicked. To do this, add *state* to your component.\n\nFirst, import [`useState`](/reference/react/useState) from React:\n\n```js\nimport { useState } from 'react';\n```\n\nNow you can declare a *state variable* inside your component:\n\n```js\nfunction MyButton() {\n  const [count, setCount] = useState(0);\n  // ...\n```\n\nYou’ll get two things from `useState`: the current state (`count`), and the function that lets you update it (`setCount`). You can give them any names, but the convention is to write `[something, setSomething]`.\n\nThe first time the button is displayed, `count` will be `0` because you passed `0` to `useState()`. When you want to change state, call `setCount()` and pass the new value to it. Clicking this button will increment the counter:\n\n```js {5}\nfunction MyButton() {\n  const [count, setCount] = useState(0);\n\n  function handleClick() {\n    setCount(count + 1);\n  }\n\n  return (\n    <button onClick={handleClick}>\n      Clicked {count} times\n    </button>\n  );\n}\n```\n\nReact will call your component function again. This time, `count` will be `1`. Then it will be `2`. And so on.\n\nIf you render the same component multiple times, each will get its own state. Click each button separately:\n\n<Sandpack>\n\n```js\nimport { useState } from 'react';\n\nexport default function MyApp() {\n  return (\n    <div>\n      <h1>Counters that update separately</h1>\n      <MyButton />\n      <MyButton />\n    </div>\n  );\n}\n\nfunction MyButton() {\n  const [count, setCount] = useState(0);\n\n  function handleClick() {\n    setCount(count + 1);\n  }",
+   "id": "index::structure::019"
+  },
+  {
+   "label": "S6",
+   "page": "separating-events-from-effects",
+   "section": "Limitations of Effect Events",
+   "text": "```css\nbutton { margin: 10px; }\n```\n\n</Sandpack>\n\nNow, when `increment` changes, React will re-synchronize your Effect, which will restart the interval.\n\n</Solution>\n\n#### Fix a freezing counter {/*fix-a-freezing-counter*/}\n\nThis `Timer` component keeps a `count` state variable which increases every second. The value by which it's increasing is stored in the `increment` state variable, which you can control it with the plus and minus buttons. For example, try pressing the plus button nine times, and notice that the `count` now increases each second by ten rather than by one.\n\nThere is a small issue with this user interface. You might notice that if you keep pressing the plus or minus buttons faster than once per second, the timer itself seems to pause. It only resumes after a second passes since the last time you've pressed either button. Find why this is happening, and fix the issue so that the timer ticks on *every* second without interruptions.\n\n<Hint>\n\nIt seems like the Effect which sets up the timer \"reacts\" to the `increment` value. Does the line that uses the current `increment` value in order to call `setCount` really need to be reactive?\n\n</Hint>\n\n<Sandpack>\n\n```js\nimport { useState, useEffect } from 'react';\nimport { useEffectEvent } from 'react';\n\nexport default function Timer() {\n  const [count, setCount] = useState(0);\n  const [increment, setIncrement] = useState(1);\n\n  useEffect(() => {\n    const id = setInterval(() => {\n      setCount(c => c + increment);\n    }, 1000);\n    return () => {\n      clearInterval(id);\n    };\n  }, [increment]);",
+   "id": "separating-events-from-effects::structure::069"
+  },
+  {
+   "label": "S7",
+   "page": "index",
+   "section": "Updating the screen",
+   "text": "You’ll get two things from `useState`: the current state (`count`), and the function that lets you update it (`setCount`). You can give them any names, but the convention is to write `[something, setSomething]`.\n\nThe first time the button is displayed, `count` will be `0` because you passed `0` to `useState()`. When you want to change state, call `setCount()` and pass the new value to it. Clicking this button will increment the counter:\n\n```js {5}\nfunction MyButton() {\n  const [count, setCount] = useState(0);\n\n  function handleClick() {\n    setCount(count + 1);\n  }\n\n  return (\n    <button onClick={handleClick}>\n      Clicked {count} times\n    </button>\n  );\n}\n```\n\nReact will call your component function again. This time, `count` will be `1`. Then it will be `2`. And so on.\n\nIf you render the same component multiple times, each will get its own state. Click each button separately:\n\n<Sandpack>\n\n```js\nimport { useState } from 'react';\n\nexport default function MyApp() {\n  return (\n    <div>\n      <h1>Counters that update separately</h1>\n      <MyButton />\n      <MyButton />\n    </div>\n  );\n}\n\nfunction MyButton() {\n  const [count, setCount] = useState(0);\n\n  function handleClick() {\n    setCount(count + 1);\n  }\n\n  return (\n    <button onClick={handleClick}>\n      Clicked {count} times\n    </button>\n  );\n}\n```\n\n```css\nbutton {\n  display: block;\n  margin-bottom: 5px;\n}\n```\n\n</Sandpack>\n\nNotice how each button \"remembers\" its own `count` state and doesn't affect other buttons.",
+   "id": "index::structure::020"
+  },
+  {
+   "label": "S8",
+   "page": "referencing-values-with-refs",
+   "section": "Differences between refs and state",
+   "text": "| `useRef(initialValue)` returns `{ current: initialValue }`                            | `useState(initialValue)` returns the current value of a state variable and a state setter function ( `[value, setValue]`) |\n| Doesn't trigger re-render when you change it.                                         | Triggers re-render when you change it.                                                                                    |\n| Mutable—you can modify and update `current`'s value outside of the rendering process. | \"Immutable\"—you must use the state setting function to modify state variables to queue a re-render.                       |\n| You shouldn't read (or write) the `current` value during rendering. | You can read state at any time. However, each render has its own [snapshot](/learn/state-as-a-snapshot) of state which does not change.\n\nHere is a counter button that's implemented with state:\n\n<Sandpack>\n\n```js\nimport { useState } from 'react';\n\nexport default function Counter() {\n  const [count, setCount] = useState(0);\n\n  function handleClick() {\n    setCount(count + 1);\n  }\n\n  return (\n    <button onClick={handleClick}>\n      You clicked {count} times\n    </button>\n  );\n}\n```\n\n</Sandpack>\n\nBecause the `count` value is displayed, it makes sense to use a state value for it. When the counter's value is set with `setCount()`, React re-renders the component and the screen updates to reflect the new count.\n\nIf you tried to implement this with a ref, React would never re-render the component, so you'd never see the count change! See how clicking this button **does not update its text**:\n\n<Sandpack>\n\n```js {expectedErrors: {'react-compiler': [13]}}\nimport { useRef } from 'react';\n\nexport default function Counter() {\n  let countRef = useRef(0);\n\n  function handleClick() {\n    // This doesn't re-render the component!\n    countRef.current = countRef.current + 1;\n  }\n\n  return (\n    <button onClick={handleClick}>\n      You clicked {countRef.current} times\n    </button>\n  );\n}\n```\n\n</Sandpack>\n\nThis is why reading `ref.current` during render leads to unreliable code. If you need that, use state instead.",
+   "id": "referencing-values-with-refs::structure::016"
+  }
+ ],
+ "drafts": [
+  [
+   {
+    "text": "You might expect that clicking the '+3' button will increment the counter three times because it calls `setNumber(number + 1)` three times:",
+    "citations": [
+     "S1"
+    ],
+    "coverage": 1.0,
+    "issues": [],
+    "firstCitations": null
+   },
+   {
+    "text": "However, as you might recall from the previous section, [each render's state values are fixed](/learn/state-as-a-snapshot#rendering-takes-a-snapshot-in-time), so the value of `number` inside the first render's event handler is always `0`, no matter how many times you call `setNumber(1)`:",
+    "citations": [
+     "S1"
+    ],
+    "coverage": 1.0,
+    "issues": [],
+    "firstCitations": null
+   }
+  ]
+ ],
+ "supportThreshold": 0.6,
+ "stages": [
+  {
+   "stage": "retrieve",
+   "ms": 28.0
+  },
+  {
+   "stage": "rerank",
+   "ms": 679.7
+  },
+  {
+   "stage": "generate",
+   "ms": 246485.4
+  },
+  {
+   "stage": "validate",
+   "ms": 0.6
+  }
+ ],
+ "tokens": [
+  {
+   "prompt": 3448,
+   "output": 174
+  }
+ ]
+}

@@ -69,7 +69,7 @@ ollama pull qwen2.5:7b
 make index                                # read, chunk and embed 47 pages, record the corpus version
 make ask Q="How do I clean up an effect?"
 make gate                                 # what CI runs: retrieval against the stored baseline
-make test                                 # 84 tests, no model needed
+make test                                 # 88 tests, no model needed
 make eval NAME=baseline                   # full evaluation, needs Ollama
 make serve                                # API on localhost:8000
 ```
@@ -83,6 +83,17 @@ curl -s -X POST localhost:8000/v1/answer -H 'Content-Type: application/json' \
 
 API contract and configuration: [docs/SERVICE_README.md](docs/SERVICE_README.md).
 Sample traces: [docs/sample_traces/](docs/sample_traces/).
+
+## See one answer being made
+
+[web/](web/README.md) is a static page that follows a recorded question through the pipeline: how each
+search ranked the 25 candidates, what the reranker kept, whether the confidence gate let the question
+through, what the model wrote and what the support check said about each sentence. Mistakes are shown
+as mistakes. It needs Node 24 and no model:
+
+```bash
+cd web && npm ci && npm run dev
+```
 
 ## What was built, stage by stage
 
@@ -138,6 +149,9 @@ a metric drops beyond the [regression rule](docs/EVAL_SPEC.md#regression-rule), 
 known-bad variants to prove that it can. The first run reproduced the published retrieval numbers on a
 second machine, query by query. Decision record: [ADR-002](docs/ADR-002-retrieval-gate-in-ci.md).
 
+The page in `web/` is tested in Chrome at three widths: no sideways scroll, no accessibility violation
+found by axe, keyboard navigation, and readable in under 3 seconds on a slow phone connection.
+
 Generation is slower and varies between runs, so it never blocks. A person starts the
 [Answer recordings](.github/workflows/answers.yml) workflow, which runs the full suite with the same
 model on a free CPU runner.
@@ -153,6 +167,7 @@ src/react_docs_rag/    the package
   service/             FastAPI app and configuration
   defaults.py          pool size, context size, thresholds and model names
 evals/                 full suite, regression rule, retrieval gate, labelled datasets
+web/                   React and TypeScript page over the recorded answers
 experiments/           one script per question asked while building it; src/ never imports them
 tests/                 unit tests, including every failure branch of the orchestrator
 docs/                  reports, decision records, design memo, sample traces

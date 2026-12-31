@@ -1,0 +1,371 @@
+{
+ "id": "v2-45",
+ "question": "Is Create React App still a good way to start?",
+ "status": "abstained",
+ "branch": "model_abstained",
+ "notice": "The sources do not provide information about the current status of Create React App. S6 mentions that Create React App has been deprecated, but does not indicate whether it is still considered a good way to start.",
+ "answerable": true,
+ "candidates": [
+  {
+   "id": "installation::structure::004",
+   "page": "installation",
+   "section": "Creating a React App",
+   "denseRank": 3,
+   "keywordRank": 2,
+   "fusedRank": 1,
+   "finalRank": 2,
+   "score": 5.63,
+   "kept": true
+  },
+  {
+   "id": "installation::structure::006",
+   "page": "installation",
+   "section": "Add React to an existing project",
+   "denseRank": 5,
+   "keywordRank": 6,
+   "fusedRank": 2,
+   "finalRank": 6,
+   "score": 4.43,
+   "kept": true
+  },
+  {
+   "id": "installation::structure::005",
+   "page": "installation",
+   "section": "Build a React App from Scratch",
+   "denseRank": 8,
+   "keywordRank": 4,
+   "fusedRank": 3,
+   "finalRank": 5,
+   "score": 4.81,
+   "kept": true
+  },
+  {
+   "id": "installation::structure::000",
+   "page": "installation",
+   "section": "(intro)",
+   "denseRank": 4,
+   "keywordRank": 14,
+   "fusedRank": 4,
+   "finalRank": 10,
+   "score": 3.39,
+   "kept": false
+  },
+  {
+   "id": "your-first-component::structure::017",
+   "page": "your-first-component",
+   "section": "Nesting and organizing components",
+   "denseRank": 10,
+   "keywordRank": 10,
+   "fusedRank": 5,
+   "finalRank": 8,
+   "score": 3.59,
+   "kept": true
+  },
+  {
+   "id": "creating-a-react-app::structure::013",
+   "page": "creating-a-react-app",
+   "section": "Start From Scratch",
+   "denseRank": 1,
+   "keywordRank": 35,
+   "fusedRank": 6,
+   "finalRank": 3,
+   "score": 5.24,
+   "kept": true
+  },
+  {
+   "id": "creating-a-react-app::structure::006",
+   "page": "creating-a-react-app",
+   "section": "React Router (v7)",
+   "denseRank": 14,
+   "keywordRank": 18,
+   "fusedRank": 7,
+   "finalRank": 20,
+   "score": -1.15,
+   "kept": false
+  },
+  {
+   "id": "build-a-react-app-from-scratch::structure::000",
+   "page": "build-a-react-app-from-scratch",
+   "section": "(intro)",
+   "denseRank": 6,
+   "keywordRank": 31,
+   "fusedRank": 8,
+   "finalRank": 1,
+   "score": 5.88,
+   "kept": true
+  },
+  {
+   "id": "your-first-component::structure::016",
+   "page": "your-first-component",
+   "section": "Nesting and organizing components",
+   "denseRank": 9,
+   "keywordRank": 37,
+   "fusedRank": 9,
+   "finalRank": 9,
+   "score": 3.56,
+   "kept": false
+  },
+  {
+   "id": "add-react-to-an-existing-project::structure::015",
+   "page": "add-react-to-an-existing-project",
+   "section": "Step 2: Render React components anywhere on the page",
+   "denseRank": 30,
+   "keywordRank": 15,
+   "fusedRank": 10,
+   "finalRank": 7,
+   "score": 3.67,
+   "kept": true
+  },
+  {
+   "id": "creating-a-react-app::structure::004",
+   "page": "creating-a-react-app",
+   "section": "Next.js (App Router)",
+   "denseRank": 27,
+   "keywordRank": 34,
+   "fusedRank": 11,
+   "finalRank": 19,
+   "score": -0.48,
+   "kept": false
+  },
+  {
+   "id": "creating-a-react-app::structure::000",
+   "page": "creating-a-react-app",
+   "section": "(intro)",
+   "denseRank": 2,
+   "keywordRank": 161,
+   "fusedRank": 12,
+   "finalRank": 4,
+   "score": 5.02,
+   "kept": true
+  },
+  {
+   "id": "build-a-react-app-from-scratch::structure::006",
+   "page": "build-a-react-app-from-scratch",
+   "section": "Vite",
+   "denseRank": 13,
+   "keywordRank": 86,
+   "fusedRank": 13,
+   "finalRank": 12,
+   "score": 2.16,
+   "kept": false
+  },
+  {
+   "id": "creating-a-react-app::structure::007",
+   "page": "creating-a-react-app",
+   "section": "Expo (for native apps)",
+   "denseRank": 43,
+   "keywordRank": 42,
+   "fusedRank": 14,
+   "finalRank": 18,
+   "score": 0.22,
+   "kept": false
+  },
+  {
+   "id": "synchronizing-with-effects::structure::060",
+   "page": "synchronizing-with-effects",
+   "section": "Fetching data",
+   "denseRank": 270,
+   "keywordRank": 1,
+   "fusedRank": 15,
+   "finalRank": 21,
+   "score": -3.48,
+   "kept": false
+  },
+  {
+   "id": "reusing-logic-with-custom-hooks::structure::089",
+   "page": "reusing-logic-with-custom-hooks",
+   "section": "There is more than one way to do it",
+   "denseRank": 170,
+   "keywordRank": 8,
+   "fusedRank": 16,
+   "finalRank": 22,
+   "score": -4.32,
+   "kept": false
+  },
+  {
+   "id": "build-a-react-app-from-scratch::structure::001",
+   "page": "build-a-react-app-from-scratch",
+   "section": "(intro)",
+   "denseRank": 11,
+   "keywordRank": 147,
+   "fusedRank": 17,
+   "finalRank": 17,
+   "score": 0.32,
+   "kept": false
+  },
+  {
+   "id": "thinking-in-react::structure::010",
+   "page": "thinking-in-react",
+   "section": "Step 2: Build a static version in React",
+   "denseRank": 48,
+   "keywordRank": 49,
+   "fusedRank": 18,
+   "finalRank": 25,
+   "score": -7.83,
+   "kept": false
+  },
+  {
+   "id": "tutorial-tic-tac-toe::structure::000",
+   "page": "tutorial-tic-tac-toe",
+   "section": "(intro)",
+   "denseRank": 31,
+   "keywordRank": 87,
+   "fusedRank": 19,
+   "finalRank": 14,
+   "score": 0.82,
+   "kept": false
+  },
+  {
+   "id": "lifecycle-of-reactive-effects::structure::007",
+   "page": "lifecycle-of-reactive-effects",
+   "section": "Why synchronization may need to happen more than once",
+   "denseRank": 470,
+   "keywordRank": 3,
+   "fusedRank": 20,
+   "finalRank": 15,
+   "score": 0.54,
+   "kept": false
+  },
+  {
+   "id": "reacting-to-input-with-state::structure::062",
+   "page": "reacting-to-input-with-state",
+   "section": "Step 5: Connect the event handlers to set state",
+   "denseRank": 171,
+   "keywordRank": 17,
+   "fusedRank": 21,
+   "finalRank": 23,
+   "score": -4.42,
+   "kept": false
+  },
+  {
+   "id": "creating-a-react-app::structure::014",
+   "page": "creating-a-react-app",
+   "section": "Start From Scratch",
+   "denseRank": 7,
+   "keywordRank": 390,
+   "fusedRank": 22,
+   "finalRank": 11,
+   "score": 3.02,
+   "kept": false
+  },
+  {
+   "id": "typescript::structure::041",
+   "page": "typescript",
+   "section": "Style Props",
+   "denseRank": 952,
+   "keywordRank": 5,
+   "fusedRank": 23,
+   "finalRank": 24,
+   "score": -4.99,
+   "kept": false
+  },
+  {
+   "id": "your-first-component::structure::015",
+   "page": "your-first-component",
+   "section": "Nesting and organizing components",
+   "denseRank": 112,
+   "keywordRank": 36,
+   "fusedRank": 24,
+   "finalRank": 16,
+   "score": 0.34,
+   "kept": false
+  },
+  {
+   "id": "build-a-react-app-from-scratch::structure::010",
+   "page": "build-a-react-app-from-scratch",
+   "section": "Step 2: Build Common Application Patterns",
+   "denseRank": 26,
+   "keywordRank": 171,
+   "fusedRank": 25,
+   "finalRank": 13,
+   "score": 2.04,
+   "kept": false
+  }
+ ],
+ "gate": {
+  "score": 5.88,
+  "threshold": -2.5
+ },
+ "sources": [
+  {
+   "label": "S1",
+   "page": "build-a-react-app-from-scratch",
+   "section": "(intro)",
+   "text": "<Intro>\n\nIf your app has constraints not well-served by existing frameworks, you prefer to build your own framework, or you just want to learn the basics of a React app, you can build a React app from scratch.\n\n</Intro>\n\n<DeepDive>\n\n#### Consider using a framework {/*consider-using-a-framework*/}\n\nStarting from scratch is an easy way to get started using React, but a major tradeoff to be aware of is that going this route is often the same as building your own adhoc framework. As your requirements evolve, you may need to solve more framework-like problems that our recommended frameworks already have well developed and supported solutions for.\n\nFor example, if in the future your app needs support for server-side rendering (SSR), static site generation (SSG), and/or React Server Components (RSC), you will have to implement those on your own. Similarly, future React features that require integrating at the framework level will have to be implemented on your own if you want to use them.\n\nOur recommended frameworks also help you build better performing apps. For example, reducing or eliminating waterfalls from network requests makes for a better user experience. This might not be a high priority when you are building a toy project, but if your app gains users you may want to improve its performance.\n\nGoing this route also makes it more difficult to get support, since the way you develop routing, data-fetching, and other features will be unique to your situation. You should only choose this option if you are comfortable tackling these problems on your own, or if you’re confident that you will never need these features.",
+   "id": "build-a-react-app-from-scratch::structure::000"
+  },
+  {
+   "label": "S2",
+   "page": "installation",
+   "section": "Creating a React App",
+   "text": "## Creating a React App {/*creating-a-react-app*/}\n\nIf you want to start a new React app, you can [create a React app](/learn/creating-a-react-app) using a recommended framework.",
+   "id": "installation::structure::004"
+  },
+  {
+   "label": "S3",
+   "page": "creating-a-react-app",
+   "section": "Start From Scratch",
+   "text": "## Start From Scratch {/*start-from-scratch*/}\n\nIf your app has constraints not well-served by existing frameworks, you prefer to build your own framework, or you just want to learn the basics of a React app, there are other options available for starting a React project from scratch.\n\nStarting from scratch gives you more flexibility, but does require that you make choices on which tools to use for routing, data fetching, and other common usage patterns.  It's a lot like building your own framework, instead of using a framework that already exists. The [frameworks we recommend](#full-stack-frameworks) have built-in solutions for these problems.\n\nIf you want to build your own solutions, see our guide to [build a React app from Scratch](/learn/build-a-react-app-from-scratch) for instructions on how to set up a new React project starting with a build tool like [Vite](https://vite.dev/), [Parcel](https://parceljs.org/), or [RSbuild](https://rsbuild.dev/).\n\n-----\n\n_If you’re a framework author interested in being included on this page, [please let us know](https://github.com/reactjs/react.dev/issues/new?assignees=&labels=type%3A+framework&projects=&template=3-framework.yml&title=%5BFramework%5D%3A+)._",
+   "id": "creating-a-react-app::structure::013"
+  },
+  {
+   "label": "S4",
+   "page": "creating-a-react-app",
+   "section": "(intro)",
+   "text": "<Intro>\n\nIf you want to build a new app or website with React, we recommend starting with a framework.\n\n</Intro>\n\nIf your app has constraints not well-served by existing frameworks, you prefer to build your own framework, or you just want to learn the basics of a React app, you can [build a React app from scratch](/learn/build-a-react-app-from-scratch).",
+   "id": "creating-a-react-app::structure::000"
+  },
+  {
+   "label": "S5",
+   "page": "installation",
+   "section": "Build a React App from Scratch",
+   "text": "## Build a React App from Scratch {/*build-a-react-app-from-scratch*/}\n\nIf a framework is not a good fit for your project, you prefer to build your own framework, or you just want to learn the basics of a React app you can [build a React app from scratch](/learn/build-a-react-app-from-scratch).",
+   "id": "installation::structure::005"
+  },
+  {
+   "label": "S6",
+   "page": "installation",
+   "section": "Add React to an existing project",
+   "text": "## Add React to an existing project {/*add-react-to-an-existing-project*/}\n\nIf want to try using React in your existing app or a website, you can [add React to an existing project.](/learn/add-react-to-an-existing-project)\n\n\n<Note>\n\n#### Should I use Create React App? {/*should-i-use-create-react-app*/}\n\nNo. Create React App has been deprecated. For more information, see [Sunsetting Create React App](/blog/2025/02/14/sunsetting-create-react-app).\n\n</Note>",
+   "id": "installation::structure::006"
+  },
+  {
+   "label": "S7",
+   "page": "add-react-to-an-existing-project",
+   "section": "Step 2: Render React components anywhere on the page",
+   "text": "```js src/index.js active\nimport { createRoot } from 'react-dom/client';\n\nfunction NavigationBar() {\n  // TODO: Actually implement a navigation bar\n  return <h1>Hello from React!</h1>;\n}\n\nconst domNode = document.getElementById('navigation');\nconst root = createRoot(domNode);\nroot.render(<NavigationBar />);\n```\n\n</Sandpack>\n\nNotice how the original HTML content from `index.html` is preserved, but your own `NavigationBar` React component now appears inside the `<nav id=\"navigation\">` from your HTML. Read the [`createRoot` usage documentation](/reference/react-dom/client/createRoot#rendering-a-page-partially-built-with-react) to learn more about rendering React components inside an existing HTML page.\n\nWhen you adopt React in an existing project, it's common to start with small interactive components (like buttons), and then gradually keep \"moving upwards\" until eventually your entire page is built with React. If you ever reach that point, we recommend migrating to [a React framework](/learn/creating-a-react-app) right after to get the most out of React.",
+   "id": "add-react-to-an-existing-project::structure::015"
+  },
+  {
+   "label": "S8",
+   "page": "your-first-component",
+   "section": "Nesting and organizing components",
+   "text": "Most React apps use components all the way down. This means that you won't only use components for reusable pieces like buttons, but also for larger pieces like sidebars, lists, and ultimately, complete pages! Components are a handy way to organize UI code and markup, even if some of them are only used once.\n\n[React-based frameworks](/learn/creating-a-react-app) take this a step further. Instead of using an empty HTML file and letting React \"take over\" managing the page with JavaScript, they *also* generate the HTML automatically from your React components. This allows your app to show some content before the JavaScript code loads.\n\nStill, many websites only use React to [add interactivity to existing HTML pages.](/learn/add-react-to-an-existing-project#using-react-for-a-part-of-your-existing-page) They have many root components instead of a single one for the entire page. You can use as much—or as little—React as you need.\n\n</DeepDive>\n\n<Recap>\n\nYou've just gotten your first taste of React! Let's recap some key points.\n\n* React lets you create components, **reusable UI elements for your app.**\n* In a React app, every piece of UI is a component.\n* React components are regular JavaScript functions except:\n\n  1. Their names always begin with a capital letter.\n  2. They return JSX markup.\n\n</Recap>\n\n\n\n<Challenges>\n\n#### Export the component {/*export-the-component*/}\n\nThis sandbox doesn't work because the root component is not exported:\n\n<Sandpack>\n\n```js\nfunction Profile() {\n  return (\n    <img\n      src=\"https://react.dev/images/docs/scientists/lICfvbD.jpg\"\n      alt=\"Aklilu Lemma\"\n    />\n  );\n}\n```\n\n```css\nimg { height: 181px; }\n```\n\n</Sandpack>\n\nTry to fix it yourself before looking at the solution!\n\n<Solution>\n\nAdd `export default` before the function definition like so:\n\n<Sandpack>",
+   "id": "your-first-component::structure::017"
+  }
+ ],
+ "drafts": [
+  []
+ ],
+ "supportThreshold": 0.6,
+ "stages": [
+  {
+   "stage": "retrieve",
+   "ms": 22.7
+  },
+  {
+   "stage": "rerank",
+   "ms": 859.0
+  },
+  {
+   "stage": "generate",
+   "ms": 87320.4
+  }
+ ],
+ "tokens": [
+  {
+   "prompt": 1930,
+   "output": 67
+  }
+ ]
+}

@@ -1,0 +1,371 @@
+{
+ "id": "v1-oos1",
+ "question": "How do I write a GraphQL resolver in Apollo Server?",
+ "status": "abstained",
+ "branch": "model_abstained",
+ "notice": "The provided sources do not contain information on how to write a GraphQL resolver in Apollo Server.",
+ "answerable": false,
+ "candidates": [
+  {
+   "id": "build-a-react-app-from-scratch::structure::013",
+   "page": "build-a-react-app-from-scratch",
+   "section": "Data Fetching",
+   "denseRank": 1,
+   "keywordRank": 1,
+   "fusedRank": 1,
+   "finalRank": 1,
+   "score": 1.29,
+   "kept": true
+  },
+  {
+   "id": "removing-effect-dependencies::structure::001",
+   "page": "removing-effect-dependencies",
+   "section": "Dependencies should match the code",
+   "denseRank": 86,
+   "keywordRank": 15,
+   "fusedRank": 2,
+   "finalRank": 5,
+   "score": -8.77,
+   "kept": true
+  },
+  {
+   "id": "extracting-state-logic-into-a-reducer::structure::049",
+   "page": "extracting-state-logic-into-a-reducer",
+   "section": "Writing concise reducers with Immer",
+   "denseRank": 139,
+   "keywordRank": 11,
+   "fusedRank": 3,
+   "finalRank": 8,
+   "score": -10.2,
+   "kept": true
+  },
+  {
+   "id": "lifecycle-of-reactive-effects::structure::035",
+   "page": "lifecycle-of-reactive-effects",
+   "section": "Effects \"react\" to reactive values",
+   "denseRank": 130,
+   "keywordRank": 13,
+   "fusedRank": 4,
+   "finalRank": 17,
+   "score": -10.9,
+   "kept": false
+  },
+  {
+   "id": "describing-the-ui::structure::029",
+   "page": "describing-the-ui",
+   "section": "Your UI as a tree",
+   "denseRank": 67,
+   "keywordRank": 33,
+   "fusedRank": 5,
+   "finalRank": 23,
+   "score": -11.1,
+   "kept": false
+  },
+  {
+   "id": "build-a-react-app-from-scratch::structure::012",
+   "page": "build-a-react-app-from-scratch",
+   "section": "Data Fetching",
+   "denseRank": 87,
+   "keywordRank": 26,
+   "fusedRank": 6,
+   "finalRank": 24,
+   "score": -11.2,
+   "kept": false
+  },
+  {
+   "id": "synchronizing-with-effects::structure::006",
+   "page": "synchronizing-with-effects",
+   "section": "How to write an Effect",
+   "denseRank": 413,
+   "keywordRank": 2,
+   "fusedRank": 7,
+   "finalRank": 18,
+   "score": -10.98,
+   "kept": false
+  },
+  {
+   "id": "creating-a-react-app::structure::010",
+   "page": "creating-a-react-app",
+   "section": "Other frameworks",
+   "denseRank": 100,
+   "keywordRank": 25,
+   "fusedRank": 8,
+   "finalRank": 9,
+   "score": -10.43,
+   "kept": false
+  },
+  {
+   "id": "lifecycle-of-reactive-effects::structure::059",
+   "page": "lifecycle-of-reactive-effects",
+   "section": "What to do when you don't want to re-synchronize",
+   "denseRank": 460,
+   "keywordRank": 4,
+   "fusedRank": 9,
+   "finalRank": 15,
+   "score": -10.79,
+   "kept": false
+  },
+  {
+   "id": "rsc-sandbox-test::structure::019",
+   "page": "rsc-sandbox-test",
+   "section": "Flight Data Types in Server Actions",
+   "denseRank": 11,
+   "keywordRank": 259,
+   "fusedRank": 10,
+   "finalRank": 16,
+   "score": -10.81,
+   "kept": false
+  },
+  {
+   "id": "conditional-rendering::structure::029",
+   "page": "conditional-rendering",
+   "section": "Conditionally assigning JSX to a variable",
+   "denseRank": 573,
+   "keywordRank": 6,
+   "fusedRank": 11,
+   "finalRank": 7,
+   "score": -10.12,
+   "kept": true
+  },
+  {
+   "id": "keeping-components-pure::structure::003",
+   "page": "keeping-components-pure",
+   "section": "Purity: Components as formulas",
+   "denseRank": 1663,
+   "keywordRank": 3,
+   "fusedRank": 12,
+   "finalRank": 19,
+   "score": -10.99,
+   "kept": false
+  },
+  {
+   "id": "lifecycle-of-reactive-effects::structure::127",
+   "page": "lifecycle-of-reactive-effects",
+   "section": "What to do when you don't want to re-synchronize",
+   "denseRank": 2,
+   "keywordRank": null,
+   "fusedRank": 13,
+   "finalRank": 12,
+   "score": -10.74,
+   "kept": false
+  },
+  {
+   "id": "lifecycle-of-reactive-effects::structure::147",
+   "page": "lifecycle-of-reactive-effects",
+   "section": "What to do when you don't want to re-synchronize",
+   "denseRank": 3,
+   "keywordRank": null,
+   "fusedRank": 14,
+   "finalRank": 13,
+   "score": -10.74,
+   "kept": false
+  },
+  {
+   "id": "lifecycle-of-reactive-effects::structure::018",
+   "page": "lifecycle-of-reactive-effects",
+   "section": "Thinking from the Effect's perspective",
+   "denseRank": 2195,
+   "keywordRank": 5,
+   "fusedRank": 15,
+   "finalRank": 20,
+   "score": -11.03,
+   "kept": false
+  },
+  {
+   "id": "add-react-to-an-existing-project::structure::006",
+   "page": "add-react-to-an-existing-project",
+   "section": "Step 1: Set up a modular JavaScript environment",
+   "denseRank": 945,
+   "keywordRank": 8,
+   "fusedRank": 16,
+   "finalRank": 21,
+   "score": -11.06,
+   "kept": false
+  },
+  {
+   "id": "lifecycle-of-reactive-effects::structure::137",
+   "page": "lifecycle-of-reactive-effects",
+   "section": "What to do when you don't want to re-synchronize",
+   "denseRank": 4,
+   "keywordRank": null,
+   "fusedRank": 17,
+   "finalRank": 14,
+   "score": -10.74,
+   "kept": false
+  },
+  {
+   "id": "removing-effect-dependencies::structure::000",
+   "page": "removing-effect-dependencies",
+   "section": "(intro)",
+   "denseRank": 1617,
+   "keywordRank": 7,
+   "fusedRank": 18,
+   "finalRank": 22,
+   "score": -11.09,
+   "kept": false
+  },
+  {
+   "id": "lifecycle-of-reactive-effects::structure::003",
+   "page": "lifecycle-of-reactive-effects",
+   "section": "The lifecycle of an Effect",
+   "denseRank": 78,
+   "keywordRank": 61,
+   "fusedRank": 19,
+   "finalRank": 6,
+   "score": -9.41,
+   "kept": true
+  },
+  {
+   "id": "lifecycle-of-reactive-effects::structure::135",
+   "page": "lifecycle-of-reactive-effects",
+   "section": "What to do when you don't want to re-synchronize",
+   "denseRank": 5,
+   "keywordRank": null,
+   "fusedRank": 20,
+   "finalRank": 2,
+   "score": -7.3,
+   "kept": true
+  },
+  {
+   "id": "creating-a-react-app::structure::001",
+   "page": "creating-a-react-app",
+   "section": "Full-stack frameworks",
+   "denseRank": 1110,
+   "keywordRank": 9,
+   "fusedRank": 21,
+   "finalRank": 25,
+   "score": -11.38,
+   "kept": false
+  },
+  {
+   "id": "lifecycle-of-reactive-effects::structure::126",
+   "page": "lifecycle-of-reactive-effects",
+   "section": "What to do when you don't want to re-synchronize",
+   "denseRank": 8,
+   "keywordRank": 1784,
+   "fusedRank": 22,
+   "finalRank": 4,
+   "score": -8.42,
+   "kept": true
+  },
+  {
+   "id": "lifecycle-of-reactive-effects::structure::145",
+   "page": "lifecycle-of-reactive-effects",
+   "section": "What to do when you don't want to re-synchronize",
+   "denseRank": 6,
+   "keywordRank": null,
+   "fusedRank": 23,
+   "finalRank": 3,
+   "score": -7.3,
+   "kept": true
+  },
+  {
+   "id": "rsc-sandbox-test::structure::007",
+   "page": "rsc-sandbox-test",
+   "section": "Flight Data Types",
+   "denseRank": 12,
+   "keywordRank": 743,
+   "fusedRank": 24,
+   "finalRank": 10,
+   "score": -10.56,
+   "kept": false
+  },
+  {
+   "id": "extracting-state-logic-into-a-reducer::structure::113",
+   "page": "extracting-state-logic-into-a-reducer",
+   "section": "Writing concise reducers with Immer",
+   "denseRank": 14,
+   "keywordRank": 586,
+   "fusedRank": 25,
+   "finalRank": 11,
+   "score": -10.6,
+   "kept": false
+  }
+ ],
+ "gate": {
+  "score": 1.29,
+  "threshold": -2.5
+ },
+ "sources": [
+  {
+   "label": "S1",
+   "page": "build-a-react-app-from-scratch",
+   "section": "Data Fetching",
+   "text": "### Data Fetching {/*data-fetching*/}\n\nFetching data from a server or other data source is a key part of most applications. Doing this properly requires handling loading states, error states, and caching the fetched data, which can be complex.\n\nPurpose-built data fetching libraries do the hard work of fetching and caching the data for you, letting you focus on what data your app needs and how to display it.  These libraries are typically used directly in your components, but can also be integrated into routing loaders for faster pre-fetching and better performance, and in server rendering as well.\n\nNote that fetching data directly in components can lead to slower loading times due to network request waterfalls, so we recommend prefetching data in router loaders or on the server as much as possible!  This allows a page's data to be fetched all at once as the page is being displayed.\n\nIf you're fetching data from most backends or REST-style APIs, we suggest using:\n\n- [TanStack Query](https://tanstack.com/query/)\n- [SWR](https://swr.vercel.app/)\n- [RTK Query](https://redux-toolkit.js.org/rtk-query/overview)\n\nIf you're fetching data from a GraphQL API, we suggest using:\n\n- [Apollo](https://www.apollographql.com/docs/react)\n- [Relay](https://relay.dev/)",
+   "id": "build-a-react-app-from-scratch::structure::013"
+  },
+  {
+   "label": "S2",
+   "page": "lifecycle-of-reactive-effects",
+   "section": "What to do when you don't want to re-synchronize",
+   "text": "}\n    return fetchPlaces(match[1]);\n  } else throw Error('Expected URL like \"/planets\" or \"/planets/earth/places\". Received: \"' + url + '\".');\n}\n\nasync function fetchPlanets() {\n  return new Promise(resolve => {\n    setTimeout(() => {\n      resolve([{\n        id: 'earth',\n        name: 'Earth'\n      }, {\n        id: 'venus',\n        name: 'Venus'\n      }, {\n        id: 'mars',\n        name: 'Mars'\n      }]);\n    }, 1000);\n  });\n}\n\nasync function fetchPlaces(planetId) {\n  if (typeof planetId !== 'string') {\n    throw Error(\n      'fetchPlaces(planetId) expects a string argument. ' +\n      'Instead received: ' + planetId + '.'\n    );\n  }\n  return new Promise(resolve => {\n    setTimeout(() => {\n      if (planetId === 'earth') {\n        resolve([{\n          id: 'laos',\n          name: 'Laos'\n        }, {\n          id: 'spain',\n          name: 'Spain'\n        }, {\n          id: 'vietnam',\n          name: 'Vietnam'\n        }]);\n      } else if (planetId === 'venus') {\n        resolve([{\n          id: 'aurelia',\n          name: 'Aurelia'\n        }, {\n          id: 'diana-chasma',\n          name: 'Diana Chasma'\n        }, {",
+   "id": "lifecycle-of-reactive-effects::structure::135"
+  },
+  {
+   "label": "S3",
+   "page": "lifecycle-of-reactive-effects",
+   "section": "What to do when you don't want to re-synchronize",
+   "text": "}\n    return fetchPlaces(match[1]);\n  } else throw Error('Expected URL like \"/planets\" or \"/planets/earth/places\". Received: \"' + url + '\".');\n}\n\nasync function fetchPlanets() {\n  return new Promise(resolve => {\n    setTimeout(() => {\n      resolve([{\n        id: 'earth',\n        name: 'Earth'\n      }, {\n        id: 'venus',\n        name: 'Venus'\n      }, {\n        id: 'mars',\n        name: 'Mars'\n      }]);\n    }, 1000);\n  });\n}\n\nasync function fetchPlaces(planetId) {\n  if (typeof planetId !== 'string') {\n    throw Error(\n      'fetchPlaces(planetId) expects a string argument. ' +\n      'Instead received: ' + planetId + '.'\n    );\n  }\n  return new Promise(resolve => {\n    setTimeout(() => {\n      if (planetId === 'earth') {\n        resolve([{\n          id: 'laos',\n          name: 'Laos'\n        }, {\n          id: 'spain',\n          name: 'Spain'\n        }, {\n          id: 'vietnam',\n          name: 'Vietnam'\n        }]);\n      } else if (planetId === 'venus') {\n        resolve([{\n          id: 'aurelia',\n          name: 'Aurelia'\n        }, {\n          id: 'diana-chasma',\n          name: 'Diana Chasma'\n        }, {",
+   "id": "lifecycle-of-reactive-effects::structure::145"
+  },
+  {
+   "label": "S4",
+   "page": "lifecycle-of-reactive-effects",
+   "section": "What to do when you don't want to re-synchronize",
+   "text": "async function fetchPlanets() {\n  return new Promise(resolve => {\n    setTimeout(() => {\n      resolve([{\n        id: 'earth',\n        name: 'Earth'\n      }, {\n        id: 'venus',\n        name: 'Venus'\n      }, {\n        id: 'mars',\n        name: 'Mars'\n      }]);\n    }, 1000);\n  });\n}\n\nasync function fetchPlaces(planetId) {\n  if (typeof planetId !== 'string') {\n    throw Error(\n      'fetchPlaces(planetId) expects a string argument. ' +\n      'Instead received: ' + planetId + '.'\n    );\n  }\n  return new Promise(resolve => {\n    setTimeout(() => {\n      if (planetId === 'earth') {\n        resolve([{\n          id: 'laos',\n          name: 'Laos'\n        }, {\n          id: 'spain',\n          name: 'Spain'\n        }, {\n          id: 'vietnam',\n          name: 'Vietnam'\n        }]);\n      } else if (planetId === 'venus') {\n        resolve([{\n          id: 'aurelia',\n          name: 'Aurelia'\n        }, {\n          id: 'diana-chasma',\n          name: 'Diana Chasma'\n        }, {\n          id: 'kumsong-vallis',\n          name: 'Kŭmsŏng Vallis'\n        }]);\n      } else if (planetId === 'mars') {\n        resolve([{\n          id: 'aluminum-city',\n          name: 'Aluminum City'\n        }, {\n          id: 'new-new-york',\n          name: 'New New York'\n        }, {\n          id: 'vishniac',\n          name: 'Vishniac'\n        }]);\n      } else throw Error('Unknown planet ID: ' + planetId);\n    }, 1000);\n  });\n}\n```",
+   "id": "lifecycle-of-reactive-effects::structure::126"
+  },
+  {
+   "label": "S5",
+   "page": "removing-effect-dependencies",
+   "section": "Dependencies should match the code",
+   "text": "## Dependencies should match the code {/*dependencies-should-match-the-code*/}\n\nWhen you write an Effect, you first specify how to [start and stop](/learn/lifecycle-of-reactive-effects#the-lifecycle-of-an-effect) whatever you want your Effect to be doing:\n\n```js {5-7}\nconst serverUrl = 'https://localhost:1234';\n\nfunction ChatRoom({ roomId }) {\n  useEffect(() => {\n    const connection = createConnection(serverUrl, roomId);\n    connection.connect();\n    return () => connection.disconnect();\n  \t// ...\n}\n```\n\nThen, if you leave the Effect dependencies empty (`[]`), the linter will suggest the correct dependencies:\n\n<Sandpack>\n\n```js\nimport { useState, useEffect } from 'react';\nimport { createConnection } from './chat.js';\n\nconst serverUrl = 'https://localhost:1234';\n\nfunction ChatRoom({ roomId }) {\n  useEffect(() => {\n    const connection = createConnection(serverUrl, roomId);\n    connection.connect();\n    return () => connection.disconnect();\n  }, []); // <-- Fix the mistake here!\n  return <h1>Welcome to the {roomId} room!</h1>;\n}",
+   "id": "removing-effect-dependencies::structure::001"
+  },
+  {
+   "label": "S6",
+   "page": "lifecycle-of-reactive-effects",
+   "section": "The lifecycle of an Effect",
+   "text": "## The lifecycle of an Effect {/*the-lifecycle-of-an-effect*/}\n\nEvery React component goes through the same lifecycle:\n\n- A component _mounts_ when it's added to the screen.\n- A component _updates_ when it receives new props or state, usually in response to an interaction.\n- A component _unmounts_ when it's removed from the screen.\n\n**It's a good way to think about components, but _not_ about Effects.** Instead, try to think about each Effect independently from your component's lifecycle. An Effect describes how to [synchronize an external system](/learn/synchronizing-with-effects) to the current props and state. As your code changes, synchronization will need to happen more or less often.\n\nTo illustrate this point, consider this Effect connecting your component to a chat server:\n\n```js\nconst serverUrl = 'https://localhost:1234';\n\nfunction ChatRoom({ roomId }) {\n  useEffect(() => {\n    const connection = createConnection(serverUrl, roomId);\n    connection.connect();\n    return () => {\n      connection.disconnect();\n    };\n  }, [roomId]);\n  // ...\n}\n```\n\nYour Effect's body specifies how to **start synchronizing:**\n\n```js {2-3}\n    // ...\n    const connection = createConnection(serverUrl, roomId);\n    connection.connect();\n    return () => {\n      connection.disconnect();\n    };\n    // ...\n```\n\nThe cleanup function returned by your Effect specifies how to **stop synchronizing:**\n\n```js {5}\n    // ...\n    const connection = createConnection(serverUrl, roomId);\n    connection.connect();\n    return () => {\n      connection.disconnect();\n    };\n    // ...\n```\n\nIntuitively, you might think that React would **start synchronizing** when your component mounts and **stop synchronizing** when your component unmounts. However, this is not the end of the story! Sometimes, it may also be necessary to **start and stop synchronizing multiple times** while the component remains mounted.\n\nLet's look at _why_ this is necessary, _when_ it happens, and _how_ you can control this behavior.\n\n<Note>",
+   "id": "lifecycle-of-reactive-effects::structure::003"
+  },
+  {
+   "label": "S7",
+   "page": "conditional-rendering",
+   "section": "Conditionally assigning JSX to a variable",
+   "text": "</Sandpack>\n\n<Solution>\n\nThis should do the trick:\n\n<Sandpack>\n\n```js\nfunction Item({ name, importance }) {\n  return (\n    <li className=\"item\">\n      {name}\n      {importance > 0 && ' '}\n      {importance > 0 &&\n        <i>(Importance: {importance})</i>\n      }\n    </li>\n  );\n}\n\nexport default function PackingList() {\n  return (\n    <section>\n      <h1>Sally Ride's Packing List</h1>\n      <ul>\n        <Item\n          importance={9}\n          name=\"Space suit\"\n        />\n        <Item\n          importance={0}\n          name=\"Helmet with a golden leaf\"\n        />\n        <Item\n          importance={6}\n          name=\"Photo of Tam\"\n        />\n      </ul>\n    </section>\n  );\n}\n```\n\n</Sandpack>\n\nNote that you must write `importance > 0 && ...` rather than `importance && ...` so that if the `importance` is `0`, `0` isn't rendered as the result!\n\nIn this solution, two separate conditions are used to insert a space between the name and the importance label. Alternatively, you could use a Fragment with a leading space: `importance > 0 && <> <i>...</i></>` or add a space immediately inside the `<i>`:  `importance > 0 && <i> ...</i>`.\n\n</Solution>\n\n#### Refactor a series of `? :` to `if` and variables {/*refactor-a-series-of---to-if-and-variables*/}\n\nThis `Drink` component uses a series of `? :` conditions to show different information depending on whether the `name` prop is `\"tea\"` or `\"coffee\"`. The problem is that the information about each drink is spread across multiple conditions. Refactor this code to use a single `if` statement instead of three `? :` conditions.\n\n<Sandpack>",
+   "id": "conditional-rendering::structure::029"
+  },
+  {
+   "label": "S8",
+   "page": "extracting-state-logic-into-a-reducer",
+   "section": "Writing concise reducers with Immer",
+   "text": "## Writing concise reducers with Immer {/*writing-concise-reducers-with-immer*/}\n\nJust like with [updating objects](/learn/updating-objects-in-state#write-concise-update-logic-with-immer) and [arrays](/learn/updating-arrays-in-state#write-concise-update-logic-with-immer) in regular state, you can use the Immer library to make reducers more concise. Here, [`useImmerReducer`](https://github.com/immerjs/use-immer#useimmerreducer) lets you mutate the state with `push` or `arr[i] =` assignment:\n\n<Sandpack>\n\n```js src/App.js\nimport { useImmerReducer } from 'use-immer';\nimport AddTask from './AddTask.js';\nimport TaskList from './TaskList.js';",
+   "id": "extracting-state-logic-into-a-reducer::structure::049"
+  }
+ ],
+ "drafts": [
+  []
+ ],
+ "supportThreshold": 0.6,
+ "stages": [
+  {
+   "stage": "retrieve",
+   "ms": 30.8
+  },
+  {
+   "stage": "rerank",
+   "ms": 891.0
+  },
+  {
+   "stage": "generate",
+   "ms": 230316.9
+  }
+ ],
+ "tokens": [
+  {
+   "prompt": 2982,
+   "output": 44
+  }
+ ]
+}

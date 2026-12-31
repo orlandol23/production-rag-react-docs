@@ -1,0 +1,394 @@
+{
+ "id": "v2-39",
+ "question": "How do I avoid showing stale results when a request finishes after the user has moved on?",
+ "status": "answered",
+ "branch": "happy_path",
+ "notice": null,
+ "answerable": true,
+ "candidates": [
+  {
+   "id": "you-might-not-need-an-effect::structure::065",
+   "page": "you-might-not-need-an-effect",
+   "section": "Fetching data",
+   "denseRank": 2,
+   "keywordRank": 4,
+   "fusedRank": 1,
+   "finalRank": 2,
+   "score": -2.77,
+   "kept": true
+  },
+  {
+   "id": "synchronizing-with-effects::structure::058",
+   "page": "synchronizing-with-effects",
+   "section": "Fetching data",
+   "denseRank": 1,
+   "keywordRank": 14,
+   "fusedRank": 2,
+   "finalRank": 3,
+   "score": -2.78,
+   "kept": true
+  },
+  {
+   "id": "you-might-not-need-an-effect::structure::064",
+   "page": "you-might-not-need-an-effect",
+   "section": "Fetching data",
+   "denseRank": 8,
+   "keywordRank": 11,
+   "fusedRank": 3,
+   "finalRank": 14,
+   "score": -7.68,
+   "kept": false
+  },
+  {
+   "id": "synchronizing-with-effects::structure::059",
+   "page": "synchronizing-with-effects",
+   "section": "Fetching data",
+   "denseRank": 4,
+   "keywordRank": 27,
+   "fusedRank": 4,
+   "finalRank": 12,
+   "score": -7.11,
+   "kept": false
+  },
+  {
+   "id": "you-might-not-need-an-effect::structure::066",
+   "page": "you-might-not-need-an-effect",
+   "section": "Fetching data",
+   "denseRank": 12,
+   "keywordRank": 19,
+   "fusedRank": 5,
+   "finalRank": 13,
+   "score": -7.21,
+   "kept": false
+  },
+  {
+   "id": "synchronizing-with-effects::structure::050",
+   "page": "synchronizing-with-effects",
+   "section": "How to handle the Effect firing twice in development?",
+   "denseRank": 13,
+   "keywordRank": 18,
+   "fusedRank": 6,
+   "finalRank": 18,
+   "score": -8.87,
+   "kept": false
+  },
+  {
+   "id": "queueing-a-series-of-state-updates::structure::021",
+   "page": "queueing-a-series-of-state-updates",
+   "section": "Naming conventions",
+   "denseRank": 28,
+   "keywordRank": 6,
+   "fusedRank": 7,
+   "finalRank": 6,
+   "score": -3.82,
+   "kept": true
+  },
+  {
+   "id": "lifecycle-of-reactive-effects::structure::090",
+   "page": "lifecycle-of-reactive-effects",
+   "section": "What to do when you don't want to re-synchronize",
+   "denseRank": 19,
+   "keywordRank": 23,
+   "fusedRank": 8,
+   "finalRank": 9,
+   "score": -6.21,
+   "kept": false
+  },
+  {
+   "id": "you-might-not-need-an-effect::structure::025",
+   "page": "you-might-not-need-an-effect",
+   "section": "Adjusting some state when a prop changes",
+   "denseRank": 15,
+   "keywordRank": 33,
+   "fusedRank": 9,
+   "finalRank": 7,
+   "score": -4.44,
+   "kept": true
+  },
+  {
+   "id": "you-might-not-need-an-effect::structure::035",
+   "page": "you-might-not-need-an-effect",
+   "section": "Sending a POST request",
+   "denseRank": 62,
+   "keywordRank": 5,
+   "fusedRank": 10,
+   "finalRank": 8,
+   "score": -5.28,
+   "kept": true
+  },
+  {
+   "id": "synchronizing-with-effects::structure::039",
+   "page": "synchronizing-with-effects",
+   "section": "Step 3: Add cleanup if needed",
+   "denseRank": 41,
+   "keywordRank": 15,
+   "fusedRank": 11,
+   "finalRank": 20,
+   "score": -8.97,
+   "kept": false
+  },
+  {
+   "id": "render-and-commit::structure::005",
+   "page": "render-and-commit",
+   "section": "Re-renders when state updates",
+   "denseRank": 16,
+   "keywordRank": 47,
+   "fusedRank": 12,
+   "finalRank": 23,
+   "score": -10.23,
+   "kept": false
+  },
+  {
+   "id": "rsc-sandbox-test::structure::016",
+   "page": "rsc-sandbox-test",
+   "section": "Promise Streaming with use()",
+   "denseRank": 11,
+   "keywordRank": 68,
+   "fusedRank": 13,
+   "finalRank": 25,
+   "score": -10.74,
+   "kept": false
+  },
+  {
+   "id": "you-might-not-need-an-effect::structure::062",
+   "page": "you-might-not-need-an-effect",
+   "section": "Fetching data",
+   "denseRank": 39,
+   "keywordRank": 25,
+   "fusedRank": 14,
+   "finalRank": 16,
+   "score": -8.63,
+   "kept": false
+  },
+  {
+   "id": "you-might-not-need-an-effect::structure::019",
+   "page": "you-might-not-need-an-effect",
+   "section": "Resetting all state when a prop changes",
+   "denseRank": 127,
+   "keywordRank": 2,
+   "fusedRank": 15,
+   "finalRank": 1,
+   "score": -0.67,
+   "kept": true
+  },
+  {
+   "id": "lifecycle-of-reactive-effects::structure::086",
+   "page": "lifecycle-of-reactive-effects",
+   "section": "What to do when you don't want to re-synchronize",
+   "denseRank": 30,
+   "keywordRank": 41,
+   "fusedRank": 16,
+   "finalRank": 4,
+   "score": -3.45,
+   "kept": true
+  },
+  {
+   "id": "separating-events-from-effects::structure::054",
+   "page": "separating-events-from-effects",
+   "section": "Reading latest props and state with Effect Events",
+   "denseRank": 61,
+   "keywordRank": 20,
+   "fusedRank": 17,
+   "finalRank": 11,
+   "score": -6.63,
+   "kept": false
+  },
+  {
+   "id": "you-might-not-need-an-effect::structure::063",
+   "page": "you-might-not-need-an-effect",
+   "section": "Fetching data",
+   "denseRank": 14,
+   "keywordRank": 115,
+   "fusedRank": 18,
+   "finalRank": 15,
+   "score": -8.28,
+   "kept": false
+  },
+  {
+   "id": "reusing-logic-with-custom-hooks::structure::001",
+   "page": "reusing-logic-with-custom-hooks",
+   "section": "Custom Hooks: Sharing logic between components",
+   "denseRank": 42,
+   "keywordRank": 51,
+   "fusedRank": 19,
+   "finalRank": 24,
+   "score": -10.44,
+   "kept": false
+  },
+  {
+   "id": "reacting-to-input-with-state::structure::001",
+   "page": "reacting-to-input-with-state",
+   "section": "How declarative UI compares to imperative",
+   "denseRank": 510,
+   "keywordRank": 1,
+   "fusedRank": 20,
+   "finalRank": 21,
+   "score": -9.36,
+   "kept": false
+  },
+  {
+   "id": "synchronizing-with-effects::structure::043",
+   "page": "synchronizing-with-effects",
+   "section": "Step 3: Add cleanup if needed",
+   "denseRank": 52,
+   "keywordRank": 50,
+   "fusedRank": 21,
+   "finalRank": 22,
+   "score": -9.86,
+   "kept": false
+  },
+  {
+   "id": "lifecycle-of-reactive-effects::structure::085",
+   "page": "lifecycle-of-reactive-effects",
+   "section": "What to do when you don't want to re-synchronize",
+   "denseRank": 519,
+   "keywordRank": 3,
+   "fusedRank": 22,
+   "finalRank": 5,
+   "score": -3.45,
+   "kept": true
+  },
+  {
+   "id": "tutorial-tic-tac-toe::structure::089",
+   "page": "tutorial-tic-tac-toe",
+   "section": "Why immutability is important",
+   "denseRank": 211,
+   "keywordRank": 12,
+   "fusedRank": 23,
+   "finalRank": 19,
+   "score": -8.9,
+   "kept": false
+  },
+  {
+   "id": "synchronizing-with-effects::structure::125",
+   "page": "synchronizing-with-effects",
+   "section": "Putting it all together",
+   "denseRank": 3,
+   "keywordRank": 592,
+   "fusedRank": 24,
+   "finalRank": 10,
+   "score": -6.38,
+   "kept": false
+  },
+  {
+   "id": "synchronizing-with-effects::structure::057",
+   "page": "synchronizing-with-effects",
+   "section": "Fetching data",
+   "denseRank": 5,
+   "keywordRank": 462,
+   "fusedRank": 25,
+   "finalRank": 17,
+   "score": -8.81,
+   "kept": false
+  }
+ ],
+ "gate": {
+  "score": -0.67,
+  "threshold": -2.5
+ },
+ "sources": [
+  {
+   "label": "S1",
+   "page": "you-might-not-need-an-effect",
+   "section": "Resetting all state when a prop changes",
+   "text": "### Resetting all state when a prop changes {/*resetting-all-state-when-a-prop-changes*/}\n\nThis `ProfilePage` component receives a `userId` prop. The page contains a comment input, and you use a `comment` state variable to hold its value. One day, you notice a problem: when you navigate from one profile to another, the `comment` state does not get reset. As a result, it's easy to accidentally post a comment on a wrong user's profile. To fix the issue, you want to clear out the `comment` state variable whenever the `userId` changes:\n\n```js {expectedErrors: {'react-compiler': [6]}} {4-7}\nexport default function ProfilePage({ userId }) {\n  const [comment, setComment] = useState('');\n\n  // 🔴 Avoid: Resetting state on prop change in an Effect\n  useEffect(() => {\n    setComment('');\n  }, [userId]);\n  // ...\n}\n```\n\nThis is inefficient because `ProfilePage` and its children will first render with the stale value, and then render again. It is also complicated because you'd need to do this in *every* component that has some state inside `ProfilePage`. For example, if the comment UI is nested, you'd want to clear out nested comment state too.\n\nInstead, you can tell React that each user's profile is conceptually a _different_ profile by giving it an explicit key. Split your component in two and pass a `key` attribute from the outer component to the inner one:\n\n```js {5,11-12}\nexport default function ProfilePage({ userId }) {\n  return (\n    <Profile\n      userId={userId}\n      key={userId}\n    />\n  );\n}\n\nfunction Profile({ userId }) {\n  // ✅ This and any other state below will reset on key change automatically\n  const [comment, setComment] = useState('');\n  // ...\n}\n```",
+   "id": "you-might-not-need-an-effect::structure::019"
+  },
+  {
+   "label": "S2",
+   "page": "you-might-not-need-an-effect",
+   "section": "Fetching data",
+   "text": "However, the code above has a bug. Imagine you type `\"hello\"` fast. Then the `query` will change from `\"h\"`, to `\"he\"`, `\"hel\"`, `\"hell\"`, and `\"hello\"`. This will kick off separate fetches, but there is no guarantee about which order the responses will arrive in. For example, the `\"hell\"` response may arrive *after* the `\"hello\"` response. Since it will call `setResults()` last, you will be displaying the wrong search results. This is called a [\"race condition\"](https://en.wikipedia.org/wiki/Race_condition): two different requests \"raced\" against each other and came in a different order than you expected.\n\n**To fix the race condition, you need to [add a cleanup function](/learn/synchronizing-with-effects#fetching-data) to ignore stale responses:**\n\n```js {5,7,9,11-13}\nfunction SearchResults({ query }) {\n  const [results, setResults] = useState([]);\n  const [page, setPage] = useState(1);\n  useEffect(() => {\n    let ignore = false;\n    fetchResults(query, page).then(json => {\n      if (!ignore) {\n        setResults(json);\n      }\n    });\n    return () => {\n      ignore = true;\n    };\n  }, [query, page]);\n\n  function handleNextPageClick() {\n    setPage(page + 1);\n  }\n  // ...\n}\n```\n\nThis ensures that when your Effect fetches data, all responses except the last requested one will be ignored.\n\nHandling race conditions is not the only difficulty with implementing data fetching. You might also want to think about caching responses (so that the user can click Back and see the previous screen instantly), how to fetch data on the server (so that the initial server-rendered HTML contains the fetched content instead of a spinner), and how to avoid network waterfalls (so that a child can fetch data without waiting for every parent).",
+   "id": "you-might-not-need-an-effect::structure::065"
+  },
+  {
+   "label": "S3",
+   "page": "synchronizing-with-effects",
+   "section": "Fetching data",
+   "text": "### Fetching data {/*fetching-data*/}\n\nIf your Effect fetches something, the cleanup function should either [abort the fetch](https://developer.mozilla.org/en-US/docs/Web/API/AbortController) or ignore its result:\n\n```js {2,6,13-15}\nuseEffect(() => {\n  let ignore = false;\n\n  async function startFetching() {\n    const json = await fetchTodos(userId);\n    if (!ignore) {\n      setTodos(json);\n    }\n  }\n\n  startFetching();\n\n  return () => {\n    ignore = true;\n  };\n}, [userId]);\n```\n\nYou can't \"undo\" a network request that already happened, but your cleanup function should ensure that the fetch that's _not relevant anymore_ does not keep affecting your application. If the `userId` changes from `'Alice'` to `'Bob'`, cleanup ensures that the `'Alice'` response is ignored even if it arrives after `'Bob'`.\n\n**In development, you will see two fetches in the Network tab.** There is nothing wrong with that. With the approach above, the first Effect will immediately get cleaned up so its copy of the `ignore` variable will be set to `true`. So even though there is an extra request, it won't affect the state thanks to the `if (!ignore)` check.\n\n**In production, there will only be one request.** If the second request in development is bothering you, the best approach is to use a solution that deduplicates requests and caches their responses between components:\n\n```js\nfunction TodoList() {\n  const todos = useSomeDataLibrary(`/api/user/${userId}/todos`);\n  // ...\n```\n\nThis will not only improve the development experience, but also make your application feel faster. For example, the user pressing the Back button won't have to wait for some data to load again because it will be cached. You can either build such a cache yourself or use one of the many alternatives to manual fetching in Effects.\n\n<DeepDive>",
+   "id": "synchronizing-with-effects::structure::058"
+  },
+  {
+   "label": "S4",
+   "page": "lifecycle-of-reactive-effects",
+   "section": "What to do when you don't want to re-synchronize",
+   "text": "```css\nbody {\n  height: 200px;\n}\n```\n\n</Sandpack>\n\nIn both of these cases, `canMove` is a reactive variable that you read inside the Effect. This is why it must be specified in the list of Effect dependencies. This ensures that the Effect re-synchronizes after every change to its value.\n\n</Solution>\n\n#### Investigate a stale value bug {/*investigate-a-stale-value-bug*/}\n\nIn this example, the pink dot should move when the checkbox is on, and should stop moving when the checkbox is off. The logic for this has already been implemented: the `handleMove` event handler checks the `canMove` state variable.\n\nHowever, for some reason, the `canMove` state variable inside `handleMove` appears to be \"stale\": it's always `true`, even after you tick off the checkbox. How is this possible? Find the mistake in the code and fix it.\n\n<Hint>\n\nIf you see a linter rule being suppressed, remove the suppression! That's where the mistakes usually are.\n\n</Hint>\n\n<Sandpack>\n\n```js {expectedErrors: {'react-compiler': [16]}}\nimport { useState, useEffect } from 'react';\n\nexport default function App() {\n  const [position, setPosition] = useState({ x: 0, y: 0 });\n  const [canMove, setCanMove] = useState(true);\n\n  function handleMove(e) {\n    if (canMove) {\n      setPosition({ x: e.clientX, y: e.clientY });\n    }\n  }\n\n  useEffect(() => {\n    window.addEventListener('pointermove', handleMove);\n    return () => window.removeEventListener('pointermove', handleMove);\n    // eslint-disable-next-line react-hooks/exhaustive-deps\n  }, []);",
+   "id": "lifecycle-of-reactive-effects::structure::086"
+  },
+  {
+   "label": "S5",
+   "page": "lifecycle-of-reactive-effects",
+   "section": "What to do when you don't want to re-synchronize",
+   "text": "return (\n    <>\n      <label>\n        <input type=\"checkbox\"\n          checked={canMove}\n          onChange={e => setCanMove(e.target.checked)}\n        />\n        The dot is allowed to move\n      </label>\n      <hr />\n      <div style={{\n        position: 'absolute',\n        backgroundColor: 'pink',\n        borderRadius: '50%',\n        opacity: 0.6,\n        transform: `translate(${position.x}px, ${position.y}px)`,\n        pointerEvents: 'none',\n        left: -20,\n        top: -20,\n        width: 40,\n        height: 40,\n      }} />\n    </>\n  );\n}\n```\n\n```css\nbody {\n  height: 200px;\n}\n```\n\n</Sandpack>\n\nIn both of these cases, `canMove` is a reactive variable that you read inside the Effect. This is why it must be specified in the list of Effect dependencies. This ensures that the Effect re-synchronizes after every change to its value.\n\n</Solution>\n\n#### Investigate a stale value bug {/*investigate-a-stale-value-bug*/}\n\nIn this example, the pink dot should move when the checkbox is on, and should stop moving when the checkbox is off. The logic for this has already been implemented: the `handleMove` event handler checks the `canMove` state variable.\n\nHowever, for some reason, the `canMove` state variable inside `handleMove` appears to be \"stale\": it's always `true`, even after you tick off the checkbox. How is this possible? Find the mistake in the code and fix it.\n\n<Hint>\n\nIf you see a linter rule being suppressed, remove the suppression! That's where the mistakes usually are.\n\n</Hint>\n\n<Sandpack>\n\n```js {expectedErrors: {'react-compiler': [16]}}\nimport { useState, useEffect } from 'react';\n\nexport default function App() {\n  const [position, setPosition] = useState({ x: 0, y: 0 });\n  const [canMove, setCanMove] = useState(true);",
+   "id": "lifecycle-of-reactive-effects::structure::085"
+  },
+  {
+   "label": "S6",
+   "page": "queueing-a-series-of-state-updates",
+   "section": "Naming conventions",
+   "text": "### Naming conventions {/*naming-conventions*/}\n\nIt's common to name the updater function argument by the first letters of the corresponding state variable:\n\n```js\nsetEnabled(e => !e);\nsetLastName(ln => ln.reverse());\nsetFriendCount(fc => fc * 2);\n```\n\nIf you prefer more verbose code, another common convention is to repeat the full state variable name, like `setEnabled(enabled => !enabled)`, or to use a prefix like `setEnabled(prevEnabled => !prevEnabled)`.\n\n<Recap>\n\n* Setting state does not change the variable in the existing render, but it requests a new render.\n* React processes state updates after event handlers have finished running. This is called batching.\n* To update some state multiple times in one event, you can use `setNumber(n => n + 1)` updater function.\n\n</Recap>\n\n\n\n<Challenges>\n\n#### Fix a request counter {/*fix-a-request-counter*/}\n\nYou're working on an art marketplace app that lets the user submit multiple orders for an art item at the same time. Each time the user presses the \"Buy\" button, the \"Pending\" counter should increase by one. After three seconds, the \"Pending\" counter should decrease, and the \"Completed\" counter should increase.\n\nHowever, the \"Pending\" counter does not behave as intended. When you press \"Buy\", it decreases to `-1` (which should not be possible!). And if you click fast twice, both counters seem to behave unpredictably.\n\nWhy does this happen? Fix both counters.\n\n<Sandpack>\n\n```js\nimport { useState } from 'react';\n\nexport default function RequestTracker() {\n  const [pending, setPending] = useState(0);\n  const [completed, setCompleted] = useState(0);\n\n  async function handleClick() {\n    setPending(pending + 1);\n    await delay(3000);\n    setPending(pending - 1);\n    setCompleted(completed + 1);\n  }",
+   "id": "queueing-a-series-of-state-updates::structure::021"
+  },
+  {
+   "label": "S7",
+   "page": "you-might-not-need-an-effect",
+   "section": "Adjusting some state when a prop changes",
+   "text": "// 🔴 Avoid: Adjusting state on prop change in an Effect\n  useEffect(() => {\n    setSelection(null);\n  }, [items]);\n  // ...\n}\n```\n\nThis, too, is not ideal. Every time the `items` change, the `List` and its child components will render with a stale `selection` value at first. Then React will update the DOM and run the Effects. Finally, the `setSelection(null)` call will cause another re-render of the `List` and its child components, restarting this whole process again.\n\nStart by deleting the Effect. Instead, adjust the state directly during rendering:\n\n```js {5-11}\nfunction List({ items }) {\n  const [isReverse, setIsReverse] = useState(false);\n  const [selection, setSelection] = useState(null);\n\n  // Better: Adjust the state while rendering\n  const [prevItems, setPrevItems] = useState(items);\n  if (items !== prevItems) {\n    setPrevItems(items);\n    setSelection(null);\n  }\n  // ...\n}\n```\n\n[Storing information from previous renders](/reference/react/useState#storing-information-from-previous-renders) like this can be hard to understand, but it’s better than updating the same state in an Effect. In the above example, `setSelection` is called directly during a render. React will re-render the `List` *immediately* after it exits with a `return` statement. React has not rendered the `List` children or updated the DOM yet, so this lets the `List` children skip rendering the stale `selection` value.\n\nWhen you update a component during rendering, React throws away the returned JSX and immediately retries rendering. To avoid very slow cascading retries, React only lets you update the *same* component's state during a render. If you update another component's state during a render, you'll see an error. A condition like `items !== prevItems` is necessary to avoid loops. You may adjust state like this, but any other side effects (like changing the DOM or setting timeouts) should stay in event handlers or Effects to [keep components pure.](/learn/keeping-components-pure)",
+   "id": "you-might-not-need-an-effect::structure::025"
+  },
+  {
+   "label": "S8",
+   "page": "you-might-not-need-an-effect",
+   "section": "Sending a POST request",
+   "text": "// 🔴 Avoid: Event-specific logic inside an Effect\n  const [jsonToSubmit, setJsonToSubmit] = useState(null);\n  useEffect(() => {\n    if (jsonToSubmit !== null) {\n      post('/api/register', jsonToSubmit);\n    }\n  }, [jsonToSubmit]);\n\n  function handleSubmit(e) {\n    e.preventDefault();\n    setJsonToSubmit({ firstName, lastName });\n  }\n  // ...\n}\n```\n\nLet's apply the same criteria as in the example before.\n\nThe analytics POST request should remain in an Effect. This is because the _reason_ to send the analytics event is that the form was displayed. (It would fire twice in development, but [see here](/learn/synchronizing-with-effects#sending-analytics) for how to deal with that.)\n\nHowever, the `/api/register` POST request is not caused by the form being _displayed_. You only want to send the request at one specific moment in time: when the user presses the button. It should only ever happen _on that particular interaction_. Delete the second Effect and move that POST request into the event handler:\n\n```js {12-13}\nfunction Form() {\n  const [firstName, setFirstName] = useState('');\n  const [lastName, setLastName] = useState('');\n\n  // ✅ Good: This logic runs because the component was displayed\n  useEffect(() => {\n    post('/analytics/event', { eventName: 'visit_form' });\n  }, []);\n\n  function handleSubmit(e) {\n    e.preventDefault();\n    // ✅ Good: Event-specific logic is in the event handler\n    post('/api/register', { firstName, lastName });\n  }\n  // ...\n}\n```",
+   "id": "you-might-not-need-an-effect::structure::035"
+  }
+ ],
+ "drafts": [
+  [
+   {
+    "text": "To fix the race condition, you need to [add a cleanup function](/learn/synchronizing-with-effects#fetching-data) to ignore stale responses:",
+    "citations": [
+     "S2"
+    ],
+    "coverage": 1.0,
+    "issues": [],
+    "firstCitations": null
+   },
+   {
+    "text": "This ensures that when your Effect fetches data, all responses except the last requested one will be ignored.",
+    "citations": [
+     "S2"
+    ],
+    "coverage": 1.0,
+    "issues": [],
+    "firstCitations": null
+   }
+  ]
+ ],
+ "supportThreshold": 0.6,
+ "stages": [
+  {
+   "stage": "retrieve",
+   "ms": 27.7
+  },
+  {
+   "stage": "rerank",
+   "ms": 948.5
+  },
+  {
+   "stage": "generate",
+   "ms": 316565.2
+  },
+  {
+   "stage": "validate",
+   "ms": 1.0
+  }
+ ],
+ "tokens": [
+  {
+   "prompt": 3653,
+   "output": 118
+  }
+ ]
+}

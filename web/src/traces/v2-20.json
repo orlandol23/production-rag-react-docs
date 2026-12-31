@@ -1,0 +1,389 @@
+{
+ "id": "v2-20",
+ "question": "Do keys have to be unique across the whole app?",
+ "status": "answered",
+ "branch": "happy_path",
+ "notice": "Answer withheld: it could not be supported by the documentation.",
+ "answerable": true,
+ "candidates": [
+  {
+   "id": "rendering-lists::structure::026",
+   "page": "rendering-lists",
+   "section": "Rules of keys",
+   "denseRank": 3,
+   "keywordRank": 1,
+   "fusedRank": 1,
+   "finalRank": 1,
+   "score": 2.37,
+   "kept": true
+  },
+  {
+   "id": "rendering-lists::structure::025",
+   "page": "rendering-lists",
+   "section": "Where to get your `key`",
+   "denseRank": 1,
+   "keywordRank": 4,
+   "fusedRank": 2,
+   "finalRank": 3,
+   "score": -0.52,
+   "kept": true
+  },
+  {
+   "id": "tutorial-tic-tac-toe::structure::152",
+   "page": "tutorial-tic-tac-toe",
+   "section": "Picking a key",
+   "denseRank": 4,
+   "keywordRank": 2,
+   "fusedRank": 3,
+   "finalRank": 2,
+   "score": 1.26,
+   "kept": true
+  },
+  {
+   "id": "rendering-lists::structure::027",
+   "page": "rendering-lists",
+   "section": "Why does React need keys?",
+   "denseRank": 7,
+   "keywordRank": 3,
+   "fusedRank": 4,
+   "finalRank": 11,
+   "score": -7.81,
+   "kept": false
+  },
+  {
+   "id": "tutorial-tic-tac-toe::structure::151",
+   "page": "tutorial-tic-tac-toe",
+   "section": "Picking a key",
+   "denseRank": 2,
+   "keywordRank": 9,
+   "fusedRank": 5,
+   "finalRank": 10,
+   "score": -7.6,
+   "kept": false
+  },
+  {
+   "id": "rendering-lists::structure::028",
+   "page": "rendering-lists",
+   "section": "Why does React need keys?",
+   "denseRank": 8,
+   "keywordRank": 6,
+   "fusedRank": 6,
+   "finalRank": 12,
+   "score": -8.86,
+   "kept": false
+  },
+  {
+   "id": "preserving-and-resetting-state::structure::052",
+   "page": "preserving-and-resetting-state",
+   "section": "Option 2: Resetting state with a key",
+   "denseRank": 5,
+   "keywordRank": 15,
+   "fusedRank": 7,
+   "finalRank": 5,
+   "score": -1.93,
+   "kept": true
+  },
+  {
+   "id": "rendering-lists::structure::017",
+   "page": "rendering-lists",
+   "section": "Keeping list items in order with `key`",
+   "denseRank": 22,
+   "keywordRank": 5,
+   "fusedRank": 8,
+   "finalRank": 4,
+   "score": -1.8,
+   "kept": true
+  },
+  {
+   "id": "tutorial-tic-tac-toe::structure::150",
+   "page": "tutorial-tic-tac-toe",
+   "section": "Picking a key",
+   "denseRank": 10,
+   "keywordRank": 20,
+   "fusedRank": 9,
+   "finalRank": 20,
+   "score": -10.11,
+   "kept": false
+  },
+  {
+   "id": "rendering-lists::structure::018",
+   "page": "rendering-lists",
+   "section": "Keeping list items in order with `key`",
+   "denseRank": 28,
+   "keywordRank": 11,
+   "fusedRank": 10,
+   "finalRank": 8,
+   "score": -7.02,
+   "kept": true
+  },
+  {
+   "id": "tutorial-tic-tac-toe::structure::153",
+   "page": "tutorial-tic-tac-toe",
+   "section": "Implementing time travel",
+   "denseRank": 17,
+   "keywordRank": 30,
+   "fusedRank": 11,
+   "finalRank": 7,
+   "score": -6.95,
+   "kept": true
+  },
+  {
+   "id": "preserving-and-resetting-state::structure::048",
+   "page": "preserving-and-resetting-state",
+   "section": "Option 2: Resetting state with a key",
+   "denseRank": 53,
+   "keywordRank": 13,
+   "fusedRank": 12,
+   "finalRank": 16,
+   "score": -9.46,
+   "kept": false
+  },
+  {
+   "id": "rendering-lists::structure::070",
+   "page": "rendering-lists",
+   "section": "Why does React need keys?",
+   "denseRank": 26,
+   "keywordRank": 39,
+   "fusedRank": 13,
+   "finalRank": 15,
+   "score": -9.26,
+   "kept": false
+  },
+  {
+   "id": "tutorial-tic-tac-toe::structure::149",
+   "page": "tutorial-tic-tac-toe",
+   "section": "Picking a key",
+   "denseRank": 21,
+   "keywordRank": 76,
+   "fusedRank": 14,
+   "finalRank": 14,
+   "score": -9.21,
+   "kept": false
+  },
+  {
+   "id": "conditional-rendering::structure::008",
+   "page": "conditional-rendering",
+   "section": "Conditionally including JSX",
+   "denseRank": 29,
+   "keywordRank": 60,
+   "fusedRank": 15,
+   "finalRank": 25,
+   "score": -11.43,
+   "kept": false
+  },
+  {
+   "id": "synchronizing-with-effects::structure::059",
+   "page": "synchronizing-with-effects",
+   "section": "Fetching data",
+   "denseRank": 19,
+   "keywordRank": 85,
+   "fusedRank": 16,
+   "finalRank": 24,
+   "score": -11.32,
+   "kept": false
+  },
+  {
+   "id": "sharing-state-between-components::structure::023",
+   "page": "sharing-state-between-components",
+   "section": "A single source of truth for each state",
+   "denseRank": 11,
+   "keywordRank": 131,
+   "fusedRank": 17,
+   "finalRank": 9,
+   "score": -7.43,
+   "kept": false
+  },
+  {
+   "id": "rendering-lists::structure::006",
+   "page": "rendering-lists",
+   "section": "Rendering data from arrays",
+   "denseRank": 103,
+   "keywordRank": 16,
+   "fusedRank": 18,
+   "finalRank": 6,
+   "score": -3.18,
+   "kept": true
+  },
+  {
+   "id": "preserving-and-resetting-state::structure::000",
+   "page": "preserving-and-resetting-state",
+   "section": "(intro)",
+   "denseRank": 46,
+   "keywordRank": 43,
+   "fusedRank": 19,
+   "finalRank": 21,
+   "score": -11.15,
+   "kept": false
+  },
+  {
+   "id": "passing-data-deeply-with-context::structure::054",
+   "page": "passing-data-deeply-with-context",
+   "section": "Use cases for context",
+   "denseRank": 50,
+   "keywordRank": 41,
+   "fusedRank": 20,
+   "finalRank": 17,
+   "score": -9.57,
+   "kept": false
+  },
+  {
+   "id": "queueing-a-series-of-state-updates::structure::004",
+   "page": "queueing-a-series-of-state-updates",
+   "section": "React batches state updates",
+   "denseRank": 234,
+   "keywordRank": 8,
+   "fusedRank": 21,
+   "finalRank": 19,
+   "score": -9.99,
+   "kept": false
+  },
+  {
+   "id": "index::structure::015",
+   "page": "index",
+   "section": "Rendering lists",
+   "denseRank": 36,
+   "keywordRank": 71,
+   "fusedRank": 22,
+   "finalRank": 13,
+   "score": -8.98,
+   "kept": false
+  },
+  {
+   "id": "importing-and-exporting-components::structure::012",
+   "page": "importing-and-exporting-components",
+   "section": "Exporting and importing multiple components from the same file",
+   "denseRank": 59,
+   "keywordRank": 44,
+   "fusedRank": 23,
+   "finalRank": 23,
+   "score": -11.31,
+   "kept": false
+  },
+  {
+   "id": "your-first-component::structure::002",
+   "page": "your-first-component",
+   "section": "Components: UI building blocks",
+   "denseRank": 136,
+   "keywordRank": 19,
+   "fusedRank": 24,
+   "finalRank": 18,
+   "score": -9.96,
+   "kept": false
+  },
+  {
+   "id": "rendering-lists::structure::001",
+   "page": "rendering-lists",
+   "section": "(intro)",
+   "denseRank": 23,
+   "keywordRank": 133,
+   "fusedRank": 25,
+   "finalRank": 22,
+   "score": -11.21,
+   "kept": false
+  }
+ ],
+ "gate": {
+  "score": 2.37,
+  "threshold": -2.5
+ },
+ "sources": [
+  {
+   "label": "S1",
+   "page": "rendering-lists",
+   "section": "Rules of keys",
+   "text": "### Rules of keys {/*rules-of-keys*/}\n\n* **Keys must be unique among siblings.** However, it’s okay to use the same keys for JSX nodes in _different_ arrays.\n* **Keys must not change** or that defeats their purpose! Don't generate them while rendering.",
+   "id": "rendering-lists::structure::026"
+  },
+  {
+   "label": "S2",
+   "page": "tutorial-tic-tac-toe",
+   "section": "Picking a key",
+   "text": "`key` is a special and reserved property in React. When an element is created, React extracts the `key` property and stores the key directly on the returned element. Even though `key` may look like it is passed as props, React automatically uses `key` to decide which components to update. There's no way for a component to ask what `key` its parent specified.\n\n**It's strongly recommended that you assign proper keys whenever you build dynamic lists.** If you don't have an appropriate key, you may want to consider restructuring your data so that you do.\n\nIf no key is specified, React will report an error and use the array index as a key by default. Using the array index as a key is problematic when trying to re-order a list's items or inserting/removing list items. Explicitly passing `key={i}` silences the error but has the same problems as array indices and is not recommended in most cases.\n\nKeys do not need to be globally unique; they only need to be unique between components and their siblings.",
+   "id": "tutorial-tic-tac-toe::structure::152"
+  },
+  {
+   "label": "S3",
+   "page": "rendering-lists",
+   "section": "Where to get your `key`",
+   "text": "### Where to get your `key` {/*where-to-get-your-key*/}\n\nDifferent sources of data provide different sources of keys:\n\n* **Data from a database:** If your data is coming from a database, you can use the database keys/IDs, which are unique by nature.\n* **Locally generated data:** If your data is generated and persisted locally (e.g. notes in a note-taking app), use an incrementing counter, [`crypto.randomUUID()`](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/randomUUID) or a package like [`uuid`](https://www.npmjs.com/package/uuid) when creating items.",
+   "id": "rendering-lists::structure::025"
+  },
+  {
+   "label": "S4",
+   "page": "rendering-lists",
+   "section": "Keeping list items in order with `key`",
+   "text": "## Keeping list items in order with `key` {/*keeping-list-items-in-order-with-key*/}\n\nNotice that all the sandboxes above show an error in the console:\n\n<ConsoleBlock level=\"error\">\n\nWarning: Each child in a list should have a unique \"key\" prop.\n\n</ConsoleBlock>\n\nYou need to give each array item a `key` -- a string or a number that uniquely identifies it among other items in that array:\n\n```js\n<li key={person.id}>...</li>\n```\n\n<Note>\n\nJSX elements directly inside a `map()` call always need keys!\n\n</Note>\n\nKeys tell React which array item each component corresponds to, so that it can match them up later. This becomes important if your array items can move (e.g. due to sorting), get inserted, or get deleted. A well-chosen `key` helps React infer what exactly has happened, and make the correct updates to the DOM tree.\n\nRather than generating keys on the fly, you should include them in your data:\n\n<Sandpack>\n\n```js src/App.js\nimport { people } from './data.js';\nimport { getImageUrl } from './utils.js';",
+   "id": "rendering-lists::structure::017"
+  },
+  {
+   "label": "S5",
+   "page": "preserving-and-resetting-state",
+   "section": "Option 2: Resetting state with a key",
+   "text": "```css\nh1 {\n  font-size: 18px;\n}\n\n.counter {\n  width: 100px;\n  text-align: center;\n  border: 1px solid gray;\n  border-radius: 4px;\n  padding: 20px;\n  margin: 0 20px 20px 0;\n}\n\n.hover {\n  background: #ffffd8;\n}\n```\n\n</Sandpack>\n\nSwitching between Taylor and Sarah does not preserve the state. This is because **you gave them different `key`s:**\n\n```js\n{isPlayerA ? (\n  <Counter key=\"Taylor\" person=\"Taylor\" />\n) : (\n  <Counter key=\"Sarah\" person=\"Sarah\" />\n)}\n```\n\nSpecifying a `key` tells React to use the `key` itself as part of the position, instead of their order within the parent. This is why, even though you render them in the same place in JSX, React sees them as two different counters, and so they will never share state. Every time a counter appears on the screen, its state is created. Every time it is removed, its state is destroyed. Toggling between them resets their state over and over.\n\n<Note>\n\nRemember that keys are not globally unique. They only specify the position *within the parent*.\n\n</Note>",
+   "id": "preserving-and-resetting-state::structure::052"
+  },
+  {
+   "label": "S6",
+   "page": "rendering-lists",
+   "section": "Rendering data from arrays",
+   "text": "```js\nreturn <ul>{listItems}</ul>;\n```\n\nHere is the result:\n\n<Sandpack>\n\n```js\nconst people = [\n  'Creola Katherine Johnson: mathematician',\n  'Mario José Molina-Pasquel Henríquez: chemist',\n  'Mohammad Abdus Salam: physicist',\n  'Percy Lavon Julian: chemist',\n  'Subrahmanyan Chandrasekhar: astrophysicist'\n];\n\nexport default function List() {\n  const listItems = people.map(person =>\n    <li>{person}</li>\n  );\n  return <ul>{listItems}</ul>;\n}\n```\n\n```css\nli { margin-bottom: 10px; }\n```\n\n</Sandpack>\n\nNotice the sandbox above displays a console error:\n\n<ConsoleBlock level=\"error\">\n\nWarning: Each child in a list should have a unique \"key\" prop.\n\n</ConsoleBlock>\n\nYou'll learn how to fix this error later on this page. Before we get to that, let's add some structure to your data.",
+   "id": "rendering-lists::structure::006"
+  },
+  {
+   "label": "S7",
+   "page": "tutorial-tic-tac-toe",
+   "section": "Implementing time travel",
+   "text": "### Implementing time travel {/*implementing-time-travel*/}\n\nIn the tic-tac-toe game's history, each past move has a unique ID associated with it: it's the sequential number of the move. Moves will never be re-ordered, deleted, or inserted in the middle, so it's safe to use the move index as a key.\n\nIn the `Game` function, you can add the key as `<li key={move}>`, and if you reload the rendered game, React's \"key\" error should disappear:\n\n```js {4}\nconst moves = history.map((squares, move) => {\n  //...\n  return (\n    <li key={move}>\n      <button onClick={() => jumpTo(move)}>{description}</button>\n    </li>\n  );\n});\n```\n\n<Sandpack>\n\n```js src/App.js\nimport { useState } from 'react';\n\nfunction Square({ value, onSquareClick }) {\n  return (\n    <button className=\"square\" onClick={onSquareClick}>\n      {value}\n    </button>\n  );\n}",
+   "id": "tutorial-tic-tac-toe::structure::153"
+  },
+  {
+   "label": "S8",
+   "page": "rendering-lists",
+   "section": "Keeping list items in order with `key`",
+   "text": "## Keeping list items in order with `key` {/*keeping-list-items-in-order-with-key*/}\n\nNotice that all the sandboxes above show an error in the console:\n\n<ConsoleBlock level=\"error\">\n\nWarning: Each child in a list should have a unique \"key\" prop.\n\n</ConsoleBlock>\n\nYou need to give each array item a `key` -- a string or a number that uniquely identifies it among other items in that array:\n\n```js\n<li key={person.id}>...</li>\n```\n\n<Note>\n\nJSX elements directly inside a `map()` call always need keys!\n\n</Note>\n\nKeys tell React which array item each component corresponds to, so that it can match them up later. This becomes important if your array items can move (e.g. due to sorting), get inserted, or get deleted. A well-chosen `key` helps React infer what exactly has happened, and make the correct updates to the DOM tree.\n\nRather than generating keys on the fly, you should include them in your data:\n\n<Sandpack>\n\n```js src/App.js\nimport { people } from './data.js';\nimport { getImageUrl } from './utils.js';\n\nexport default function List() {\n  const listItems = people.map(person =>\n    <li key={person.id}>\n      <img\n        src={getImageUrl(person)}\n        alt={person.name}\n      />\n      <p>\n        <b>{person.name}</b>\n          {' ' + person.profession + ' '}\n          known for {person.accomplishment}\n      </p>\n    </li>\n  );\n  return <ul>{listItems}</ul>;\n}\n```",
+   "id": "rendering-lists::structure::018"
+  }
+ ],
+ "drafts": [
+  [
+   {
+    "text": "Keys do not need to be globally unique; they only need to be unique between components and their siblings.",
+    "citations": [
+     "S2"
+    ],
+    "coverage": 1.0,
+    "issues": [],
+    "firstCitations": [
+     "S1",
+     "S3",
+     "S8"
+    ]
+   }
+  ]
+ ],
+ "supportThreshold": 0.6,
+ "stages": [
+  {
+   "stage": "retrieve",
+   "ms": 26.2
+  },
+  {
+   "stage": "rerank",
+   "ms": 896.3
+  },
+  {
+   "stage": "generate",
+   "ms": 97672.0
+  },
+  {
+   "stage": "validate",
+   "ms": 1.6
+  }
+ ],
+ "tokens": [
+  {
+   "prompt": 2096,
+   "output": 76
+  }
+ ]
+}

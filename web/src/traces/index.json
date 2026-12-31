@@ -1,0 +1,74 @@
+[
+ {
+  "id": "v2-20",
+  "question": "Do keys have to be unique across the whole app?",
+  "status": "answered",
+  "branch": "happy_path"
+ },
+ {
+  "id": "v2-39",
+  "question": "How do I avoid showing stale results when a request finishes after the user has moved on?",
+  "status": "answered",
+  "branch": "happy_path"
+ },
+ {
+  "id": "v1-q03",
+  "question": "Why does my counter only go up by one when I call setCount three times?",
+  "status": "answered",
+  "branch": "happy_path"
+ },
+ {
+  "id": "v2-16",
+  "question": "Is it a problem to copy a prop into state with useState(messageColor)?",
+  "status": "answered",
+  "branch": "happy_path"
+ },
+ {
+  "id": "v2-36",
+  "question": "How do I keep refs for a list when I do not know how many items there will be?",
+  "status": "answered",
+  "branch": "happy_path"
+ },
+ {
+  "id": "v2-28",
+  "question": "Can a child component change the props it receives?",
+  "status": "answered",
+  "branch": "happy_path"
+ },
+ {
+  "id": "v2-27",
+  "question": "How do I pass every prop straight through to a child component?",
+  "status": "answered",
+  "branch": "recovered_after_retry"
+ },
+ {
+  "id": "v1-oos1",
+  "question": "How do I write a GraphQL resolver in Apollo Server?",
+  "status": "abstained",
+  "branch": "model_abstained"
+ },
+ {
+  "id": "v1-oos2",
+  "question": "How do I define a Kubernetes Deployment with three replicas?",
+  "status": "abstained",
+  "branch": "low_confidence"
+ },
+ {
+  "id": "v2-22",
+  "question": "Why does my list show the number 0 when it is empty and I use items.length && <List />?",
+  "status": "abstained",
+  "branch": "low_confidence"
+ },
+ {
+  "id": "v2-45",
+  "question": "Is Create React App still a good way to start?",
+  "status": "abstained",
+  "branch": "model_abstained"
+ },
+ {
+  "id": "v2-48",
+  "question": "How do I catch rendering errors and show a fallback screen?",
+  "status": "answered",
+  "branch": "recovered_after_retry"
+ }
+]

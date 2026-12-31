@@ -1,0 +1,410 @@
+{
+ "id": "v2-48",
+ "question": "How do I catch rendering errors and show a fallback screen?",
+ "status": "answered",
+ "branch": "recovered_after_retry",
+ "notice": null,
+ "answerable": false,
+ "candidates": [
+  {
+   "id": "render-and-commit::structure::017",
+   "page": "render-and-commit",
+   "section": "Epilogue: Browser paint",
+   "denseRank": 16,
+   "keywordRank": 4,
+   "fusedRank": 1,
+   "finalRank": 2,
+   "score": -4.07,
+   "kept": true
+  },
+  {
+   "id": "rsc-sandbox-test::structure::004",
+   "page": "rsc-sandbox-test",
+   "section": "Streaming Proof",
+   "denseRank": 24,
+   "keywordRank": 3,
+   "fusedRank": 2,
+   "finalRank": 1,
+   "score": -0.36,
+   "kept": true
+  },
+  {
+   "id": "lifecycle-of-reactive-effects::structure::059",
+   "page": "lifecycle-of-reactive-effects",
+   "section": "What to do when you don't want to re-synchronize",
+   "denseRank": 8,
+   "keywordRank": 17,
+   "fusedRank": 3,
+   "finalRank": 8,
+   "score": -5.52,
+   "kept": true
+  },
+  {
+   "id": "reacting-to-input-with-state::structure::004",
+   "page": "reacting-to-input-with-state",
+   "section": "How declarative UI compares to imperative",
+   "denseRank": 18,
+   "keywordRank": 9,
+   "fusedRank": 4,
+   "finalRank": 7,
+   "score": -5.45,
+   "kept": true
+  },
+  {
+   "id": "render-and-commit::structure::000",
+   "page": "render-and-commit",
+   "section": "(intro)",
+   "denseRank": 54,
+   "keywordRank": 6,
+   "fusedRank": 5,
+   "finalRank": 12,
+   "score": -7.41,
+   "kept": false
+  },
+  {
+   "id": "keeping-components-pure::structure::007",
+   "page": "keeping-components-pure",
+   "section": "Side Effects: (un)intended consequences",
+   "denseRank": 19,
+   "keywordRank": 30,
+   "fusedRank": 6,
+   "finalRank": 13,
+   "score": -7.41,
+   "kept": false
+  },
+  {
+   "id": "synchronizing-with-effects::structure::000",
+   "page": "synchronizing-with-effects",
+   "section": "(intro)",
+   "denseRank": 53,
+   "keywordRank": 10,
+   "fusedRank": 7,
+   "finalRank": 21,
+   "score": -8.76,
+   "kept": false
+  },
+  {
+   "id": "synchronizing-with-effects::structure::003",
+   "page": "synchronizing-with-effects",
+   "section": "What are Effects and how are they different from events?",
+   "denseRank": 13,
+   "keywordRank": 56,
+   "fusedRank": 8,
+   "finalRank": 4,
+   "score": -4.57,
+   "kept": true
+  },
+  {
+   "id": "synchronizing-with-effects::structure::014",
+   "page": "synchronizing-with-effects",
+   "section": "Step 1: Declare an Effect",
+   "denseRank": 36,
+   "keywordRank": 39,
+   "fusedRank": 9,
+   "finalRank": 15,
+   "score": -7.81,
+   "kept": false
+  },
+  {
+   "id": "rsc-sandbox-test::structure::014",
+   "page": "rsc-sandbox-test",
+   "section": "Promise Streaming with use()",
+   "denseRank": 42,
+   "keywordRank": 35,
+   "fusedRank": 10,
+   "finalRank": 6,
+   "score": -5.24,
+   "kept": true
+  },
+  {
+   "id": "adding-interactivity::structure::019",
+   "page": "adding-interactivity",
+   "section": "Render and commit",
+   "denseRank": 43,
+   "keywordRank": 37,
+   "fusedRank": 11,
+   "finalRank": 23,
+   "score": -9.38,
+   "kept": false
+  },
+  {
+   "id": "describing-the-ui::structure::002",
+   "page": "describing-the-ui",
+   "section": "(intro)",
+   "denseRank": 35,
+   "keywordRank": 58,
+   "fusedRank": 12,
+   "finalRank": 25,
+   "score": -10.15,
+   "kept": false
+  },
+  {
+   "id": "state-a-components-memory::structure::116",
+   "page": "state-a-components-memory",
+   "section": "State is isolated and private",
+   "denseRank": 1,
+   "keywordRank": 367,
+   "fusedRank": 13,
+   "finalRank": 14,
+   "score": -7.48,
+   "kept": false
+  },
+  {
+   "id": "state-as-a-snapshot::structure::005",
+   "page": "state-as-a-snapshot",
+   "section": "Rendering takes a snapshot in time",
+   "denseRank": 75,
+   "keywordRank": 29,
+   "fusedRank": 14,
+   "finalRank": 11,
+   "score": -7.17,
+   "kept": false
+  },
+  {
+   "id": "lifecycle-of-reactive-effects::structure::018",
+   "page": "lifecycle-of-reactive-effects",
+   "section": "Thinking from the Effect's perspective",
+   "denseRank": 510,
+   "keywordRank": 1,
+   "fusedRank": 15,
+   "finalRank": 17,
+   "score": -7.97,
+   "kept": false
+  },
+  {
+   "id": "synchronizing-with-effects::structure::088",
+   "page": "synchronizing-with-effects",
+   "section": "Putting it all together",
+   "denseRank": 52,
+   "keywordRank": 50,
+   "fusedRank": 16,
+   "finalRank": 9,
+   "score": -5.87,
+   "kept": false
+  },
+  {
+   "id": "rsc-sandbox-test::structure::005",
+   "page": "rsc-sandbox-test",
+   "section": "Streaming Proof",
+   "denseRank": 27,
+   "keywordRank": 98,
+   "fusedRank": 17,
+   "finalRank": 5,
+   "score": -5.06,
+   "kept": true
+  },
+  {
+   "id": "you-might-not-need-an-effect::structure::042",
+   "page": "you-might-not-need-an-effect",
+   "section": "Chains of computations",
+   "denseRank": 6,
+   "keywordRank": 318,
+   "fusedRank": 18,
+   "finalRank": 3,
+   "score": -4.39,
+   "kept": true
+  },
+  {
+   "id": "reacting-to-input-with-state::structure::016",
+   "page": "reacting-to-input-with-state",
+   "section": "Step 1: Identify your component's different visual states",
+   "denseRank": 2,
+   "keywordRank": 628,
+   "fusedRank": 19,
+   "finalRank": 16,
+   "score": -7.9,
+   "kept": false
+  },
+  {
+   "id": "synchronizing-with-effects::structure::001",
+   "page": "synchronizing-with-effects",
+   "section": "What are Effects and how are they different from events?",
+   "denseRank": 733,
+   "keywordRank": 2,
+   "fusedRank": 20,
+   "finalRank": 19,
+   "score": -8.48,
+   "kept": false
+  },
+  {
+   "id": "managing-state::structure::004",
+   "page": "managing-state",
+   "section": "Reacting to input with state",
+   "denseRank": 15,
+   "keywordRank": 202,
+   "fusedRank": 21,
+   "finalRank": 18,
+   "score": -8.04,
+   "kept": false
+  },
+  {
+   "id": "keeping-components-pure::structure::020",
+   "page": "keeping-components-pure",
+   "section": "Where you _can_ cause side effects",
+   "denseRank": 393,
+   "keywordRank": 7,
+   "fusedRank": 22,
+   "finalRank": 10,
+   "score": -6.77,
+   "kept": false
+  },
+  {
+   "id": "keeping-components-pure::structure::010",
+   "page": "keeping-components-pure",
+   "section": "Side Effects: (un)intended consequences",
+   "denseRank": 282,
+   "keywordRank": 11,
+   "fusedRank": 23,
+   "finalRank": 24,
+   "score": -9.44,
+   "kept": false
+  },
+  {
+   "id": "reacting-to-input-with-state::structure::027",
+   "page": "reacting-to-input-with-state",
+   "section": "Step 4: Remove any non-essential state variables",
+   "denseRank": 4,
+   "keywordRank": 704,
+   "fusedRank": 24,
+   "finalRank": 20,
+   "score": -8.51,
+   "kept": false
+  },
+  {
+   "id": "keeping-components-pure::structure::040",
+   "page": "keeping-components-pure",
+   "section": "Where you _can_ cause side effects",
+   "denseRank": 31,
+   "keywordRank": 109,
+   "fusedRank": 25,
+   "finalRank": 22,
+   "score": -9.35,
+   "kept": false
+  }
+ ],
+ "gate": {
+  "score": -0.36,
+  "threshold": -2.5
+ },
+ "sources": [
+  {
+   "label": "S1",
+   "page": "rsc-sandbox-test",
+   "section": "Streaming Proof",
+   "text": "## Streaming Proof {/*streaming-proof*/}\n\nThis demo proves streaming is incremental. The shell renders instantly with a `<Suspense>` fallback. After 2 seconds the async component streams in and replaces it — without re-rendering the outer content. The timestamps show the gap.\n\n<SandpackRSC>\n\n```js src/App.js\nimport { Suspense } from 'react';\nimport SlowData from './SlowData';\nimport Timestamp from './Timestamp';\n\nexport default function App() {\n  return (\n    <div>\n      <h1>Streaming Proof</h1>\n      <p>Shell rendered at: <Timestamp /></p>\n      <Suspense fallback={<p>⏳ Waiting for data to stream in...</p>}>\n        <SlowData />\n      </Suspense>\n    </div>\n  );\n}\n```\n\n```js src/SlowData.js\nimport Timestamp from './Timestamp';\n\nasync function fetchData() {\n  await new Promise(resolve => setTimeout(resolve, 2000));\n  return ['Chunk A', 'Chunk B', 'Chunk C'];\n}",
+   "id": "rsc-sandbox-test::structure::004"
+  },
+  {
+   "label": "S2",
+   "page": "render-and-commit",
+   "section": "Epilogue: Browser paint",
+   "text": "## Epilogue: Browser paint {/*epilogue-browser-paint*/}\n\nAfter rendering is done and React updated the DOM, the browser will repaint the screen. Although this process is known as \"browser rendering\", we'll refer to it as \"painting\" to avoid confusion throughout the docs.\n\n<Illustration alt=\"A browser painting 'still life with card element'.\" src=\"/images/docs/illustrations/i_browser-paint.png\" />\n\n<Recap>\n\n* Any screen update in a React app happens in three steps:\n  1. Trigger\n  2. Render\n  3. Commit\n* You can use Strict Mode to find mistakes in your components\n* React does not touch the DOM if the rendering result is the same as last time\n\n</Recap>",
+   "id": "render-and-commit::structure::017"
+  },
+  {
+   "label": "S3",
+   "page": "you-might-not-need-an-effect",
+   "section": "Chains of computations",
+   "text": "The second problem is that even if it weren't slow, as your code evolves, you will run into cases where the \"chain\" you wrote doesn't fit the new requirements. Imagine you are adding a way to step through the history of the game moves. You'd do it by updating each state variable to a value from the past. However, setting the `card` state to a value from the past would trigger the Effect chain again and change the data you're showing. Such code is often rigid and fragile.\n\nIn this case, it's better to calculate what you can during rendering, and adjust the state in the event handler:\n\n```js {6-7,14-26}\nfunction Game() {\n  const [card, setCard] = useState(null);\n  const [goldCardCount, setGoldCardCount] = useState(0);\n  const [round, setRound] = useState(1);\n\n  // ✅ Calculate what you can during rendering\n  const isGameOver = round > 5;\n\n  function handlePlaceCard(nextCard) {\n    if (isGameOver) {\n      throw Error('Game already ended.');\n    }\n\n    // ✅ Calculate all the next state in the event handler\n    setCard(nextCard);\n    if (nextCard.gold) {\n      if (goldCardCount < 3) {\n        setGoldCardCount(goldCardCount + 1);\n      } else {\n        setGoldCardCount(0);\n        setRound(round + 1);\n        if (round === 5) {\n          alert('Good game!');\n        }\n      }\n    }\n  }\n\n  // ...\n```",
+   "id": "you-might-not-need-an-effect::structure::042"
+  },
+  {
+   "label": "S4",
+   "page": "synchronizing-with-effects",
+   "section": "What are Effects and how are they different from events?",
+   "text": "- **Event handlers** (introduced in [Adding Interactivity](/learn/adding-interactivity)) are nested functions inside your components that *do* things rather than just calculate them. An event handler might update an input field, submit an HTTP POST request to buy a product, or navigate the user to another screen. Event handlers contain [\"side effects\"](https://en.wikipedia.org/wiki/Side_effect_(computer_science)) (they change the program's state) caused by a specific user action (for example, a button click or typing).\n\nSometimes this isn't enough. Consider a `ChatRoom` component that must connect to the chat server whenever it's visible on the screen. Connecting to a server is not a pure calculation (it's a side effect) so it can't happen during rendering. However, there is no single particular event like a click that causes `ChatRoom` to be displayed.\n\n***Effects* let you specify side effects that are caused by rendering itself, rather than by a particular event.** Sending a message in the chat is an *event* because it is directly caused by the user clicking a specific button. However, setting up a server connection is an *Effect* because it should happen no matter which interaction caused the component to appear. Effects run at the end of a [commit](/learn/render-and-commit) after the screen updates. This is a good time to synchronize the React components with some external system (like network or a third-party library).\n\n<Note>\n\nHere and later in this text, capitalized \"Effect\" refers to the React-specific definition above, i.e. a side effect caused by rendering. To refer to the broader programming concept, we'll say \"side effect\".\n\n</Note>",
+   "id": "synchronizing-with-effects::structure::003"
+  },
+  {
+   "label": "S5",
+   "page": "rsc-sandbox-test",
+   "section": "Streaming Proof",
+   "text": "## Streaming Proof {/*streaming-proof*/}\n\nThis demo proves streaming is incremental. The shell renders instantly with a `<Suspense>` fallback. After 2 seconds the async component streams in and replaces it — without re-rendering the outer content. The timestamps show the gap.\n\n<SandpackRSC>\n\n```js src/App.js\nimport { Suspense } from 'react';\nimport SlowData from './SlowData';\nimport Timestamp from './Timestamp';\n\nexport default function App() {\n  return (\n    <div>\n      <h1>Streaming Proof</h1>\n      <p>Shell rendered at: <Timestamp /></p>\n      <Suspense fallback={<p>⏳ Waiting for data to stream in...</p>}>\n        <SlowData />\n      </Suspense>\n    </div>\n  );\n}\n```\n\n```js src/SlowData.js\nimport Timestamp from './Timestamp';\n\nasync function fetchData() {\n  await new Promise(resolve => setTimeout(resolve, 2000));\n  return ['Chunk A', 'Chunk B', 'Chunk C'];\n}\n\nexport default async function SlowData() {\n  const items = await fetchData();\n  return (\n    <div>\n      <p>Data streamed in at: <Timestamp /></p>\n      <ul>\n        {items.map(item => (\n          <li key={item}>{item}</li>\n        ))}\n      </ul>\n    </div>\n  );\n}\n```\n\n```js src/Timestamp.js\n'use client';\n\nexport default function Timestamp() {\n  return <strong>{new Date().toLocaleTimeString()}</strong>;\n}\n```\n\n</SandpackRSC>",
+   "id": "rsc-sandbox-test::structure::005"
+  },
+  {
+   "label": "S6",
+   "page": "rsc-sandbox-test",
+   "section": "Promise Streaming with use()",
+   "text": "async function fetchUser() {\n  await new Promise(resolve => setTimeout(resolve, 2000));\n  return { name: 'Alice', role: 'Engineer' };\n}\n\nfunction now() {\n  return Date.now();\n}\n\nexport default function App() {\n  const serverTime = now();\n  const userPromise = fetchUser();\n  return (\n    <div>\n      <h1>Promise Streaming</h1>\n      <p>Promise resolves in 2s. Parent suspends for 3s.</p>\n      <Suspense fallback={<p>Outer: waiting for parent (3s)...</p>}>\n        <SlowParent>\n          <Suspense fallback={<p>Inner: waiting for data (should not appear!)</p>}>\n            <UserCard userPromise={userPromise} serverTime={serverTime} />\n          </Suspense>\n        </SlowParent>\n      </Suspense>\n    </div>\n  );\n}\n```\n\n```js src/SlowParent.js\nexport default async function SlowParent({ children }) {\n  await new Promise(resolve => setTimeout(resolve, 3000));\n  return <div>{children}</div>;\n}\n```\n\n```js src/UserCard.js\n'use client';\nimport { use } from 'react';",
+   "id": "rsc-sandbox-test::structure::014"
+  },
+  {
+   "label": "S7",
+   "page": "reacting-to-input-with-state",
+   "section": "How declarative UI compares to imperative",
+   "text": "In this example of imperative UI programming, the form is built *without* React. It only uses the browser [DOM](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model):\n\n<Sandpack>\n\n```js src/index.js active\nasync function handleFormSubmit(e) {\n  e.preventDefault();\n  disable(textarea);\n  disable(button);\n  show(loadingMessage);\n  hide(errorMessage);\n  try {\n    await submitForm(textarea.value);\n    show(successMessage);\n    hide(form);\n  } catch (err) {\n    show(errorMessage);\n    errorMessage.textContent = err.message;\n  } finally {\n    hide(loadingMessage);\n    enable(textarea);\n    enable(button);\n  }\n}\n\nfunction handleTextareaChange() {\n  if (textarea.value.length === 0) {\n    disable(button);\n  } else {\n    enable(button);\n  }\n}\n\nfunction hide(el) {\n  el.style.display = 'none';\n}\n\nfunction show(el) {\n  el.style.display = '';\n}\n\nfunction enable(el) {\n  el.disabled = false;\n}\n\nfunction disable(el) {\n  el.disabled = true;\n}\n\nfunction submitForm(answer) {\n  // Pretend it's hitting the network.\n  return new Promise((resolve, reject) => {\n    setTimeout(() => {\n      if (answer.toLowerCase() === 'istanbul') {\n        resolve();\n      } else {\n        reject(new Error('Good guess but a wrong answer. Try again!'));\n      }\n    }, 1500);\n  });\n}",
+   "id": "reacting-to-input-with-state::structure::004"
+  },
+  {
+   "label": "S8",
+   "page": "lifecycle-of-reactive-effects",
+   "section": "What to do when you don't want to re-synchronize",
+   "text": "### What to do when you don't want to re-synchronize {/*what-to-do-when-you-dont-want-to-re-synchronize*/}\n\nIn the previous example, you've fixed the lint error by listing `roomId` and `serverUrl` as dependencies.\n\n**However, you could instead \"prove\" to the linter that these values aren't reactive values,** i.e. that they *can't* change as a result of a re-render. For example, if `serverUrl` and `roomId` don't depend on rendering and always have the same values, you can move them outside the component. Now they don't need to be dependencies:\n\n```js {1,2,11}\nconst serverUrl = 'https://localhost:1234'; // serverUrl is not reactive\nconst roomId = 'general'; // roomId is not reactive\n\nfunction ChatRoom() {\n  useEffect(() => {\n    const connection = createConnection(serverUrl, roomId);\n    connection.connect();\n    return () => {\n      connection.disconnect();\n    };\n  }, []); // ✅ All dependencies declared\n  // ...\n}\n```\n\nYou can also move them *inside the Effect.* They aren't calculated during rendering, so they're not reactive:",
+   "id": "lifecycle-of-reactive-effects::structure::059"
+  }
+ ],
+ "drafts": [
+  [
+   {
+    "text": "To catch rendering errors and show a fallback screen, you can use the <Suspense> component. In the provided example, a <Suspense> fallback is used to display a message while waiting for data to stream in.",
+    "citations": [
+     "S1"
+    ],
+    "coverage": 0.47,
+    "issues": [
+     "citation_mismatch"
+    ],
+    "firstCitations": null
+   }
+  ],
+  [
+   {
+    "text": "The shell renders instantly with a <Suspense> fallback. After 2 seconds the async component streams in and replaces it — without re-rendering the outer content.",
+    "citations": [
+     "S1"
+    ],
+    "coverage": 1.0,
+    "issues": [],
+    "firstCitations": null
+   }
+  ]
+ ],
+ "supportThreshold": 0.6,
+ "stages": [
+  {
+   "stage": "retrieve",
+   "ms": 20.5
+  },
+  {
+   "stage": "rerank",
+   "ms": 638.2
+  },
+  {
+   "stage": "generate",
+   "ms": 148235.7
+  },
+  {
+   "stage": "validate",
+   "ms": 1.4
+  },
+  {
+   "stage": "generate",
+   "ms": 147492.2
+  },
+  {
+   "stage": "validate",
+   "ms": 0.2
+  }
+ ],
+ "tokens": [
+  {
+   "prompt": 2600,
+   "output": 92
+  },
+  {
+   "prompt": 2631,
+   "output": 80
+  }
+ ]
+}
