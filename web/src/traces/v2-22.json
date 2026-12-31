@@ -1,0 +1,303 @@
+{
+ "id": "v2-22",
+ "question": "Why does my list show the number 0 when it is empty and I use items.length && <List />?",
+ "status": "abstained",
+ "branch": "low_confidence",
+ "notice": "The documentation does not appear to cover this question.",
+ "answerable": true,
+ "candidates": [
+  {
+   "id": "choosing-the-state-structure::structure::089",
+   "page": "choosing-the-state-structure",
+   "section": "Avoid deeply nested state",
+   "denseRank": 4,
+   "keywordRank": 6,
+   "fusedRank": 1,
+   "finalRank": 11,
+   "score": -6.67,
+   "kept": false
+  },
+  {
+   "id": "thinking-in-react::structure::018",
+   "page": "thinking-in-react",
+   "section": "Step 3: Find the minimal but complete representation of UI state",
+   "denseRank": 17,
+   "keywordRank": 2,
+   "fusedRank": 2,
+   "finalRank": 4,
+   "score": -4.73,
+   "kept": false
+  },
+  {
+   "id": "updating-arrays-in-state::structure::036",
+   "page": "updating-arrays-in-state",
+   "section": "Updating objects inside arrays",
+   "denseRank": 31,
+   "keywordRank": 8,
+   "fusedRank": 3,
+   "finalRank": 18,
+   "score": -9.19,
+   "kept": false
+  },
+  {
+   "id": "rendering-lists::structure::017",
+   "page": "rendering-lists",
+   "section": "Keeping list items in order with `key`",
+   "denseRank": 60,
+   "keywordRank": 3,
+   "fusedRank": 4,
+   "finalRank": 7,
+   "score": -5.7,
+   "kept": false
+  },
+  {
+   "id": "state-as-a-snapshot::structure::009",
+   "page": "state-as-a-snapshot",
+   "section": "Rendering takes a snapshot in time",
+   "denseRank": 26,
+   "keywordRank": 20,
+   "fusedRank": 5,
+   "finalRank": 6,
+   "score": -5.28,
+   "kept": false
+  },
+  {
+   "id": "rendering-lists::structure::005",
+   "page": "rendering-lists",
+   "section": "Rendering data from arrays",
+   "denseRank": 2,
+   "keywordRank": 67,
+   "fusedRank": 6,
+   "finalRank": 21,
+   "score": -10.02,
+   "kept": false
+  },
+  {
+   "id": "extracting-state-logic-into-a-reducer::structure::083",
+   "page": "extracting-state-logic-into-a-reducer",
+   "section": "Writing concise reducers with Immer",
+   "denseRank": 44,
+   "keywordRank": 12,
+   "fusedRank": 7,
+   "finalRank": 13,
+   "score": -7.43,
+   "kept": false
+  },
+  {
+   "id": "updating-arrays-in-state::structure::034",
+   "page": "updating-arrays-in-state",
+   "section": "Updating objects inside arrays",
+   "denseRank": 6,
+   "keywordRank": 66,
+   "fusedRank": 8,
+   "finalRank": 17,
+   "score": -9.1,
+   "kept": false
+  },
+  {
+   "id": "choosing-the-state-structure::structure::094",
+   "page": "choosing-the-state-structure",
+   "section": "Avoid deeply nested state",
+   "denseRank": 32,
+   "keywordRank": 22,
+   "fusedRank": 9,
+   "finalRank": 10,
+   "score": -6.52,
+   "kept": false
+  },
+  {
+   "id": "choosing-the-state-structure::structure::083",
+   "page": "choosing-the-state-structure",
+   "section": "Avoid deeply nested state",
+   "denseRank": 13,
+   "keywordRank": 49,
+   "fusedRank": 10,
+   "finalRank": 9,
+   "score": -6.15,
+   "kept": false
+  },
+  {
+   "id": "index::structure::025",
+   "page": "index",
+   "section": "Sharing data between components",
+   "denseRank": 15,
+   "keywordRank": 62,
+   "fusedRank": 11,
+   "finalRank": 15,
+   "score": -8.63,
+   "kept": false
+  },
+  {
+   "id": "tutorial-tic-tac-toe::structure::152",
+   "page": "tutorial-tic-tac-toe",
+   "section": "Picking a key",
+   "denseRank": 94,
+   "keywordRank": 9,
+   "fusedRank": 12,
+   "finalRank": 3,
+   "score": -4.39,
+   "kept": false
+  },
+  {
+   "id": "preserving-and-resetting-state::structure::043",
+   "page": "preserving-and-resetting-state",
+   "section": "Option 1: Rendering a component in different positions",
+   "denseRank": 7,
+   "keywordRank": 123,
+   "fusedRank": 13,
+   "finalRank": 14,
+   "score": -8.34,
+   "kept": false
+  },
+  {
+   "id": "separating-events-from-effects::structure::042",
+   "page": "separating-events-from-effects",
+   "section": "Reading latest props and state with Effect Events",
+   "denseRank": 195,
+   "keywordRank": 1,
+   "fusedRank": 14,
+   "finalRank": 2,
+   "score": -4.02,
+   "kept": false
+  },
+  {
+   "id": "rendering-lists::structure::015",
+   "page": "rendering-lists",
+   "section": "Filtering arrays of items",
+   "denseRank": 8,
+   "keywordRank": 122,
+   "fusedRank": 15,
+   "finalRank": 22,
+   "score": -10.04,
+   "kept": false
+  },
+  {
+   "id": "state-a-components-memory::structure::098",
+   "page": "state-a-components-memory",
+   "section": "State is isolated and private",
+   "denseRank": 81,
+   "keywordRank": 17,
+   "fusedRank": 16,
+   "finalRank": 25,
+   "score": -10.25,
+   "kept": false
+  },
+  {
+   "id": "manipulating-the-dom-with-refs::structure::029",
+   "page": "manipulating-the-dom-with-refs",
+   "section": "When React attaches the refs",
+   "denseRank": 12,
+   "keywordRank": 107,
+   "fusedRank": 17,
+   "finalRank": 19,
+   "score": -9.29,
+   "kept": false
+  },
+  {
+   "id": "conditional-rendering::structure::026",
+   "page": "conditional-rendering",
+   "section": "Conditionally assigning JSX to a variable",
+   "denseRank": 42,
+   "keywordRank": 45,
+   "fusedRank": 18,
+   "finalRank": 12,
+   "score": -6.85,
+   "kept": false
+  },
+  {
+   "id": "scaling-up-with-reducer-and-context::structure::021",
+   "page": "scaling-up-with-reducer-and-context",
+   "section": "Step 1: Create the context",
+   "denseRank": 1,
+   "keywordRank": 312,
+   "fusedRank": 19,
+   "finalRank": 16,
+   "score": -8.81,
+   "kept": false
+  },
+  {
+   "id": "conditional-rendering::structure::017",
+   "page": "conditional-rendering",
+   "section": "Logical AND operator (`&&`)",
+   "denseRank": 3,
+   "keywordRank": 334,
+   "fusedRank": 20,
+   "finalRank": 8,
+   "score": -5.73,
+   "kept": false
+  },
+  {
+   "id": "you-might-not-need-an-effect::structure::028",
+   "page": "you-might-not-need-an-effect",
+   "section": "Adjusting some state when a prop changes",
+   "denseRank": 36,
+   "keywordRank": 68,
+   "fusedRank": 21,
+   "finalRank": 1,
+   "score": -3.63,
+   "kept": false
+  },
+  {
+   "id": "scaling-up-with-reducer-and-context::structure::032",
+   "page": "scaling-up-with-reducer-and-context",
+   "section": "Step 2: Put state and dispatch into context",
+   "denseRank": 5,
+   "keywordRank": 305,
+   "fusedRank": 22,
+   "finalRank": 20,
+   "score": -9.51,
+   "kept": false
+  },
+  {
+   "id": "updating-arrays-in-state::structure::029",
+   "page": "updating-arrays-in-state",
+   "section": "Making other changes to an array",
+   "denseRank": 103,
+   "keywordRank": 24,
+   "fusedRank": 23,
+   "finalRank": 5,
+   "score": -4.75,
+   "kept": false
+  },
+  {
+   "id": "state-a-components-memory::structure::036",
+   "page": "state-a-components-memory",
+   "section": "Giving a component multiple state variables",
+   "denseRank": 213,
+   "keywordRank": 10,
+   "fusedRank": 24,
+   "finalRank": 23,
+   "score": -10.19,
+   "kept": false
+  },
+  {
+   "id": "adding-interactivity::structure::007",
+   "page": "adding-interactivity",
+   "section": "State: a component's memory",
+   "denseRank": 212,
+   "keywordRank": 11,
+   "fusedRank": 25,
+   "finalRank": 24,
+   "score": -10.19,
+   "kept": false
+  }
+ ],
+ "gate": {
+  "score": -3.63,
+  "threshold": -2.5
+ },
+ "sources": [],
+ "drafts": [],
+ "supportThreshold": 0.6,
+ "stages": [
+  {
+   "stage": "retrieve",
+   "ms": 33.4
+  },
+  {
+   "stage": "rerank",
+   "ms": 1148.6
+  }
+ ],
+ "tokens": []
+}

@@ -69,3 +69,33 @@ jobs:
           name: retrieval-metrics
           path: app/results/ci/retrieval.json
           if-no-files-found: ignore
+
+  web:
+    name: Trace viewer
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+      - name: Layout, accessibility, keyboard and load time in Chrome
+        run: npm run e2e
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: screens
+          path: web/screens
+          retention-days: 14

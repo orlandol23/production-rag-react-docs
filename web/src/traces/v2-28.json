@@ -1,0 +1,385 @@
+{
+ "id": "v2-28",
+ "question": "Can a child component change the props it receives?",
+ "status": "answered",
+ "branch": "happy_path",
+ "notice": null,
+ "answerable": true,
+ "candidates": [
+  {
+   "id": "thinking-in-react::structure::022",
+   "page": "thinking-in-react",
+   "section": "Step 3: Find the minimal but complete representation of UI state",
+   "denseRank": 1,
+   "keywordRank": 4,
+   "fusedRank": 1,
+   "finalRank": 1,
+   "score": 7.38,
+   "kept": true
+  },
+  {
+   "id": "passing-props-to-a-component::structure::003",
+   "page": "passing-props-to-a-component",
+   "section": "Passing props to a component",
+   "denseRank": 3,
+   "keywordRank": 6,
+   "fusedRank": 2,
+   "finalRank": 3,
+   "score": 5.42,
+   "kept": true
+  },
+  {
+   "id": "passing-props-to-a-component::structure::009",
+   "page": "passing-props-to-a-component",
+   "section": "Step 2: Read props inside the child component",
+   "denseRank": 9,
+   "keywordRank": 1,
+   "fusedRank": 3,
+   "finalRank": 4,
+   "score": 5.36,
+   "kept": true
+  },
+  {
+   "id": "passing-props-to-a-component::structure::006",
+   "page": "passing-props-to-a-component",
+   "section": "Step 2: Read props inside the child component",
+   "denseRank": 8,
+   "keywordRank": 7,
+   "fusedRank": 4,
+   "finalRank": 19,
+   "score": 2.81,
+   "kept": false
+  },
+  {
+   "id": "choosing-the-state-structure::structure::074",
+   "page": "choosing-the-state-structure",
+   "section": "Avoid deeply nested state",
+   "denseRank": 20,
+   "keywordRank": 3,
+   "fusedRank": 5,
+   "finalRank": 16,
+   "score": 3.36,
+   "kept": false
+  },
+  {
+   "id": "responding-to-events::structure::011",
+   "page": "responding-to-events",
+   "section": "Passing event handlers as props",
+   "denseRank": 13,
+   "keywordRank": 10,
+   "fusedRank": 6,
+   "finalRank": 10,
+   "score": 4.68,
+   "kept": false
+  },
+  {
+   "id": "passing-props-to-a-component::structure::024",
+   "page": "passing-props-to-a-component",
+   "section": "How props change over time",
+   "denseRank": 27,
+   "keywordRank": 2,
+   "fusedRank": 7,
+   "finalRank": 6,
+   "score": 5.17,
+   "kept": true
+  },
+  {
+   "id": "passing-props-to-a-component::structure::000",
+   "page": "passing-props-to-a-component",
+   "section": "(intro)",
+   "denseRank": 12,
+   "keywordRank": 14,
+   "fusedRank": 8,
+   "finalRank": 2,
+   "score": 5.79,
+   "kept": true
+  },
+  {
+   "id": "passing-props-to-a-component::structure::022",
+   "page": "passing-props-to-a-component",
+   "section": "How props change over time",
+   "denseRank": 4,
+   "keywordRank": 27,
+   "fusedRank": 9,
+   "finalRank": 7,
+   "score": 5.14,
+   "kept": true
+  },
+  {
+   "id": "passing-data-deeply-with-context::structure::000",
+   "page": "passing-data-deeply-with-context",
+   "section": "(intro)",
+   "denseRank": 15,
+   "keywordRank": 13,
+   "fusedRank": 10,
+   "finalRank": 11,
+   "score": 4.64,
+   "kept": false
+  },
+  {
+   "id": "passing-props-to-a-component::structure::019",
+   "page": "passing-props-to-a-component",
+   "section": "How props change over time",
+   "denseRank": 29,
+   "keywordRank": 5,
+   "fusedRank": 11,
+   "finalRank": 14,
+   "score": 3.83,
+   "kept": false
+  },
+  {
+   "id": "you-might-not-need-an-effect::structure::056",
+   "page": "you-might-not-need-an-effect",
+   "section": "Passing data to the parent",
+   "denseRank": 14,
+   "keywordRank": 20,
+   "fusedRank": 12,
+   "finalRank": 20,
+   "score": 2.52,
+   "kept": false
+  },
+  {
+   "id": "passing-props-to-a-component::structure::023",
+   "page": "passing-props-to-a-component",
+   "section": "How props change over time",
+   "denseRank": 2,
+   "keywordRank": 42,
+   "fusedRank": 13,
+   "finalRank": 21,
+   "score": 1.25,
+   "kept": false
+  },
+  {
+   "id": "passing-data-deeply-with-context::structure::012",
+   "page": "passing-data-deeply-with-context",
+   "section": "Context: an alternative to passing props",
+   "denseRank": 19,
+   "keywordRank": 17,
+   "fusedRank": 14,
+   "finalRank": 22,
+   "score": 0.11,
+   "kept": false
+  },
+  {
+   "id": "sharing-state-between-components::structure::008",
+   "page": "sharing-state-between-components",
+   "section": "Step 1: Remove state from the child components",
+   "denseRank": 7,
+   "keywordRank": 36,
+   "fusedRank": 15,
+   "finalRank": 18,
+   "score": 2.89,
+   "kept": false
+  },
+  {
+   "id": "sharing-state-between-components::structure::007",
+   "page": "sharing-state-between-components",
+   "section": "Step 1: Remove state from the child components",
+   "denseRank": 11,
+   "keywordRank": 29,
+   "fusedRank": 16,
+   "finalRank": 15,
+   "score": 3.64,
+   "kept": false
+  },
+  {
+   "id": "tutorial-tic-tac-toe::structure::056",
+   "page": "tutorial-tic-tac-toe",
+   "section": "Lifting state up",
+   "denseRank": 35,
+   "keywordRank": 19,
+   "fusedRank": 17,
+   "finalRank": 12,
+   "score": 4.38,
+   "kept": false
+  },
+  {
+   "id": "passing-props-to-a-component::structure::004",
+   "page": "passing-props-to-a-component",
+   "section": "Step 1: Pass props to the child component",
+   "denseRank": 38,
+   "keywordRank": 18,
+   "fusedRank": 18,
+   "finalRank": 17,
+   "score": 2.96,
+   "kept": false
+  },
+  {
+   "id": "managing-state::structure::035",
+   "page": "managing-state",
+   "section": "Passing data deeply with context",
+   "denseRank": 50,
+   "keywordRank": 12,
+   "fusedRank": 19,
+   "finalRank": 13,
+   "score": 4.19,
+   "kept": false
+  },
+  {
+   "id": "you-might-not-need-an-effect::structure::055",
+   "page": "you-might-not-need-an-effect",
+   "section": "Passing data to the parent",
+   "denseRank": 10,
+   "keywordRank": 57,
+   "fusedRank": 20,
+   "finalRank": 25,
+   "score": -5.09,
+   "kept": false
+  },
+  {
+   "id": "passing-data-deeply-with-context::structure::001",
+   "page": "passing-data-deeply-with-context",
+   "section": "The problem with passing props",
+   "denseRank": 25,
+   "keywordRank": 31,
+   "fusedRank": 21,
+   "finalRank": 24,
+   "score": -3.04,
+   "kept": false
+  },
+  {
+   "id": "describing-the-ui::structure::015",
+   "page": "describing-the-ui",
+   "section": "Passing props to a component",
+   "denseRank": 41,
+   "keywordRank": 26,
+   "fusedRank": 22,
+   "finalRank": 5,
+   "score": 5.34,
+   "kept": true
+  },
+  {
+   "id": "thinking-in-react::structure::021",
+   "page": "thinking-in-react",
+   "section": "Step 3: Find the minimal but complete representation of UI state",
+   "denseRank": 81,
+   "keywordRank": 11,
+   "fusedRank": 23,
+   "finalRank": 9,
+   "score": 4.72,
+   "kept": false
+  },
+  {
+   "id": "passing-props-to-a-component::structure::044",
+   "page": "passing-props-to-a-component",
+   "section": "How props change over time",
+   "denseRank": 42,
+   "keywordRank": 28,
+   "fusedRank": 24,
+   "finalRank": 8,
+   "score": 4.99,
+   "kept": true
+  },
+  {
+   "id": "passing-data-deeply-with-context::structure::050",
+   "page": "passing-data-deeply-with-context",
+   "section": "Before you use context",
+   "denseRank": 24,
+   "keywordRank": 52,
+   "fusedRank": 25,
+   "finalRank": 23,
+   "score": -2.22,
+   "kept": false
+  }
+ ],
+ "gate": {
+  "score": 7.38,
+  "threshold": -2.5
+ },
+ "sources": [
+  {
+   "label": "S1",
+   "page": "thinking-in-react",
+   "section": "Step 3: Find the minimal but complete representation of UI state",
+   "text": "There are two types of \"model\" data in React: props and state. The two are very different:\n\n* [**Props** are like arguments you pass](/learn/passing-props-to-a-component) to a function. They let a parent component pass data to a child component and customize its appearance. For example, a `Form` can pass a `color` prop to a `Button`.\n* [**State** is like a component’s memory.](/learn/state-a-components-memory) It lets a component keep track of some information and change it in response to interactions. For example, a `Button` might keep track of `isHovered` state.\n\nProps and state are different, but they work together. A parent component will often keep some information in state (so that it can change it), and *pass it down* to child components as their props. It's okay if the difference still feels fuzzy on the first read. It takes a bit of practice for it to really stick!\n\n</DeepDive>",
+   "id": "thinking-in-react::structure::022"
+  },
+  {
+   "label": "S2",
+   "page": "passing-props-to-a-component",
+   "section": "(intro)",
+   "text": "<Intro>\n\nReact components use *props* to communicate with each other. Every parent component can pass some information to its child components by giving them props. Props might remind you of HTML attributes, but you can pass any JavaScript value through them, including objects, arrays, and functions.\n\n</Intro>\n\n<YouWillLearn>\n\n* How to pass props to a component\n* How to read props from a component\n* How to specify default values for props\n* How to pass some JSX to a component\n* How props change over time\n\n</YouWillLearn>",
+   "id": "passing-props-to-a-component::structure::000"
+  },
+  {
+   "label": "S3",
+   "page": "passing-props-to-a-component",
+   "section": "Passing props to a component",
+   "text": "## Passing props to a component {/*passing-props-to-a-component*/}\n\nIn this code, the `Profile` component isn't passing any props to its child component, `Avatar`:\n\n```js\nexport default function Profile() {\n  return (\n    <Avatar />\n  );\n}\n```\n\nYou can give `Avatar` some props in two steps.",
+   "id": "passing-props-to-a-component::structure::003"
+  },
+  {
+   "label": "S4",
+   "page": "passing-props-to-a-component",
+   "section": "Step 2: Read props inside the child component",
+   "text": "export default function Profile() {\n  return (\n    <div>\n      <Avatar\n        size={100}\n        person={{\n          name: 'Katsuko Saruhashi',\n          imageId: 'YfeOqp2'\n        }}\n      />\n      <Avatar\n        size={80}\n        person={{\n          name: 'Aklilu Lemma',\n          imageId: 'OKS67lh'\n        }}\n      />\n      <Avatar\n        size={50}\n        person={{\n          name: 'Lin Lanying',\n          imageId: '1bX5QH6'\n        }}\n      />\n    </div>\n  );\n}\n```\n\n```js src/utils.js\nexport function getImageUrl(person, size = 's') {\n  return (\n    'https://react.dev/images/docs/scientists/' +\n    person.imageId +\n    size +\n    '.jpg'\n  );\n}\n```\n\n```css\nbody { min-height: 120px; }\n.avatar { margin: 10px; border-radius: 50%; }\n```\n\n</Sandpack>\n\nProps let you think about parent and child components independently. For example, you can change the `person` or the `size` props inside `Profile` without having to think about how `Avatar` uses them. Similarly, you can change how the `Avatar` uses these props, without looking at the `Profile`.\n\nYou can think of props like \"knobs\" that you can adjust. They serve the same role as arguments serve for functions—in fact, props _are_ the only argument to your component! React component functions accept a single argument, a `props` object:\n\n```js\nfunction Avatar(props) {\n  let person = props.person;\n  let size = props.size;\n  // ...\n}\n```\n\nUsually you don't need the whole `props` object itself, so you destructure it into individual props.\n\n<Pitfall>\n\n**Don't miss the pair of `{` and `}` curlies** inside of `(` and `)` when declaring props:\n\n```js\nfunction Avatar({ person, size }) {\n  // ...\n}\n```\n\nThis syntax is called [\"destructuring\"](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment#Unpacking_fields_from_objects_passed_as_a_function_parameter) and is equivalent to reading properties from a function parameter:\n\n```js\nfunction Avatar(props) {\n  let person = props.person;\n  let size = props.size;\n  // ...\n}\n```\n\n</Pitfall>",
+   "id": "passing-props-to-a-component::structure::009"
+  },
+  {
+   "label": "S5",
+   "page": "describing-the-ui",
+   "section": "Passing props to a component",
+   "text": "## Passing props to a component {/*passing-props-to-a-component*/}\n\nReact components use *props* to communicate with each other. Every parent component can pass some information to its child components by giving them props. Props might remind you of HTML attributes, but you can pass any JavaScript value through them, including objects, arrays, functions, and even JSX!\n\n<Sandpack>\n\n```js\nimport { getImageUrl } from './utils.js'\n\nexport default function Profile() {\n  return (\n    <Card>\n      <Avatar\n        size={100}\n        person={{\n          name: 'Katsuko Saruhashi',\n          imageId: 'YfeOqp2'\n        }}\n      />\n    </Card>\n  );\n}\n\nfunction Avatar({ person, size }) {\n  return (\n    <img\n      className=\"avatar\"\n      src={getImageUrl(person)}\n      alt={person.name}\n      width={size}\n      height={size}\n    />\n  );\n}\n\nfunction Card({ children }) {\n  return (\n    <div className=\"card\">\n      {children}\n    </div>\n  );\n}\n\n```\n\n```js src/utils.js\nexport function getImageUrl(person, size = 's') {\n  return (\n    'https://react.dev/images/docs/scientists/' +\n    person.imageId +\n    size +\n    '.jpg'\n  );\n}\n```",
+   "id": "describing-the-ui::structure::015"
+  },
+  {
+   "label": "S6",
+   "page": "passing-props-to-a-component",
+   "section": "How props change over time",
+   "text": "**Don't try to \"change props\".** When you need to respond to the user input (like changing the selected color), you will need to \"set state\", which you can learn about in [State: A Component's Memory.](/learn/state-a-components-memory)\n\n<Recap>\n\n* To pass props, add them to the JSX, just like you would with HTML attributes.\n* To read props, use the `function Avatar({ person, size })` destructuring syntax.\n* You can specify a default value like `size = 100`, which is used for missing and `undefined` props.\n* You can forward all props with `<Avatar {...props} />` JSX spread syntax, but don't overuse it!\n* Nested JSX like `<Card><Avatar /></Card>` will appear as `Card` component's `children` prop.\n* Props are read-only snapshots in time: every render receives a new version of props.\n* You can't change props. When you need interactivity, you'll need to set state.\n\n</Recap>\n\n\n\n<Challenges>\n\n#### Extract a component {/*extract-a-component*/}\n\nThis `Gallery` component contains some very similar markup for two profiles. Extract a `Profile` component out of it to reduce the duplication. You'll need to choose what props to pass to it.\n\n<Sandpack>\n\n```js src/App.js\nimport { getImageUrl } from './utils.js';",
+   "id": "passing-props-to-a-component::structure::024"
+  },
+  {
+   "label": "S7",
+   "page": "passing-props-to-a-component",
+   "section": "How props change over time",
+   "text": "export default function App() {\n  const time = useTime();\n  const [color, setColor] = useState('lightcoral');\n  return (\n    <div>\n      <p>\n        Pick a color:{' '}\n        <select value={color} onChange={e => setColor(e.target.value)}>\n          <option value=\"lightcoral\">lightcoral</option>\n          <option value=\"midnightblue\">midnightblue</option>\n          <option value=\"rebeccapurple\">rebeccapurple</option>\n        </select>\n      </p>\n      <Clock color={color} time={time.toLocaleTimeString()} />\n    </div>\n  );\n}\n```\n\n</Sandpack>\n\nThis example illustrates that **a component may receive different props over time.** Props are not always static! Here, the `time` prop changes every second, and the `color` prop changes when you select another color. Props reflect a component's data at any point in time, rather than only in the beginning.\n\nHowever, props are [immutable](https://en.wikipedia.org/wiki/Immutable_object)—a term from computer science meaning \"unchangeable\". When a component needs to change its props (for example, in response to a user interaction or new data), it will have to \"ask\" its parent component to pass it _different props_—a new object! Its old props will then be cast aside, and eventually the JavaScript engine will reclaim the memory taken by them.\n\n**Don't try to \"change props\".** When you need to respond to the user input (like changing the selected color), you will need to \"set state\", which you can learn about in [State: A Component's Memory.](/learn/state-a-components-memory)\n\n<Recap>",
+   "id": "passing-props-to-a-component::structure::022"
+  },
+  {
+   "label": "S8",
+   "page": "passing-props-to-a-component",
+   "section": "How props change over time",
+   "text": "export default function Profile() {\n  return (\n    <>\n      <Avatar\n        size={40}\n        person={{\n          name: 'Gregorio Y. Zara',\n          imageId: '7vQD0fP'\n        }}\n      />\n      <Avatar\n        size={70}\n        person={{\n          name: 'Gregorio Y. Zara',\n          imageId: '7vQD0fP'\n        }}\n      />\n      <Avatar\n        size={120}\n        person={{\n          name: 'Gregorio Y. Zara',\n          imageId: '7vQD0fP'\n        }}\n      />\n    </>\n  );\n}\n```\n\n```js src/utils.js\nexport function getImageUrl(person, size) {\n  return (\n    'https://react.dev/images/docs/scientists/' +\n    person.imageId +\n    size +\n    '.jpg'\n  );\n}\n```\n\n```css\n.avatar { margin: 20px; border-radius: 50%; }\n```\n\n</Sandpack>\n\nProps let you encapsulate logic like this inside the `Avatar` component (and change it later if needed) so that everyone can use the `<Avatar>` component without thinking about how the images are requested and resized.\n\n</Solution>\n\n#### Passing JSX in a `children` prop {/*passing-jsx-in-a-children-prop*/}\n\nExtract a `Card` component from the markup below, and use the `children` prop to pass different JSX to it:\n\n<Sandpack>\n\n```js\nexport default function Profile() {\n  return (\n    <div>\n      <div className=\"card\">\n        <div className=\"card-content\">\n          <h1>Photo</h1>\n          <img\n            className=\"avatar\"\n            src=\"https://react.dev/images/docs/scientists/OKS67lhm.jpg\"\n            alt=\"Aklilu Lemma\"\n            width={70}\n            height={70}\n          />\n        </div>\n      </div>\n      <div className=\"card\">\n        <div className=\"card-content\">\n          <h1>About</h1>\n          <p>Aklilu Lemma was a distinguished Ethiopian scientist who discovered a natural treatment to schistosomiasis.</p>\n        </div>\n      </div>\n    </div>\n  );\n}",
+   "id": "passing-props-to-a-component::structure::044"
+  }
+ ],
+ "drafts": [
+  [
+   {
+    "text": "No, you can't change props. When you need interactivity, you'll need to set state.",
+    "citations": [
+     "S6"
+    ],
+    "coverage": 0.88,
+    "issues": [],
+    "firstCitations": null
+   }
+  ]
+ ],
+ "supportThreshold": 0.6,
+ "stages": [
+  {
+   "stage": "retrieve",
+   "ms": 20.4
+  },
+  {
+   "stage": "rerank",
+   "ms": 631.6
+  },
+  {
+   "stage": "generate",
+   "ms": 151301.4
+  },
+  {
+   "stage": "validate",
+   "ms": 0.3
+  }
+ ],
+ "tokens": [
+  {
+   "prompt": 2745,
+   "output": 72
+  }
+ ]
+}

@@ -1,0 +1,387 @@
+{
+ "id": "v2-16",
+ "question": "Is it a problem to copy a prop into state with useState(messageColor)?",
+ "status": "answered",
+ "branch": "happy_path",
+ "notice": null,
+ "answerable": true,
+ "candidates": [
+  {
+   "id": "choosing-the-state-structure::structure::020",
+   "page": "choosing-the-state-structure",
+   "section": "Avoid redundant state",
+   "denseRank": 2,
+   "keywordRank": 1,
+   "fusedRank": 1,
+   "finalRank": 1,
+   "score": 6.95,
+   "kept": true
+  },
+  {
+   "id": "choosing-the-state-structure::structure::021",
+   "page": "choosing-the-state-structure",
+   "section": "Avoid redundant state",
+   "denseRank": 1,
+   "keywordRank": 2,
+   "fusedRank": 2,
+   "finalRank": 2,
+   "score": 5.17,
+   "kept": false
+  },
+  {
+   "id": "choosing-the-state-structure::structure::077",
+   "page": "choosing-the-state-structure",
+   "section": "Avoid deeply nested state",
+   "denseRank": 5,
+   "keywordRank": 6,
+   "fusedRank": 3,
+   "finalRank": 3,
+   "score": 4.62,
+   "kept": true
+  },
+  {
+   "id": "choosing-the-state-structure::structure::074",
+   "page": "choosing-the-state-structure",
+   "section": "Avoid deeply nested state",
+   "denseRank": 12,
+   "keywordRank": 9,
+   "fusedRank": 4,
+   "finalRank": 5,
+   "score": 1.92,
+   "kept": true
+  },
+  {
+   "id": "removing-effect-dependencies::structure::044",
+   "page": "removing-effect-dependencies",
+   "section": "Are you reading some state to calculate the next state?",
+   "denseRank": 9,
+   "keywordRank": 15,
+   "fusedRank": 5,
+   "finalRank": 9,
+   "score": 0.23,
+   "kept": false
+  },
+  {
+   "id": "removing-effect-dependencies::structure::054",
+   "page": "removing-effect-dependencies",
+   "section": "Do you want to read a value without \"reacting\" to its changes?",
+   "denseRank": 25,
+   "keywordRank": 8,
+   "fusedRank": 6,
+   "finalRank": 4,
+   "score": 2.33,
+   "kept": true
+  },
+  {
+   "id": "updating-objects-in-state::structure::000",
+   "page": "updating-objects-in-state",
+   "section": "(intro)",
+   "denseRank": 26,
+   "keywordRank": 22,
+   "fusedRank": 7,
+   "finalRank": 23,
+   "score": -5.91,
+   "kept": false
+  },
+  {
+   "id": "passing-props-to-a-component::structure::019",
+   "page": "passing-props-to-a-component",
+   "section": "How props change over time",
+   "denseRank": 23,
+   "keywordRank": 44,
+   "fusedRank": 8,
+   "finalRank": 10,
+   "score": -0.07,
+   "kept": false
+  },
+  {
+   "id": "removing-effect-dependencies::structure::070",
+   "page": "removing-effect-dependencies",
+   "section": "Does some reactive value change unintentionally?",
+   "denseRank": 11,
+   "keywordRank": 98,
+   "fusedRank": 9,
+   "finalRank": 12,
+   "score": -0.4,
+   "kept": false
+  },
+  {
+   "id": "state-a-components-memory::structure::000",
+   "page": "state-a-components-memory",
+   "section": "(intro)",
+   "denseRank": 7,
+   "keywordRank": 128,
+   "fusedRank": 10,
+   "finalRank": 17,
+   "score": -2.46,
+   "kept": false
+  },
+  {
+   "id": "removing-effect-dependencies::structure::061",
+   "page": "removing-effect-dependencies",
+   "section": "Does some reactive value change unintentionally?",
+   "denseRank": 169,
+   "keywordRank": 3,
+   "fusedRank": 11,
+   "finalRank": 13,
+   "score": -0.59,
+   "kept": false
+  },
+  {
+   "id": "removing-effect-dependencies::structure::037",
+   "page": "removing-effect-dependencies",
+   "section": "Is your Effect doing several unrelated things?",
+   "denseRank": 59,
+   "keywordRank": 25,
+   "fusedRank": 12,
+   "finalRank": 15,
+   "score": -0.9,
+   "kept": false
+  },
+  {
+   "id": "state-a-components-memory::structure::083",
+   "page": "state-a-components-memory",
+   "section": "State is isolated and private",
+   "denseRank": 81,
+   "keywordRank": 17,
+   "fusedRank": 13,
+   "finalRank": 6,
+   "score": 1.74,
+   "kept": true
+  },
+  {
+   "id": "reusing-logic-with-custom-hooks::structure::039",
+   "page": "reusing-logic-with-custom-hooks",
+   "section": "Passing reactive values between Hooks",
+   "denseRank": 8,
+   "keywordRank": 143,
+   "fusedRank": 14,
+   "finalRank": 7,
+   "score": 1.7,
+   "kept": true
+  },
+  {
+   "id": "passing-data-deeply-with-context::structure::001",
+   "page": "passing-data-deeply-with-context",
+   "section": "The problem with passing props",
+   "denseRank": 157,
+   "keywordRank": 7,
+   "fusedRank": 15,
+   "finalRank": 11,
+   "score": -0.26,
+   "kept": false
+  },
+  {
+   "id": "passing-props-to-a-component::structure::023",
+   "page": "passing-props-to-a-component",
+   "section": "How props change over time",
+   "denseRank": 4,
+   "keywordRank": 199,
+   "fusedRank": 16,
+   "finalRank": 18,
+   "score": -3.05,
+   "kept": false
+  },
+  {
+   "id": "separating-events-from-effects::structure::012",
+   "page": "separating-events-from-effects",
+   "section": "Reactive values and reactive logic",
+   "denseRank": 17,
+   "keywordRank": 110,
+   "fusedRank": 17,
+   "finalRank": 19,
+   "score": -3.65,
+   "kept": false
+  },
+  {
+   "id": "you-might-not-need-an-effect::structure::070",
+   "page": "you-might-not-need-an-effect",
+   "section": "Fetching data",
+   "denseRank": 15,
+   "keywordRank": 133,
+   "fusedRank": 18,
+   "finalRank": 14,
+   "score": -0.77,
+   "kept": false
+  },
+  {
+   "id": "passing-data-deeply-with-context::structure::048",
+   "page": "passing-data-deeply-with-context",
+   "section": "Context passes through intermediate components",
+   "denseRank": 124,
+   "keywordRank": 21,
+   "fusedRank": 19,
+   "finalRank": 25,
+   "score": -8.84,
+   "kept": false
+  },
+  {
+   "id": "passing-props-to-a-component::structure::022",
+   "page": "passing-props-to-a-component",
+   "section": "How props change over time",
+   "denseRank": 47,
+   "keywordRank": 61,
+   "fusedRank": 20,
+   "finalRank": 24,
+   "score": -6.15,
+   "kept": false
+  },
+  {
+   "id": "choosing-the-state-structure::structure::073",
+   "page": "choosing-the-state-structure",
+   "section": "Avoid deeply nested state",
+   "denseRank": 19,
+   "keywordRank": 147,
+   "fusedRank": 21,
+   "finalRank": 22,
+   "score": -5.44,
+   "kept": false
+  },
+  {
+   "id": "updating-objects-in-state::structure::058",
+   "page": "updating-objects-in-state",
+   "section": "Write concise update logic with Immer",
+   "denseRank": 267,
+   "keywordRank": 10,
+   "fusedRank": 22,
+   "finalRank": 16,
+   "score": -2.12,
+   "kept": false
+  },
+  {
+   "id": "removing-effect-dependencies::structure::069",
+   "page": "removing-effect-dependencies",
+   "section": "Does some reactive value change unintentionally?",
+   "denseRank": 24,
+   "keywordRank": 124,
+   "fusedRank": 23,
+   "finalRank": 20,
+   "score": -4.58,
+   "kept": false
+  },
+  {
+   "id": "removing-effect-dependencies::structure::036",
+   "page": "removing-effect-dependencies",
+   "section": "Is your Effect doing several unrelated things?",
+   "denseRank": 543,
+   "keywordRank": 4,
+   "fusedRank": 24,
+   "finalRank": 8,
+   "score": 0.33,
+   "kept": true
+  },
+  {
+   "id": "choosing-the-state-structure::structure::079",
+   "page": "choosing-the-state-structure",
+   "section": "Avoid deeply nested state",
+   "denseRank": 36,
+   "keywordRank": 86,
+   "fusedRank": 25,
+   "finalRank": 21,
+   "score": -5.31,
+   "kept": false
+  }
+ ],
+ "gate": {
+  "score": 6.95,
+  "threshold": -2.5
+ },
+ "sources": [
+  {
+   "label": "S1",
+   "page": "choosing-the-state-structure",
+   "section": "Avoid redundant state",
+   "text": "```css\nlabel { display: block; margin-bottom: 5px; }\n```\n\n</Sandpack>\n\nHere, `fullName` is *not* a state variable. Instead, it's calculated during render:\n\n```js\nconst fullName = firstName + ' ' + lastName;\n```\n\nAs a result, the change handlers don't need to do anything special to update it. When you call `setFirstName` or `setLastName`, you trigger a re-render, and then the next `fullName` will be calculated from the fresh data.\n\n<DeepDive>\n\n#### Don't mirror props in state {/*don-t-mirror-props-in-state*/}\n\nA common example of redundant state is code like this:\n\n```js\nfunction Message({ messageColor }) {\n  const [color, setColor] = useState(messageColor);\n```\n\nHere, a `color` state variable is initialized to the `messageColor` prop. The problem is that **if the parent component passes a different value of `messageColor` later (for example, `'red'` instead of `'blue'`), the `color` *state variable* would not be updated!** The state is only initialized during the first render.\n\nThis is why \"mirroring\" some prop in a state variable can lead to confusion. Instead, use the `messageColor` prop directly in your code. If you want to give it a shorter name, use a constant:\n\n```js\nfunction Message({ messageColor }) {\n  const color = messageColor;\n```\n\nThis way it won't get out of sync with the prop passed from the parent component.\n\n\"Mirroring\" props into state only makes sense when you *want* to ignore all updates for a specific prop. By convention, start the prop name with `initial` or `default` to clarify that its new values are ignored:\n\n```js\nfunction Message({ initialColor }) {\n  // The `color` state variable holds the *first* value of `initialColor`.\n  // Further changes to the `initialColor` prop are ignored.\n  const [color, setColor] = useState(initialColor);\n```\n\n</DeepDive>",
+   "id": "choosing-the-state-structure::structure::020"
+  },
+  {
+   "label": "S2",
+   "page": "choosing-the-state-structure",
+   "section": "Avoid deeply nested state",
+   "text": "export default function App() {\n  const time = useTime();\n  const [color, setColor] = useState('lightcoral');\n  return (\n    <div>\n      <p>\n        Pick a color:{' '}\n        <select value={color} onChange={e => setColor(e.target.value)}>\n          <option value=\"lightcoral\">lightcoral</option>\n          <option value=\"midnightblue\">midnightblue</option>\n          <option value=\"rebeccapurple\">rebeccapurple</option>\n        </select>\n      </p>\n      <Clock color={color} time={time.toLocaleTimeString()} />\n    </div>\n  );\n}\n```\n\n</Sandpack>\n\n<Solution>\n\nThe issue is that this component has `color` state initialized with the initial value of the `color` prop. But when the `color` prop changes, this does not affect the state variable! So they get out of sync. To fix this issue, remove the state variable altogether, and use the `color` prop directly.\n\n<Sandpack>\n\n```js src/Clock.js active\nimport { useState } from 'react';\n\nexport default function Clock(props) {\n  return (\n    <h1 style={{ color: props.color }}>\n      {props.time}\n    </h1>\n  );\n}\n```\n\n```js src/App.js hidden\nimport { useState, useEffect } from 'react';\nimport Clock from './Clock.js';\n\nfunction useTime() {\n  const [time, setTime] = useState(() => new Date());\n  useEffect(() => {\n    const id = setInterval(() => {\n      setTime(new Date());\n    }, 1000);\n    return () => clearInterval(id);\n  }, []);\n  return time;\n}",
+   "id": "choosing-the-state-structure::structure::077"
+  },
+  {
+   "label": "S3",
+   "page": "removing-effect-dependencies",
+   "section": "Do you want to read a value without \"reacting\" to its changes?",
+   "text": "Effect Events let you split an Effect into reactive parts (which should \"react\" to reactive values like `roomId` and their changes) and non-reactive parts (which only read their latest values, like `onMessage` reads `isMuted`). **Now that you read `isMuted` inside an Effect Event, it doesn't need to be a dependency of your Effect.** As a result, the chat won't re-connect when you toggle the \"Muted\" setting on and off, solving the original issue!\n\n#### Wrapping an event handler from the props {/*wrapping-an-event-handler-from-the-props*/}\n\nYou might run into a similar problem when your component receives an event handler as a prop:\n\n```js {1,8,11}\nfunction ChatRoom({ roomId, onReceiveMessage }) {\n  const [messages, setMessages] = useState([]);\n\n  useEffect(() => {\n    const connection = createConnection();\n    connection.connect();\n    connection.on('message', (receivedMessage) => {\n      onReceiveMessage(receivedMessage);\n    });\n    return () => connection.disconnect();\n  }, [roomId, onReceiveMessage]); // ✅ All dependencies declared\n  // ...\n```\n\nSuppose that the parent component passes a *different* `onReceiveMessage` function on every render:\n\n```js {3-5}\n<ChatRoom\n  roomId={roomId}\n  onReceiveMessage={receivedMessage => {\n    // ...\n  }}\n/>\n```\n\nSince `onReceiveMessage` is a dependency, it would cause the Effect to re-synchronize after every parent re-render. This would make it re-connect to the chat. To solve this, wrap the call in an Effect Event:\n\n```js {4-6,12,15}\nfunction ChatRoom({ roomId, onReceiveMessage }) {\n  const [messages, setMessages] = useState([]);",
+   "id": "removing-effect-dependencies::structure::054"
+  },
+  {
+   "label": "S4",
+   "page": "choosing-the-state-structure",
+   "section": "Avoid deeply nested state",
+   "text": "</Sandpack>\n\n</DeepDive>\n\nSometimes, you can also reduce state nesting by moving some of the nested state into the child components. This works well for ephemeral UI state that doesn't need to be stored, like whether an item is hovered.\n\n<Recap>\n\n* If two state variables always update together, consider merging them into one.\n* Choose your state variables carefully to avoid creating \"impossible\" states.\n* Structure your state in a way that reduces the chances that you'll make a mistake updating it.\n* Avoid redundant and duplicate state so that you don't need to keep it in sync.\n* Don't put props *into* state unless you specifically want to prevent updates.\n* For UI patterns like selection, keep ID or index in state instead of the object itself.\n* If updating deeply nested state is complicated, try flattening it.\n\n</Recap>\n\n<Challenges>\n\n#### Fix a component that's not updating {/*fix-a-component-thats-not-updating*/}\n\nThis `Clock` component receives two props: `color` and `time`. When you select a different color in the select box, the `Clock` component receives a different `color` prop from its parent component. However, for some reason, the displayed color doesn't update. Why? Fix the problem.\n\n<Sandpack>\n\n```js src/Clock.js active\nimport { useState } from 'react';\n\nexport default function Clock(props) {\n  const [color, setColor] = useState(props.color);\n  return (\n    <h1 style={{ color: color }}>\n      {props.time}\n    </h1>\n  );\n}\n```\n\n```js src/App.js hidden\nimport { useState, useEffect } from 'react';\nimport Clock from './Clock.js';\n\nfunction useTime() {\n  const [time, setTime] = useState(() => new Date());\n  useEffect(() => {\n    const id = setInterval(() => {\n      setTime(new Date());\n    }, 1000);\n    return () => clearInterval(id);\n  }, []);\n  return time;\n}",
+   "id": "choosing-the-state-structure::structure::074"
+  },
+  {
+   "label": "S5",
+   "page": "state-a-components-memory",
+   "section": "State is isolated and private",
+   "text": "What if you wanted both galleries to keep their states in sync? The right way to do it in React is to *remove* state from child components and add it to their closest shared parent. The next few pages will focus on organizing state of a single component, but we will return to this topic in [Sharing State Between Components.](/learn/sharing-state-between-components)\n\n<Recap>\n\n* Use a state variable when a component needs to \"remember\" some information between renders.\n* State variables are declared by calling the `useState` Hook.\n* Hooks are special functions that start with `use`. They let you \"hook into\" React features like state.\n* Hooks might remind you of imports: they need to be called unconditionally. Calling Hooks, including `useState`, is only valid at the top level of a component or another Hook.\n* The `useState` Hook returns a pair of values: the current state and the function to update it.\n* You can have more than one state variable. Internally, React matches them up by their order.\n* State is private to the component. If you render it in two places, each copy gets its own state.\n\n</Recap>\n\n\n\n<Challenges>\n\n#### Complete the gallery {/*complete-the-gallery*/}\n\nWhen you press \"Next\" on the last sculpture, the code crashes. Fix the logic to prevent the crash. You may do this by adding extra logic to event handler or by disabling the button when the action is not possible.\n\nAfter fixing the crash, add a \"Previous\" button that shows the previous sculpture. It shouldn't crash on the first sculpture.\n\n<Sandpack>\n\n```js\nimport { useState } from 'react';\nimport { sculptureList } from './data.js';\n\nexport default function Gallery() {\n  const [index, setIndex] = useState(0);\n  const [showMore, setShowMore] = useState(false);\n\n  function handleNextClick() {\n    setIndex(index + 1);\n  }",
+   "id": "state-a-components-memory::structure::083"
+  },
+  {
+   "label": "S6",
+   "page": "reusing-logic-with-custom-hooks",
+   "section": "Passing reactive values between Hooks",
+   "text": "This lets your `ChatRoom` component call your custom Hook without worrying about how it works inside:\n\n```js {4-7}\nexport default function ChatRoom({ roomId }) {\n  const [serverUrl, setServerUrl] = useState('https://localhost:1234');\n\n  useChatRoom({\n    roomId: roomId,\n    serverUrl: serverUrl\n  });\n\n  return (\n    <>\n      <label>\n        Server URL:\n        <input value={serverUrl} onChange={e => setServerUrl(e.target.value)} />\n      </label>\n      <h1>Welcome to the {roomId} room!</h1>\n    </>\n  );\n}\n```\n\nThis looks much simpler! (But it does the same thing.)\n\nNotice that the logic *still responds* to prop and state changes. Try editing the server URL or the selected room:\n\n<Sandpack>\n\n```js src/App.js\nimport { useState } from 'react';\nimport ChatRoom from './ChatRoom.js';\n\nexport default function App() {\n  const [roomId, setRoomId] = useState('general');\n  return (\n    <>\n      <label>\n        Choose the chat room:{' '}\n        <select\n          value={roomId}\n          onChange={e => setRoomId(e.target.value)}\n        >\n          <option value=\"general\">general</option>\n          <option value=\"travel\">travel</option>\n          <option value=\"music\">music</option>\n        </select>\n      </label>\n      <hr />\n      <ChatRoom\n        roomId={roomId}\n      />\n    </>\n  );\n}\n```\n\n```js src/ChatRoom.js active\nimport { useState } from 'react';\nimport { useChatRoom } from './useChatRoom.js';",
+   "id": "reusing-logic-with-custom-hooks::structure::039"
+  },
+  {
+   "label": "S7",
+   "page": "removing-effect-dependencies",
+   "section": "Is your Effect doing several unrelated things?",
+   "text": "useEffect(() => {\n    let ignore = false;\n    fetch(`/api/cities?country=${country}`)\n      .then(response => response.json())\n      .then(json => {\n        if (!ignore) {\n          setCities(json);\n        }\n      });\n    // 🔴 Avoid: A single Effect synchronizes two independent processes\n    if (city) {\n      fetch(`/api/areas?city=${city}`)\n        .then(response => response.json())\n        .then(json => {\n          if (!ignore) {\n            setAreas(json);\n          }\n        });\n    }\n    return () => {\n      ignore = true;\n    };\n  }, [country, city]); // ✅ All dependencies declared\n\n  // ...\n```\n\nHowever, since the Effect now uses the `city` state variable, you've had to add `city` to the list of dependencies. That, in turn, introduced a problem: when the user selects a different city, the Effect will re-run and call `fetchCities(country)`. As a result, you will be unnecessarily refetching the list of cities many times.\n\n**The problem with this code is that you're synchronizing two different unrelated things:**\n\n1. You want to synchronize the `cities` state to the network based on the `country` prop.\n1. You want to synchronize the `areas` state to the network based on the `city` state.\n\nSplit the logic into two Effects, each of which reacts to the prop that it needs to synchronize with:\n\n```js {19-33}\nfunction ShippingForm({ country }) {\n  const [cities, setCities] = useState(null);\n  useEffect(() => {\n    let ignore = false;\n    fetch(`/api/cities?country=${country}`)\n      .then(response => response.json())\n      .then(json => {\n        if (!ignore) {\n          setCities(json);\n        }\n      });\n    return () => {\n      ignore = true;\n    };\n  }, [country]); // ✅ All dependencies declared",
+   "id": "removing-effect-dependencies::structure::036"
+  }
+ ],
+ "drafts": [
+  [
+   {
+    "text": "A common example of redundant state is code like this:",
+    "citations": [
+     "S1"
+    ],
+    "coverage": 1.0,
+    "issues": [],
+    "firstCitations": null
+   },
+   {
+    "text": "Here, a `color` state variable is initialized to the `messageColor` prop. The problem is that **if the parent component passes a different value of `messageColor` later (for example, `'red'` instead of `'blue'`), the `color` *state variable* would not be updated!** The state is only initialized during the first render.",
+    "citations": [
+     "S1"
+    ],
+    "coverage": 1.0,
+    "issues": [],
+    "firstCitations": null
+   }
+  ]
+ ],
+ "supportThreshold": 0.6,
+ "stages": [
+  {
+   "stage": "retrieve",
+   "ms": 29.8
+  },
+  {
+   "stage": "rerank",
+   "ms": 959.2
+  },
+  {
+   "stage": "generate",
+   "ms": 276864.8
+  },
+  {
+   "stage": "validate",
+   "ms": 0.7
+  }
+ ],
+ "tokens": [
+  {
+   "prompt": 3135,
+   "output": 160
+  }
+ ]
+}

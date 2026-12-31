@@ -1,0 +1,387 @@
+{
+ "id": "v2-36",
+ "question": "How do I keep refs for a list when I do not know how many items there will be?",
+ "status": "answered",
+ "branch": "happy_path",
+ "notice": "Answer withheld: it could not be supported by the documentation.",
+ "answerable": true,
+ "candidates": [
+  {
+   "id": "manipulating-the-dom-with-refs::structure::010",
+   "page": "manipulating-the-dom-with-refs",
+   "section": "Example: Scrolling to an element",
+   "denseRank": 2,
+   "keywordRank": 1,
+   "fusedRank": 1,
+   "finalRank": 1,
+   "score": 4.29,
+   "kept": true
+  },
+  {
+   "id": "manipulating-the-dom-with-refs::structure::027",
+   "page": "manipulating-the-dom-with-refs",
+   "section": "When React attaches the refs",
+   "denseRank": 3,
+   "keywordRank": 8,
+   "fusedRank": 2,
+   "finalRank": 4,
+   "score": -2.83,
+   "kept": true
+  },
+  {
+   "id": "choosing-the-state-structure::structure::083",
+   "page": "choosing-the-state-structure",
+   "section": "Avoid deeply nested state",
+   "denseRank": 14,
+   "keywordRank": 3,
+   "fusedRank": 3,
+   "finalRank": 2,
+   "score": -0.7,
+   "kept": true
+  },
+  {
+   "id": "manipulating-the-dom-with-refs::structure::005",
+   "page": "manipulating-the-dom-with-refs",
+   "section": "Example: Focusing a text input",
+   "denseRank": 13,
+   "keywordRank": 9,
+   "fusedRank": 4,
+   "finalRank": 14,
+   "score": -4.19,
+   "kept": false
+  },
+  {
+   "id": "referencing-values-with-refs::structure::020",
+   "page": "referencing-values-with-refs",
+   "section": "When to use refs",
+   "denseRank": 8,
+   "keywordRank": 39,
+   "fusedRank": 5,
+   "finalRank": 11,
+   "score": -3.69,
+   "kept": false
+  },
+  {
+   "id": "referencing-values-with-refs::structure::000",
+   "page": "referencing-values-with-refs",
+   "section": "(intro)",
+   "denseRank": 31,
+   "keywordRank": 14,
+   "fusedRank": 6,
+   "finalRank": 13,
+   "score": -4.13,
+   "kept": false
+  },
+  {
+   "id": "referencing-values-with-refs::structure::021",
+   "page": "referencing-values-with-refs",
+   "section": "Best practices for refs",
+   "denseRank": 10,
+   "keywordRank": 40,
+   "fusedRank": 7,
+   "finalRank": 5,
+   "score": -2.98,
+   "kept": true
+  },
+  {
+   "id": "escape-hatches::structure::006",
+   "page": "escape-hatches",
+   "section": "Referencing values with refs",
+   "denseRank": 9,
+   "keywordRank": 61,
+   "fusedRank": 8,
+   "finalRank": 23,
+   "score": -6.66,
+   "kept": false
+  },
+  {
+   "id": "index::structure::015",
+   "page": "index",
+   "section": "Rendering lists",
+   "denseRank": 38,
+   "keywordRank": 20,
+   "fusedRank": 9,
+   "finalRank": 22,
+   "score": -6.33,
+   "kept": false
+  },
+  {
+   "id": "tutorial-tic-tac-toe::structure::152",
+   "page": "tutorial-tic-tac-toe",
+   "section": "Picking a key",
+   "denseRank": 100,
+   "keywordRank": 2,
+   "fusedRank": 10,
+   "finalRank": 10,
+   "score": -3.64,
+   "kept": false
+  },
+  {
+   "id": "referencing-values-with-refs::structure::024",
+   "page": "referencing-values-with-refs",
+   "section": "Refs and the DOM",
+   "denseRank": 12,
+   "keywordRank": 69,
+   "fusedRank": 11,
+   "finalRank": 12,
+   "score": -3.83,
+   "kept": false
+  },
+  {
+   "id": "referencing-values-with-refs::structure::011",
+   "page": "referencing-values-with-refs",
+   "section": "Differences between refs and state",
+   "denseRank": 16,
+   "keywordRank": 62,
+   "fusedRank": 12,
+   "finalRank": 24,
+   "score": -6.83,
+   "kept": false
+  },
+  {
+   "id": "manipulating-the-dom-with-refs::structure::026",
+   "page": "manipulating-the-dom-with-refs",
+   "section": "When React attaches the refs",
+   "denseRank": 11,
+   "keywordRank": 79,
+   "fusedRank": 13,
+   "finalRank": 8,
+   "score": -3.53,
+   "kept": true
+  },
+  {
+   "id": "preserving-and-resetting-state::structure::048",
+   "page": "preserving-and-resetting-state",
+   "section": "Option 2: Resetting state with a key",
+   "denseRank": 22,
+   "keywordRank": 51,
+   "fusedRank": 14,
+   "finalRank": 3,
+   "score": -2.03,
+   "kept": true
+  },
+  {
+   "id": "rendering-lists::structure::028",
+   "page": "rendering-lists",
+   "section": "Why does React need keys?",
+   "denseRank": 29,
+   "keywordRank": 41,
+   "fusedRank": 15,
+   "finalRank": 19,
+   "score": -5.13,
+   "kept": false
+  },
+  {
+   "id": "lifecycle-of-reactive-effects::structure::051",
+   "page": "lifecycle-of-reactive-effects",
+   "section": "All variables declared in the component body are reactive",
+   "denseRank": 69,
+   "keywordRank": 17,
+   "fusedRank": 16,
+   "finalRank": 15,
+   "score": -4.61,
+   "kept": false
+  },
+  {
+   "id": "tutorial-tic-tac-toe::structure::149",
+   "page": "tutorial-tic-tac-toe",
+   "section": "Picking a key",
+   "denseRank": 41,
+   "keywordRank": 42,
+   "fusedRank": 17,
+   "finalRank": 20,
+   "score": -5.2,
+   "kept": false
+  },
+  {
+   "id": "you-might-not-need-an-effect::structure::025",
+   "page": "you-might-not-need-an-effect",
+   "section": "Adjusting some state when a prop changes",
+   "denseRank": 15,
+   "keywordRank": 103,
+   "fusedRank": 18,
+   "finalRank": 17,
+   "score": -4.8,
+   "kept": false
+  },
+  {
+   "id": "escape-hatches::structure::004",
+   "page": "escape-hatches",
+   "section": "Referencing values with refs",
+   "denseRank": 4,
+   "keywordRank": 250,
+   "fusedRank": 19,
+   "finalRank": 9,
+   "score": -3.61,
+   "kept": false
+  },
+  {
+   "id": "referencing-values-with-refs::structure::005",
+   "page": "referencing-values-with-refs",
+   "section": "Example: building a stopwatch",
+   "denseRank": 71,
+   "keywordRank": 33,
+   "fusedRank": 20,
+   "finalRank": 16,
+   "score": -4.76,
+   "kept": false
+  },
+  {
+   "id": "referencing-values-with-refs::structure::012",
+   "page": "referencing-values-with-refs",
+   "section": "Differences between refs and state",
+   "denseRank": 1,
+   "keywordRank": 471,
+   "fusedRank": 21,
+   "finalRank": 25,
+   "score": -6.91,
+   "kept": false
+  },
+  {
+   "id": "you-might-not-need-an-effect::structure::028",
+   "page": "you-might-not-need-an-effect",
+   "section": "Adjusting some state when a prop changes",
+   "denseRank": 34,
+   "keywordRank": 77,
+   "fusedRank": 22,
+   "finalRank": 7,
+   "score": -3.33,
+   "kept": true
+  },
+  {
+   "id": "manipulating-the-dom-with-refs::structure::012",
+   "page": "manipulating-the-dom-with-refs",
+   "section": "Example: Scrolling to an element",
+   "denseRank": 5,
+   "keywordRank": 410,
+   "fusedRank": 23,
+   "finalRank": 6,
+   "score": -3.01,
+   "kept": true
+  },
+  {
+   "id": "referencing-values-with-refs::structure::004",
+   "page": "referencing-values-with-refs",
+   "section": "Adding a ref to your component",
+   "denseRank": 6,
+   "keywordRank": 373,
+   "fusedRank": 24,
+   "finalRank": 18,
+   "score": -4.83,
+   "kept": false
+  },
+  {
+   "id": "thinking-in-react::structure::018",
+   "page": "thinking-in-react",
+   "section": "Step 3: Find the minimal but complete representation of UI state",
+   "denseRank": 17,
+   "keywordRank": 168,
+   "fusedRank": 25,
+   "finalRank": 21,
+   "score": -5.76,
+   "kept": false
+  }
+ ],
+ "gate": {
+  "score": 4.29,
+  "threshold": -2.5
+ },
+ "sources": [
+  {
+   "label": "S1",
+   "page": "manipulating-the-dom-with-refs",
+   "section": "Example: Scrolling to an element",
+   "text": "</li>\n          <li>\n            <img\n              src=\"https://placecats.com/bella/199/200\"\n              alt=\"Bella\"\n              ref={thirdCatRef}\n            />\n          </li>\n        </ul>\n      </div>\n    </>\n  );\n}\n```\n\n```css\ndiv {\n  width: 100%;\n  overflow: hidden;\n}\n\nnav {\n  text-align: center;\n}\n\nbutton {\n  margin: .25rem;\n}\n\nul,\nli {\n  list-style: none;\n  white-space: nowrap;\n}\n\nli {\n  display: inline;\n  padding: 0.5rem;\n}\n```\n\n</Sandpack>\n\n<DeepDive>\n\n#### How to manage a list of refs using a ref callback {/*how-to-manage-a-list-of-refs-using-a-ref-callback*/}\n\nIn the above examples, there is a predefined number of refs. However, sometimes you might need a ref to each item in the list, and you don't know how many you will have. Something like this **wouldn't work**:\n\n```js\n<ul>\n  {items.map((item) => {\n    // Doesn't work!\n    const ref = useRef(null);\n    return <li ref={ref} />;\n  })}\n</ul>\n```\n\nThis is because **Hooks must only be called at the top-level of your component.** You can't call `useRef` in a loop, in a condition, or inside a `map()` call.\n\nOne possible way around this is to get a single ref to their parent element, and then use DOM manipulation methods like [`querySelectorAll`](https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelectorAll) to \"find\" the individual child nodes from it. However, this is brittle and can break if your DOM structure changes.",
+   "id": "manipulating-the-dom-with-refs::structure::010"
+  },
+  {
+   "label": "S2",
+   "page": "choosing-the-state-structure",
+   "section": "Avoid deeply nested state",
+   "text": "export default function App() {\n  const time = useTime();\n  const [color, setColor] = useState('lightcoral');\n  return (\n    <div>\n      <p>\n        Pick a color:{' '}\n        <select value={color} onChange={e => setColor(e.target.value)}>\n          <option value=\"lightcoral\">lightcoral</option>\n          <option value=\"midnightblue\">midnightblue</option>\n          <option value=\"rebeccapurple\">rebeccapurple</option>\n        </select>\n      </p>\n      <Clock color={color} time={time.toLocaleTimeString()} />\n    </div>\n  );\n}\n```\n\n</Sandpack>\n\n</Solution>\n\n#### Fix a broken packing list {/*fix-a-broken-packing-list*/}\n\nThis packing list has a footer that shows how many items are packed, and how many items there are overall. It seems to work at first, but it is buggy. For example, if you mark an item as packed and then delete it, the counter will not be updated correctly. Fix the counter so that it's always correct.\n\n<Hint>\n\nIs any state in this example redundant?\n\n</Hint>\n\n<Sandpack>\n\n```js src/App.js\nimport { useState } from 'react';\nimport AddItem from './AddItem.js';\nimport PackingList from './PackingList.js';\n\nlet nextId = 3;\nconst initialItems = [\n  { id: 0, title: 'Warm socks', packed: true },\n  { id: 1, title: 'Travel journal', packed: false },\n  { id: 2, title: 'Watercolors', packed: false },\n];\n\nexport default function TravelPlan() {\n  const [items, setItems] = useState(initialItems);\n  const [total, setTotal] = useState(3);\n  const [packed, setPacked] = useState(1);\n\n  function handleAddItem(title) {\n    setTotal(total + 1);\n    setItems([\n      ...items,\n      {\n        id: nextId++,\n        title: title,\n        packed: false\n      }\n    ]);\n  }",
+   "id": "choosing-the-state-structure::structure::083"
+  },
+  {
+   "label": "S3",
+   "page": "preserving-and-resetting-state",
+   "section": "Option 2: Resetting state with a key",
+   "text": "### Option 2: Resetting state with a key {/*option-2-resetting-state-with-a-key*/}\n\nThere is also another, more generic, way to reset a component's state.\n\nYou might have seen `key`s when [rendering lists.](/learn/rendering-lists#keeping-list-items-in-order-with-key) Keys aren't just for lists! You can use keys to make React distinguish between any components. By default, React uses order within the parent (\"first counter\", \"second counter\") to discern between components. But keys let you tell React that this is not just a *first* counter, or a *second* counter, but a specific counter--for example, *Taylor's* counter. This way, React will know *Taylor's* counter wherever it appears in the tree!\n\nIn this example, the two `<Counter />`s don't share state even though they appear in the same place in JSX:\n\n<Sandpack>\n\n```js\nimport { useState } from 'react';\n\nexport default function Scoreboard() {\n  const [isPlayerA, setIsPlayerA] = useState(true);\n  return (\n    <div>\n      {isPlayerA ? (\n        <Counter key=\"Taylor\" person=\"Taylor\" />\n      ) : (\n        <Counter key=\"Sarah\" person=\"Sarah\" />\n      )}\n      <button onClick={() => {\n        setIsPlayerA(!isPlayerA);\n      }}>\n        Next player!\n      </button>\n    </div>\n  );\n}",
+   "id": "preserving-and-resetting-state::structure::048"
+  },
+  {
+   "label": "S4",
+   "page": "manipulating-the-dom-with-refs",
+   "section": "When React attaches the refs",
+   "text": "In general, you [don't want](/learn/referencing-values-with-refs#best-practices-for-refs) to access refs during rendering. That goes for refs holding DOM nodes as well. During the first render, the DOM nodes have not yet been created, so `ref.current` will be `null`. And during the rendering of updates, the DOM nodes haven't been updated yet. So it's too early to read them.\n\nReact sets `ref.current` during the commit. Before updating the DOM, React sets the affected `ref.current` values to `null`. After updating the DOM, React immediately sets them to the corresponding DOM nodes.\n\n**Usually, you will access refs from event handlers.** If you want to do something with a ref, but there is no particular event to do it in, you might need an Effect. We will discuss Effects on the next pages.\n\n<DeepDive>\n\n#### Flushing state updates synchronously with flushSync {/*flushing-state-updates-synchronously-with-flush-sync*/}\n\nConsider code like this, which adds a new todo and scrolls the screen down to the last child of the list. Notice how, for some reason, it always scrolls to the todo that was *just before* the last added one:\n\n<Sandpack>\n\n```js\nimport { useState, useRef } from 'react';\n\nexport default function TodoList() {\n  const listRef = useRef(null);\n  const [text, setText] = useState('');\n  const [todos, setTodos] = useState(\n    initialTodos\n  );\n\n  function handleAdd() {\n    const newTodo = { id: nextId++, text: text };\n    setText('');\n    setTodos([ ...todos, newTodo]);\n    listRef.current.lastChild.scrollIntoView({\n      behavior: 'smooth',\n      block: 'nearest'\n    });\n  }",
+   "id": "manipulating-the-dom-with-refs::structure::027"
+  },
+  {
+   "label": "S5",
+   "page": "referencing-values-with-refs",
+   "section": "Best practices for refs",
+   "text": "## Best practices for refs {/*best-practices-for-refs*/}\n\nFollowing these principles will make your components more predictable:\n\n- **Treat refs as an escape hatch.** Refs are useful when you work with external systems or browser APIs. If much of your application logic and data flow relies on refs, you might want to rethink your approach.\n- **Don't read or write `ref.current` during rendering.** If some information is needed during rendering, use [state](/learn/state-a-components-memory) instead. Since React doesn't know when `ref.current` changes, even reading it while rendering makes your component's behavior difficult to predict. (The only exception to this is code like `if (!ref.current) ref.current = new Thing()` which only sets the ref once during the first render.)\n\nLimitations of React state don't apply to refs. For example, state acts like a [snapshot for every render](/learn/state-as-a-snapshot) and [doesn't update synchronously.](/learn/queueing-a-series-of-state-updates) But when you mutate the current value of a ref, it changes immediately:\n\n```js\nref.current = 5;\nconsole.log(ref.current); // 5\n```\n\nThis is because **the ref itself is a regular JavaScript object,** and so it behaves like one.",
+   "id": "referencing-values-with-refs::structure::021"
+  },
+  {
+   "label": "S6",
+   "page": "manipulating-the-dom-with-refs",
+   "section": "Example: Scrolling to an element",
+   "text": "```js\n<ul>\n  {items.map((item) => {\n    // Doesn't work!\n    const ref = useRef(null);\n    return <li ref={ref} />;\n  })}\n</ul>\n```\n\nThis is because **Hooks must only be called at the top-level of your component.** You can't call `useRef` in a loop, in a condition, or inside a `map()` call.\n\nOne possible way around this is to get a single ref to their parent element, and then use DOM manipulation methods like [`querySelectorAll`](https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelectorAll) to \"find\" the individual child nodes from it. However, this is brittle and can break if your DOM structure changes.\n\nAnother solution is to **pass a function to the `ref` attribute.** This is called a [`ref` callback.](/reference/react-dom/components/common#ref-callback) React will call your ref callback with the DOM node when it's time to set the ref, and call the cleanup function returned from the callback when it's time to clear it. This lets you maintain your own array or a [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map), and access any ref by its index or some kind of ID.\n\nThis example shows how you can use this approach to scroll to an arbitrary node in a long list:\n\n<Sandpack>\n\n```js\nimport { useRef, useState } from \"react\";\n\nexport default function CatFriends() {\n  const itemsRef = useRef(null);\n  const [catList, setCatList] = useState(setupCatList);\n\n  function scrollToCat(cat) {\n    const map = getMap();\n    const node = map.get(cat);\n    node.scrollIntoView({\n      behavior: \"smooth\",\n      block: \"nearest\",\n      inline: \"center\",\n    });\n  }\n\n  function getMap() {\n    if (!itemsRef.current) {\n      // Initialize the Map on first usage.\n      itemsRef.current = new Map();\n    }\n    return itemsRef.current;\n  }",
+   "id": "manipulating-the-dom-with-refs::structure::012"
+  },
+  {
+   "label": "S7",
+   "page": "you-might-not-need-an-effect",
+   "section": "Adjusting some state when a prop changes",
+   "text": "**Although this pattern is more efficient than an Effect, most components shouldn't need it either.** No matter how you do it, adjusting state based on props or other state makes your data flow more difficult to understand and debug. Always check whether you can [reset all state with a key](#resetting-all-state-when-a-prop-changes) or [calculate everything during rendering](#updating-state-based-on-props-or-state) instead. For example, instead of storing (and resetting) the selected *item*, you can store the selected *item ID:*\n\n```js {3-5}\nfunction List({ items }) {\n  const [isReverse, setIsReverse] = useState(false);\n  const [selectedId, setSelectedId] = useState(null);\n  // ✅ Best: Calculate everything during rendering\n  const selection = items.find(item => item.id === selectedId) ?? null;\n  // ...\n}\n```\n\nNow there is no need to \"adjust\" the state at all. If the item with the selected ID is in the list, it remains selected. If it's not, the `selection` calculated during rendering will be `null` because no matching item was found. This behavior is different, but arguably better because most changes to `items` preserve the selection.",
+   "id": "you-might-not-need-an-effect::structure::028"
+  },
+  {
+   "label": "S8",
+   "page": "manipulating-the-dom-with-refs",
+   "section": "When React attaches the refs",
+   "text": "## When React attaches the refs {/*when-react-attaches-the-refs*/}\n\nIn React, every update is split in [two phases](/learn/render-and-commit#step-3-react-commits-changes-to-the-dom):\n\n* During **render,** React calls your components to figure out what should be on the screen.\n* During **commit,** React applies changes to the DOM.\n\nIn general, you [don't want](/learn/referencing-values-with-refs#best-practices-for-refs) to access refs during rendering. That goes for refs holding DOM nodes as well. During the first render, the DOM nodes have not yet been created, so `ref.current` will be `null`. And during the rendering of updates, the DOM nodes haven't been updated yet. So it's too early to read them.\n\nReact sets `ref.current` during the commit. Before updating the DOM, React sets the affected `ref.current` values to `null`. After updating the DOM, React immediately sets them to the corresponding DOM nodes.\n\n**Usually, you will access refs from event handlers.** If you want to do something with a ref, but there is no particular event to do it in, you might need an Effect. We will discuss Effects on the next pages.\n\n<DeepDive>\n\n#### Flushing state updates synchronously with flushSync {/*flushing-state-updates-synchronously-with-flush-sync*/}\n\nConsider code like this, which adds a new todo and scrolls the screen down to the last child of the list. Notice how, for some reason, it always scrolls to the todo that was *just before* the last added one:\n\n<Sandpack>\n\n```js\nimport { useState, useRef } from 'react';",
+   "id": "manipulating-the-dom-with-refs::structure::026"
+  }
+ ],
+ "drafts": [
+  [
+   {
+    "text": "Another solution is to pass a function to the ref attribute. This is called a ref callback. React will call your ref callback with the DOM node when it's time to set the ref, and call the cleanup function returned from the callback when it's time to clear it. This lets you maintain your own array or a Map, and access any ref by its index or some kind of ID.",
+    "citations": [
+     "S6"
+    ],
+    "coverage": 1.0,
+    "issues": [],
+    "firstCitations": [
+     "S1"
+    ]
+   }
+  ]
+ ],
+ "supportThreshold": 0.6,
+ "stages": [
+  {
+   "stage": "retrieve",
+   "ms": 32.5
+  },
+  {
+   "stage": "rerank",
+   "ms": 987.4
+  },
+  {
+   "stage": "generate",
+   "ms": 279483.4
+  },
+  {
+   "stage": "validate",
+   "ms": 2.0
+  }
+ ],
+ "tokens": [
+  {
+   "prompt": 3249,
+   "output": 130
+  }
+ ]
+}

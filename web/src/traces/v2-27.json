@@ -1,0 +1,412 @@
+{
+ "id": "v2-27",
+ "question": "How do I pass every prop straight through to a child component?",
+ "status": "answered",
+ "branch": "recovered_after_retry",
+ "notice": "Answer withheld: it could not be supported by the documentation.",
+ "answerable": true,
+ "candidates": [
+  {
+   "id": "passing-data-deeply-with-context::structure::000",
+   "page": "passing-data-deeply-with-context",
+   "section": "(intro)",
+   "denseRank": 2,
+   "keywordRank": 2,
+   "fusedRank": 1,
+   "finalRank": 5,
+   "score": 5.6,
+   "kept": true
+  },
+  {
+   "id": "passing-data-deeply-with-context::structure::001",
+   "page": "passing-data-deeply-with-context",
+   "section": "The problem with passing props",
+   "denseRank": 3,
+   "keywordRank": 8,
+   "fusedRank": 2,
+   "finalRank": 14,
+   "score": 3.71,
+   "kept": false
+  },
+  {
+   "id": "managing-state::structure::035",
+   "page": "managing-state",
+   "section": "Passing data deeply with context",
+   "denseRank": 11,
+   "keywordRank": 3,
+   "fusedRank": 3,
+   "finalRank": 1,
+   "score": 6.64,
+   "kept": true
+  },
+  {
+   "id": "passing-data-deeply-with-context::structure::051",
+   "page": "passing-data-deeply-with-context",
+   "section": "Before you use context",
+   "denseRank": 7,
+   "keywordRank": 12,
+   "fusedRank": 4,
+   "finalRank": 4,
+   "score": 5.65,
+   "kept": true
+  },
+  {
+   "id": "passing-props-to-a-component::structure::000",
+   "page": "passing-props-to-a-component",
+   "section": "(intro)",
+   "denseRank": 21,
+   "keywordRank": 1,
+   "fusedRank": 5,
+   "finalRank": 7,
+   "score": 5.2,
+   "kept": true
+  },
+  {
+   "id": "passing-data-deeply-with-context::structure::057",
+   "page": "passing-data-deeply-with-context",
+   "section": "Use cases for context",
+   "denseRank": 18,
+   "keywordRank": 5,
+   "fusedRank": 6,
+   "finalRank": 9,
+   "score": 4.9,
+   "kept": false
+  },
+  {
+   "id": "tutorial-tic-tac-toe::structure::036",
+   "page": "tutorial-tic-tac-toe",
+   "section": "Passing data through props",
+   "denseRank": 17,
+   "keywordRank": 7,
+   "fusedRank": 7,
+   "finalRank": 6,
+   "score": 5.24,
+   "kept": true
+  },
+  {
+   "id": "passing-data-deeply-with-context::structure::012",
+   "page": "passing-data-deeply-with-context",
+   "section": "Context: an alternative to passing props",
+   "denseRank": 4,
+   "keywordRank": 24,
+   "fusedRank": 8,
+   "finalRank": 25,
+   "score": -2.69,
+   "kept": false
+  },
+  {
+   "id": "responding-to-events::structure::011",
+   "page": "responding-to-events",
+   "section": "Passing event handlers as props",
+   "denseRank": 12,
+   "keywordRank": 15,
+   "fusedRank": 9,
+   "finalRank": 10,
+   "score": 4.61,
+   "kept": false
+  },
+  {
+   "id": "you-might-not-need-an-effect::structure::056",
+   "page": "you-might-not-need-an-effect",
+   "section": "Passing data to the parent",
+   "denseRank": 15,
+   "keywordRank": 13,
+   "fusedRank": 10,
+   "finalRank": 16,
+   "score": 3.6,
+   "kept": false
+  },
+  {
+   "id": "describing-the-ui::structure::015",
+   "page": "describing-the-ui",
+   "section": "Passing props to a component",
+   "denseRank": 31,
+   "keywordRank": 6,
+   "fusedRank": 11,
+   "finalRank": 2,
+   "score": 6.54,
+   "kept": true
+  },
+  {
+   "id": "passing-props-to-a-component::structure::004",
+   "page": "passing-props-to-a-component",
+   "section": "Step 1: Pass props to the child component",
+   "denseRank": 16,
+   "keywordRank": 20,
+   "fusedRank": 12,
+   "finalRank": 3,
+   "score": 5.97,
+   "kept": true
+  },
+  {
+   "id": "passing-data-deeply-with-context::structure::050",
+   "page": "passing-data-deeply-with-context",
+   "section": "Before you use context",
+   "denseRank": 1,
+   "keywordRank": 52,
+   "fusedRank": 13,
+   "finalRank": 17,
+   "score": 3.6,
+   "kept": false
+  },
+  {
+   "id": "responding-to-events::structure::034",
+   "page": "responding-to-events",
+   "section": "Can event handlers have side effects?",
+   "denseRank": 25,
+   "keywordRank": 18,
+   "fusedRank": 14,
+   "finalRank": 15,
+   "score": 3.71,
+   "kept": false
+  },
+  {
+   "id": "manipulating-the-dom-with-refs::structure::019",
+   "page": "manipulating-the-dom-with-refs",
+   "section": "Accessing another component's DOM nodes",
+   "denseRank": 20,
+   "keywordRank": 23,
+   "fusedRank": 15,
+   "finalRank": 11,
+   "score": 3.99,
+   "kept": false
+  },
+  {
+   "id": "sharing-state-between-components::structure::007",
+   "page": "sharing-state-between-components",
+   "section": "Step 1: Remove state from the child components",
+   "denseRank": 29,
+   "keywordRank": 16,
+   "fusedRank": 16,
+   "finalRank": 8,
+   "score": 5.01,
+   "kept": true
+  },
+  {
+   "id": "passing-props-to-a-component::structure::044",
+   "page": "passing-props-to-a-component",
+   "section": "How props change over time",
+   "denseRank": 44,
+   "keywordRank": 14,
+   "fusedRank": 17,
+   "finalRank": 12,
+   "score": 3.84,
+   "kept": false
+  },
+  {
+   "id": "sharing-state-between-components::structure::000",
+   "page": "sharing-state-between-components",
+   "section": "(intro)",
+   "denseRank": 23,
+   "keywordRank": 44,
+   "fusedRank": 18,
+   "finalRank": 20,
+   "score": 2.62,
+   "kept": false
+  },
+  {
+   "id": "thinking-in-react::structure::022",
+   "page": "thinking-in-react",
+   "section": "Step 3: Find the minimal but complete representation of UI state",
+   "denseRank": 10,
+   "keywordRank": 78,
+   "fusedRank": 19,
+   "finalRank": 18,
+   "score": 3.6,
+   "kept": false
+  },
+  {
+   "id": "passing-props-to-a-component::structure::018",
+   "page": "passing-props-to-a-component",
+   "section": "Passing JSX as children",
+   "denseRank": 5,
+   "keywordRank": 104,
+   "fusedRank": 20,
+   "finalRank": 21,
+   "score": 0.58,
+   "kept": false
+  },
+  {
+   "id": "passing-data-deeply-with-context::structure::003",
+   "page": "passing-data-deeply-with-context",
+   "section": "The problem with passing props",
+   "denseRank": 140,
+   "keywordRank": 4,
+   "fusedRank": 21,
+   "finalRank": 23,
+   "score": 0.42,
+   "kept": false
+  },
+  {
+   "id": "rendering-lists::structure::029",
+   "page": "rendering-lists",
+   "section": "Why does React need keys?",
+   "denseRank": 62,
+   "keywordRank": 21,
+   "fusedRank": 22,
+   "finalRank": 24,
+   "score": -0.38,
+   "kept": false
+  },
+  {
+   "id": "you-might-not-need-an-effect::structure::055",
+   "page": "you-might-not-need-an-effect",
+   "section": "Passing data to the parent",
+   "denseRank": 9,
+   "keywordRank": 110,
+   "fusedRank": 23,
+   "finalRank": 22,
+   "score": 0.57,
+   "kept": false
+  },
+  {
+   "id": "you-might-not-need-an-effect::structure::019",
+   "page": "you-might-not-need-an-effect",
+   "section": "Resetting all state when a prop changes",
+   "denseRank": 72,
+   "keywordRank": 19,
+   "fusedRank": 24,
+   "finalRank": 19,
+   "score": 2.71,
+   "kept": false
+  },
+  {
+   "id": "thinking-in-react::structure::021",
+   "page": "thinking-in-react",
+   "section": "Step 3: Find the minimal but complete representation of UI state",
+   "denseRank": 139,
+   "keywordRank": 10,
+   "fusedRank": 25,
+   "finalRank": 13,
+   "score": 3.76,
+   "kept": false
+  }
+ ],
+ "gate": {
+  "score": 6.64,
+  "threshold": -2.5
+ },
+ "sources": [
+  {
+   "label": "S1",
+   "page": "managing-state",
+   "section": "Passing data deeply with context",
+   "text": "## Passing data deeply with context {/*passing-data-deeply-with-context*/}\n\nUsually, you will pass information from a parent component to a child component via props. But passing props can become inconvenient if you need to pass some prop through many components, or if many components need the same information. Context lets the parent component make some information available to any component in the tree below it—no matter how deep it is—without passing it explicitly through props.\n\nHere, the `Heading` component determines its heading level by \"asking\" the closest `Section` for its level. Each `Section` tracks its own level by asking the parent `Section` and adding one to it. Every `Section` provides information to all components below it without passing props--it does that through context.\n\n<Sandpack>\n\n```js\nimport Heading from './Heading.js';\nimport Section from './Section.js';\n\nexport default function Page() {\n  return (\n    <Section>\n      <Heading>Title</Heading>\n      <Section>\n        <Heading>Heading</Heading>\n        <Heading>Heading</Heading>\n        <Heading>Heading</Heading>\n        <Section>\n          <Heading>Sub-heading</Heading>\n          <Heading>Sub-heading</Heading>\n          <Heading>Sub-heading</Heading>\n          <Section>\n            <Heading>Sub-sub-heading</Heading>\n            <Heading>Sub-sub-heading</Heading>\n            <Heading>Sub-sub-heading</Heading>\n          </Section>\n        </Section>\n      </Section>\n    </Section>\n  );\n}\n```",
+   "id": "managing-state::structure::035"
+  },
+  {
+   "label": "S2",
+   "page": "describing-the-ui",
+   "section": "Passing props to a component",
+   "text": "## Passing props to a component {/*passing-props-to-a-component*/}\n\nReact components use *props* to communicate with each other. Every parent component can pass some information to its child components by giving them props. Props might remind you of HTML attributes, but you can pass any JavaScript value through them, including objects, arrays, functions, and even JSX!\n\n<Sandpack>\n\n```js\nimport { getImageUrl } from './utils.js'\n\nexport default function Profile() {\n  return (\n    <Card>\n      <Avatar\n        size={100}\n        person={{\n          name: 'Katsuko Saruhashi',\n          imageId: 'YfeOqp2'\n        }}\n      />\n    </Card>\n  );\n}\n\nfunction Avatar({ person, size }) {\n  return (\n    <img\n      className=\"avatar\"\n      src={getImageUrl(person)}\n      alt={person.name}\n      width={size}\n      height={size}\n    />\n  );\n}\n\nfunction Card({ children }) {\n  return (\n    <div className=\"card\">\n      {children}\n    </div>\n  );\n}\n\n```\n\n```js src/utils.js\nexport function getImageUrl(person, size = 's') {\n  return (\n    'https://react.dev/images/docs/scientists/' +\n    person.imageId +\n    size +\n    '.jpg'\n  );\n}\n```",
+   "id": "describing-the-ui::structure::015"
+  },
+  {
+   "label": "S3",
+   "page": "passing-props-to-a-component",
+   "section": "Step 1: Pass props to the child component",
+   "text": "### Step 1: Pass props to the child component {/*step-1-pass-props-to-the-child-component*/}\n\nFirst, pass some props to `Avatar`. For example, let's pass two props: `person` (an object), and `size` (a number):\n\n```js\nexport default function Profile() {\n  return (\n    <Avatar\n      person={{ name: 'Lin Lanying', imageId: '1bX5QH6' }}\n      size={100}\n    />\n  );\n}\n```\n\n<Note>\n\nIf double curly braces after `person=` confuse you, recall [they're merely an object](/learn/javascript-in-jsx-with-curly-braces#using-double-curlies-css-and-other-objects-in-jsx) inside the JSX curlies.\n\n</Note>\n\nNow you can read these props inside the `Avatar` component.",
+   "id": "passing-props-to-a-component::structure::004"
+  },
+  {
+   "label": "S4",
+   "page": "passing-data-deeply-with-context",
+   "section": "Before you use context",
+   "text": "1. **Start by [passing props.](/learn/passing-props-to-a-component)** If your components are not trivial, it's not unusual to pass a dozen props down through a dozen components. It may feel like a slog, but it makes it very clear which components use which data! The person maintaining your code will be glad you've made the data flow explicit with props.\n2. **Extract components and [pass JSX as `children`](/learn/passing-props-to-a-component#passing-jsx-as-children) to them.** If you pass some data through many layers of intermediate components that don't use that data (and only pass it further down), this often means that you forgot to extract some components along the way. For example, maybe you pass data props like `posts` to visual components that don't use them directly, like `<Layout posts={posts} />`. Instead, make `Layout` take `children` as a prop, and render `<Layout><Posts posts={posts} /></Layout>`. This reduces the number of layers between the component specifying the data and the one that needs it.\n\nIf neither of these approaches works well for you, consider context.",
+   "id": "passing-data-deeply-with-context::structure::051"
+  },
+  {
+   "label": "S5",
+   "page": "passing-data-deeply-with-context",
+   "section": "(intro)",
+   "text": "<Intro>\n\nUsually, you will pass information from a parent component to a child component via props. But passing props can become verbose and inconvenient if you have to pass them through many components in the middle, or if many components in your app need the same information. *Context* lets the parent component make some information available to any component in the tree below it—no matter how deep—without passing it explicitly through props.\n\n</Intro>\n\n<YouWillLearn>\n\n- What \"prop drilling\" is\n- How to replace repetitive prop passing with context\n- Common use cases for context\n- Common alternatives to context\n\n</YouWillLearn>",
+   "id": "passing-data-deeply-with-context::structure::000"
+  },
+  {
+   "label": "S6",
+   "page": "tutorial-tic-tac-toe",
+   "section": "Passing data through props",
+   "text": "export default function Board() {\n  // ...\n}\n```\n\nThen you'll update the Board component to render that `Square` component using JSX syntax:\n\n```js {5-19}\n// ...\nexport default function Board() {\n  return (\n    <>\n      <div className=\"board-row\">\n        <Square />\n        <Square />\n        <Square />\n      </div>\n      <div className=\"board-row\">\n        <Square />\n        <Square />\n        <Square />\n      </div>\n      <div className=\"board-row\">\n        <Square />\n        <Square />\n        <Square />\n      </div>\n    </>\n  );\n}\n```\n\nNote how unlike the browser `div`s, your own components `Board` and `Square` must start with a capital letter.\n\nLet's take a look:\n\n![one-filled board](../images/tutorial/board-filled-with-ones.png)\n\nOh no! You lost the numbered squares you had before. Now each square says \"1\". To fix this, you will use *props* to pass the value each square should have from the parent component (`Board`) to its child (`Square`).\n\nUpdate the `Square` component to read the `value` prop that you'll pass from the `Board`:\n\n```js {1}\nfunction Square({ value }) {\n  return <button className=\"square\">1</button>;\n}\n```\n\n`function Square({ value })` indicates the Square component can be passed a prop called `value`.\n\nNow you want to display that `value` instead of `1` inside every square. Try doing it like this:\n\n```js {2}\nfunction Square({ value }) {\n  return <button className=\"square\">value</button>;\n}\n```\n\nOops, this is not what you wanted:\n\n![value-filled board](../images/tutorial/board-filled-with-value.png)\n\nYou wanted to render the JavaScript variable called `value` from your component, not the word \"value\". To \"escape into JavaScript\" from JSX, you need curly braces. Add curly braces around `value` in JSX like so:\n\n```js {2}\nfunction Square({ value }) {\n  return <button className=\"square\">{value}</button>;\n}\n```",
+   "id": "tutorial-tic-tac-toe::structure::036"
+  },
+  {
+   "label": "S7",
+   "page": "passing-props-to-a-component",
+   "section": "(intro)",
+   "text": "<Intro>\n\nReact components use *props* to communicate with each other. Every parent component can pass some information to its child components by giving them props. Props might remind you of HTML attributes, but you can pass any JavaScript value through them, including objects, arrays, and functions.\n\n</Intro>\n\n<YouWillLearn>\n\n* How to pass props to a component\n* How to read props from a component\n* How to specify default values for props\n* How to pass some JSX to a component\n* How props change over time\n\n</YouWillLearn>",
+   "id": "passing-props-to-a-component::structure::000"
+  },
+  {
+   "label": "S8",
+   "page": "sharing-state-between-components",
+   "section": "Step 1: Remove state from the child components",
+   "text": "### Step 1: Remove state from the child components {/*step-1-remove-state-from-the-child-components*/}\n\nYou will give control of the `Panel`'s `isActive` to its parent component. This means that the parent component will pass `isActive` to `Panel` as a prop instead. Start by **removing this line** from the `Panel` component:\n\n```js\nconst [isActive, setIsActive] = useState(false);\n```\n\nAnd instead, add `isActive` to the `Panel`'s list of props:\n\n```js\nfunction Panel({ title, children, isActive }) {\n```\n\nNow the `Panel`'s parent component can *control* `isActive` by [passing it down as a prop.](/learn/passing-props-to-a-component) Conversely, the `Panel` component now has *no control* over the value of `isActive`--it's now up to the parent component!",
+   "id": "sharing-state-between-components::structure::007"
+  }
+ ],
+ "drafts": [
+  [
+   {
+    "text": "You can pass every prop straight through to a child component by using the spread operator (...). For example, if you have a parent component passing multiple props to a child component, you can use the spread operator to pass all of them to the child.",
+    "citations": [
+     "S2"
+    ],
+    "coverage": 0.5,
+    "issues": [
+     "citation_mismatch"
+    ],
+    "firstCitations": null
+   }
+  ],
+  [
+   {
+    "text": "You can pass every prop straight through to a child component by using the spread operator to pass all props to the child component.",
+    "citations": [
+     "S1"
+    ],
+    "coverage": 0.67,
+    "issues": [],
+    "firstCitations": [
+     "S2"
+    ]
+   }
+  ]
+ ],
+ "supportThreshold": 0.6,
+ "stages": [
+  {
+   "stage": "retrieve",
+   "ms": 26.2
+  },
+  {
+   "stage": "rerank",
+   "ms": 1078.1
+  },
+  {
+   "stage": "generate",
+   "ms": 190862.2
+  },
+  {
+   "stage": "validate",
+   "ms": 1.9
+  },
+  {
+   "stage": "generate",
+   "ms": 189265.9
+  },
+  {
+   "stage": "validate",
+   "ms": 1.3
+  }
+ ],
+ "tokens": [
+  {
+   "prompt": 2302,
+   "output": 97
+  },
+  {
+   "prompt": 2333,
+   "output": 72
+  }
+ ]
+}
