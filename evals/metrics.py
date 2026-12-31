@@ -1,0 +1,34 @@
+"""Retrieval and context metrics as pure functions, so they can be tested without models."""
+
+DOC_CUTOFF = 5
+
+
+def doc_order(chunk_order, chunks) -> list:
+    """Pages in the order their best chunk appears."""
+    seen = {}
+    for i in chunk_order:
+        seen.setdefault(chunks[i]["source"], None)
+    return list(seen)
+
+
+def first_relevant_rank(pages, relevant, cutoff: int = DOC_CUTOFF):
+    """1-based rank of the first relevant page inside the cutoff, or None."""
+    return next((rank for rank, page in enumerate(pages[:cutoff], 1) if page in relevant), None)
+
+
+def hit_rate(ranks) -> float:
+    return sum(rank is not None for rank in ranks) / len(ranks)
+
+
+def mean_reciprocal_rank(ranks) -> float:
+    return sum(1 / rank for rank in ranks if rank) / len(ranks)
+
+
+def context_precision(flags) -> float:
+    """Rank-weighted: mean of precision@i over the positions i that hold a relevant chunk."""
+    hits, total = 0, 0.0
+    for i, relevant in enumerate(flags, 1):
+        if relevant:
+            hits += 1
+            total += hits / i
+    return total / hits if hits else 0.0

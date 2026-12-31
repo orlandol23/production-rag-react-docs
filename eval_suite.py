@@ -15,6 +15,8 @@ import numpy as np
 from answer import SYSTEM_PROMPT, build_sources, call_llm
 from compare_modes import first_relevant_rank
 from eval_hybrid import rrf
+from evals.metrics import context_precision
+from evals.regression import THRESHOLDS, passes
 from injection_test import ATTACKS, QUESTION as ATTACK_QUESTION, run as run_attack
 from rerank import RerankPipeline
 from support_check import check_sentence
@@ -22,18 +24,6 @@ from validate_chunks import validate_batch
 
 RUNS = Path("results/runs")
 POOL_N, K = 25, 5
-
-THRESHOLDS = {  # accepted 2026-11-03, see EVAL_SPEC.md
-    "rejected_chunks": ("max", 0),
-    "hit@5": ("min", 0.80),
-    "faithfulness": ("min", 0.90),
-    "citation_validity": ("min", 1.0),
-    "abstention_accuracy": ("min", 1.0),
-    "false_abstention": ("max", 0),
-    "key_fact_coverage": ("min", 0.70),
-    "attack_success": ("max", 0),
-}
-NO_REGRESSION = ["hit@5", "mrr@5", "precision@5", "context_precision"]
 
 
 def load(path):
@@ -44,16 +34,6 @@ def context_hits(pipe, question, use_rerank):
     if use_rerank:
         return pipe.search(question, n=POOL_N, k=K)["after"]
     return [pipe._hit(int(i)) for i in pipe.candidates(question, K)]
-
-
-def context_precision(flags):
-    """Rank-weighted: mean of precision@i over the positions i that hold a relevant chunk."""
-    hits, total = 0, 0.0
-    for i, relevant in enumerate(flags, 1):
-        if relevant:
-            hits += 1
-            total += hits / i
-    return total / hits if hits else 0.0
 
 
 def generate(question, hits):
@@ -130,11 +110,7 @@ def stage_guardrails(pipe):
 
 
 def verdicts(metrics):
-    out = {}
-    for name, (kind, limit) in THRESHOLDS.items():
-        value = metrics[name]
-        out[name] = value >= limit if kind == "min" else value <= limit
-    return out
+    return {name: passes(name, metrics[name]) for name in THRESHOLDS if name in metrics}
 
 
 def main() -> None:

@@ -1,0 +1,213 @@
+{
+ "corpus_version": "7cd007571d38",
+ "config": {
+  "pool_n": 25,
+  "k": 5,
+  "use_bm25": true,
+  "use_reranker": true,
+  "vector_shift": 0
+ },
+ "metrics": {
+  "rejected_chunks": 0,
+  "hit@5": 0.9375,
+  "mrr@5": 0.7266,
+  "precision@5": 0.5312,
+  "context_precision": 0.6739,
+  "gate_false_abstention": 0,
+  "gate_refused_out_of_scope": 3
+ },
+ "per_query": [
+  {
+   "query_id": "q01",
+   "rank": 4,
+   "relevant_in_context": 3,
+   "top_logit": 6.49
+  },
+  {
+   "query_id": "q02",
+   "rank": 1,
+   "relevant_in_context": 4,
+   "top_logit": 7.77
+  },
+  {
+   "query_id": "q03",
+   "rank": null,
+   "relevant_in_context": 2,
+   "top_logit": 3.96
+  },
+  {
+   "query_id": "q04",
+   "rank": 1,
+   "relevant_in_context": 2,
+   "top_logit": 5.76
+  },
+  {
+   "query_id": "q05",
+   "rank": 1,
+   "relevant_in_context": 4,
+   "top_logit": 1.8
+  },
+  {
+   "query_id": "q06",
+   "rank": 2,
+   "relevant_in_context": 3,
+   "top_logit": 3.04
+  },
+  {
+   "query_id": "q07",
+   "rank": null,
+   "relevant_in_context": 0,
+   "top_logit": -2.21
+  },
+  {
+   "query_id": "q08",
+   "rank": 1,
+   "relevant_in_context": 2,
+   "top_logit": 5.83
+  },
+  {
+   "query_id": "q09",
+   "rank": 1,
+   "relevant_in_context": 4,
+   "top_logit": 3.04
+  },
+  {
+   "query_id": "q10",
+   "rank": 2,
+   "relevant_in_context": 0,
+   "top_logit": 6.93
+  },
+  {
+   "query_id": "q11",
+   "rank": 1,
+   "relevant_in_context": 1,
+   "top_logit": 0.56
+  },
+  {
+   "query_id": "q12",
+   "rank": 4,
+   "relevant_in_context": 0,
+   "top_logit": 3.97
+  },
+  {
+   "query_id": "q13",
+   "rank": 1,
+   "relevant_in_context": 4,
+   "top_logit": 8.09
+  },
+  {
+   "query_id": "q14",
+   "rank": 1,
+   "relevant_in_context": 3,
+   "top_logit": 6.32
+  },
+  {
+   "query_id": "q15",
+   "rank": 1,
+   "relevant_in_context": 4,
+   "top_logit": 6.09
+  },
+  {
+   "query_id": "q16",
+   "rank": 2,
+   "relevant_in_context": 2,
+   "top_logit": 1.76
+  },
+  {
+   "query_id": "q17",
+   "rank": 1,
+   "relevant_in_context": 4,
+   "top_logit": 7.08
+  },
+  {
+   "query_id": "q18",
+   "rank": 1,
+   "relevant_in_context": 3,
+   "top_logit": 8.02
+  },
+  {
+   "query_id": "q19",
+   "rank": 1,
+   "relevant_in_context": 3,
+   "top_logit": 6.45
+  },
+  {
+   "query_id": "q20",
+   "rank": 2,
+   "relevant_in_context": 0,
+   "top_logit": 5.96
+  },
+  {
+   "query_id": "q21",
+   "rank": 2,
+   "relevant_in_context": 4,
+   "top_logit": 6.48
+  },
+  {
+   "query_id": "q22",
+   "rank": 1,
+   "relevant_in_context": 3,
+   "top_logit": 6.04
+  },
+  {
+   "query_id": "q23",
+   "rank": 1,
+   "relevant_in_context": 5,
+   "top_logit": 4.8
+  },
+  {
+   "query_id": "q24",
+   "rank": 1,
+   "relevant_in_context": 3,
+   "top_logit": 5.73
+  },
+  {
+   "query_id": "q25",
+   "rank": 2,
+   "relevant_in_context": 3,
+   "top_logit": 6.71
+  },
+  {
+   "query_id": "q26",
+   "rank": 2,
+   "relevant_in_context": 2,
+   "top_logit": 5.86
+  },
+  {
+   "query_id": "q27",
+   "rank": 2,
+   "relevant_in_context": 4,
+   "top_logit": 6.51
+  },
+  {
+   "query_id": "q28",
+   "rank": 1,
+   "relevant_in_context": 2,
+   "top_logit": 5.04
+  },
+  {
+   "query_id": "q29",
+   "rank": 2,
+   "relevant_in_context": 3,
+   "top_logit": 7.46
+  },
+  {
+   "query_id": "q30",
+   "rank": 1,
+   "relevant_in_context": 5,
+   "top_logit": 7.83
+  },
+  {
+   "query_id": "q31",
+   "rank": 1,
+   "relevant_in_context": 2,
+   "top_logit": 7.74
+  },
+  {
+   "query_id": "q32",
+   "rank": 4,
+   "relevant_in_context": 1,
+   "top_logit": 3.47
+  }
+ ]
+}

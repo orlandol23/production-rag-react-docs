@@ -53,7 +53,8 @@ Requirements: Python 3.11+, [Ollama](https://ollama.com) with `qwen2.5:7b`, and 
 repository cloned next to this one.
 
 ```bash
-git clone --depth 1 https://github.com/reactjs/react.dev ../react.dev
+git clone https://github.com/reactjs/react.dev ../react.dev
+git -C ../react.dev checkout "$(jq -r .commit evals/corpus.lock.json)"   # the version the labels refer to
 python -m venv .venv && source .venv/bin/activate   # fish: source .venv/bin/activate.fish
 pip install -r requirements.txt
 ollama pull qwen2.5:7b
@@ -66,7 +67,8 @@ python ops_checks.py snapshot     # record the corpus version the index was buil
 python run_pipeline.py "How do I clean up an effect?"
 python run_pipeline.py --scenarios          # 1 success + 5 failure branches, traces in results/traces/
 python eval_suite.py --name baseline        # full multi-layer evaluation
-python -m pytest -q test_*.py               # 25 tests: chunk validation, support checks, ops checks
+python -m evals.retrieval_gate --canaries   # what CI runs: retrieval against the stored baseline
+python -m pytest -q test_*.py               # 34 tests: chunks, support checks, ops checks, regression rule
 
 cp .env.example .env && uvicorn service.app:app --env-file .env
 ```
@@ -126,9 +128,14 @@ Readiness checklist (each stage -> artifact, metric, lesson): [docs/READINESS_CH
    evaluated against the same baseline.
 2. Stream tokens and cap output length: generation dominates latency and its tail follows output length.
 3. Semantic support checking (NLI or an LLM judge) alongside the lexical check.
-4. A tolerance margin in the regression rule so noise-level drops do not block changes.
-5. Run a small evaluation in CI. Today it runs the 25 unit tests, not the evaluation suite,
-   which needs the corpus and a local model.
+
+## What CI checks
+
+Every pull request rebuilds the index from a [pinned commit](evals/corpus.lock.json) of the React
+docs and measures retrieval, context and the confidence gate on a CPU runner. The job turns red when
+a metric drops beyond the [regression rule](docs/EVAL_SPEC.md#regression-rule), and it also runs three
+known-bad variants to prove that it can. Generation needs a language model and still runs by hand.
+Decision record: [ADR-002](docs/ADR-002-retrieval-gate-in-ci.md).
 
 ## Repository layout
 
@@ -136,7 +143,8 @@ Readiness checklist (each stage -> artifact, metric, lesson): [docs/READINESS_CH
 rag_pipeline/          orchestrator, typed contracts, stages, tracing
 service/               FastAPI app and configuration
 *.py                   pipeline stages and experiment scripts (see table above)
-test_*.py              tests for chunk validation, support checks, ops checks
+evals/                 regression rule, retrieval gate, corpus lock, labelled dataset
+test_*.py              tests for chunk validation, support checks, ops checks, regression rule
 gold_set.json, reference_answers.json, out_of_scope.json, query_taxonomy.json   datasets
 docs/                  reports, ADR, design memo, diagrams, sample traces
 results/               generated evaluation outputs (traces are not committed)

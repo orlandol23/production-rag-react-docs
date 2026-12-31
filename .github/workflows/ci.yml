@@ -8,18 +8,23 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   test:
     name: Python ${{ matrix.python-version }}
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
         python-version: ["3.11", "3.13"]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
 
@@ -32,4 +37,74 @@ jobs:
 
       # Explicit names: injection_test.py is an experiment that needs Ollama.
       - name: Test
-        run: python -m pytest -q test_ops.py test_support_check.py test_validate_chunks.py
+        run: python -m pytest -q test_ops.py test_retrieval_gate.py test_support_check.py test_validate_chunks.py
+
+  retrieval:
+    name: Retrieval gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: app
+    env:
+      HF_HOME: ${{ github.workspace }}/huggingface
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: app
+
+      - name: Read the corpus lock
+        id: corpus
+        run: echo "commit=$(jq -r .commit evals/corpus.lock.json)" >> "$GITHUB_OUTPUT"
+
+      # Next to the app folder, where ingest.py looks for it.
+      - uses: actions/checkout@v7
+        with:
+          repository: reactjs/react.dev
+          ref: ${{ steps.corpus.outputs.commit }}
+          path: react.dev
+          sparse-checkout: src/content/learn
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: app/requirements-eval.txt
+
+      - name: Install the evaluation stack (CPU)
+        run: python -m pip install -r requirements-eval.txt --extra-index-url https://download.pytorch.org/whl/cpu
+
+      - uses: actions/cache@v6
+        with:
+          path: ${{ env.HF_HOME }}
+          key: huggingface-${{ hashFiles('app/ingest.py', 'app/rerank.py') }}
+
+      # The key covers everything that shapes the index, so a stale index is never reused.
+      - uses: actions/cache@v6
+        id: index
+        with:
+          path: app/data
+          key: index-${{ hashFiles('app/evals/corpus.lock.json', 'app/requirements-eval.txt', 'app/ingest.py', 'app/chunking.py', 'app/eval_chunks.py') }}
+
+      - name: Build the index
+        if: steps.index.outputs.cache-hit != 'true'
+        run: |
+          python ingest.py
+          python chunking.py
+          python eval_chunks.py
+          python ops_checks.py snapshot
+          echo "Difference from the published chunking tables (empty means reproduced):"
+          git --no-pager diff --stat -- results/
+
+      - name: Check freshness and page structure
+        run: python ops_checks.py check
+
+      - name: Measure retrieval and apply the regression rule
+        run: python -m evals.retrieval_gate --canaries
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: retrieval-metrics
+          path: app/results/ci/retrieval.json
+          if-no-files-found: ignore
