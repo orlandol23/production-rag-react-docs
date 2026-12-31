@@ -67,8 +67,8 @@ Raw scores are never added directly: cosine is bounded, BM25 is not, so BM25 wou
 
 ## Query classes and the mode that serves them
 
-All 32 queries labelled by dominant retrieval need (`query_taxonomy.json`), then each mode
-scored per class (`query_modes.py`, full table in `results/query_mode_taxonomy.md`). MRR@5:
+All 32 queries labelled by dominant retrieval need (`evals/golden/query_taxonomy.json`), then each mode
+scored per class (`experiments/query_modes.py`, full table in `results/query_mode_taxonomy.md`). MRR@5:
 
 | Class | n | dense | bm25 | rrf | weighted 0.8 | Best mode |
 |---|---|---|---|---|---|---|

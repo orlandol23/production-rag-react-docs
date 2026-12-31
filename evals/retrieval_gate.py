@@ -20,21 +20,22 @@ import numpy as np
 
 from evals.metrics import context_precision, doc_order, first_relevant_rank, hit_rate, mean_reciprocal_rank
 from evals.regression import compare
-from ops_checks import CORPUS_DIR, fingerprint
-from validate_chunks import validate_batch
+from react_docs_rag.defaults import CONTEXT_K, CORPUS_DIR, LOW_CONFIDENCE, POOL_N
+from react_docs_rag.index.freshness import fingerprint
+from react_docs_rag.index.validate import validate_batch
+from react_docs_rag.retrieval.rerank import RerankPipeline
 
 LOCK = Path("evals/corpus.lock.json")
 BASELINE = Path("evals/baselines/retrieval.json")
 OUTPUT = Path("results/ci/retrieval.json")
-LOW_CONFIDENCE = -2.5  # the abstention gate of rag_pipeline.orchestrator
 
 EXIT_REJECTED, EXIT_WRONG_CORPUS, EXIT_BLIND_GATE = 1, 2, 3
 
 
 @dataclass(frozen=True)
 class Config:
-    pool_n: int = 25
-    k: int = 5
+    pool_n: int = POOL_N
+    k: int = CONTEXT_K
     use_bm25: bool = True
     use_reranker: bool = True
     vector_shift: int = 0  # simulates an index whose vectors no longer match their chunks
@@ -165,9 +166,7 @@ def main() -> int:
               f"check out the commit in {LOCK}", file=sys.stderr)
         return EXIT_WRONG_CORPUS
 
-    from rerank import RerankPipeline  # loads the models; imported late so the rule stays testable without them
-
-    pipe, gold, out_of_scope = RerankPipeline(), load(Path("gold_set.json")), load(Path("out_of_scope.json"))
+    pipe, gold, out_of_scope = RerankPipeline(), load(Path("evals/golden/gold_set.json")), load(Path("evals/golden/out_of_scope.json"))
     run = {"corpus_version": found, **measure(pipe, gold, out_of_scope)}
     target = BASELINE if args.update_baseline else OUTPUT
     target.parent.mkdir(parents=True, exist_ok=True)

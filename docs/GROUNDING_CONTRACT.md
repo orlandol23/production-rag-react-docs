@@ -2,7 +2,7 @@
 
 Generator: `qwen2.5:7b` via Ollama (local, GPU), temperature 0.
 Context: hybrid top-25 -> cross-encoder rerank -> top-5 chunks, labelled `S1`..`S5`.
-Code: `answer.py`. Examples: `results/grounded_examples.md` (`python answer.py --demo`).
+Code: `generation/answer.py`. Examples: `results/grounded_examples.md` (`python -m react_docs_rag.generation.answer --demo`).
 
 ## Prompt contract (system prompt)
 

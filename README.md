@@ -49,28 +49,22 @@ then abstain). Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Run it
 
-Requirements: Python 3.11+, [Ollama](https://ollama.com) with `qwen2.5:7b`, and the React docs
+Requirements: Python 3.11+ (3.12+ for the pinned versions), [Ollama](https://ollama.com) with `qwen2.5:7b`, and the React docs
 repository cloned next to this one.
 
 ```bash
 git clone https://github.com/reactjs/react.dev ../react.dev
 git -C ../react.dev checkout "$(jq -r .commit evals/corpus.lock.json)"   # the version the labels refer to
 python -m venv .venv && source .venv/bin/activate   # fish: source .venv/bin/activate.fish
-pip install -r requirements.txt
+pip install -e ".[service,dev]"                     # add -c requirements-eval.txt for the measured versions
 ollama pull qwen2.5:7b
 
-python ingest.py                  # 47 pages -> document embeddings + manifest
-python chunking.py                # 3 chunking strategies -> data/chunks/
-python eval_chunks.py             # chunk embeddings (cached) + chunking comparison
-python ops_checks.py snapshot     # record the corpus version the index was built from
-
-python run_pipeline.py "How do I clean up an effect?"
-python run_pipeline.py --scenarios          # 1 success + 5 failure branches, traces in results/traces/
-python eval_suite.py --name baseline        # full multi-layer evaluation
-python -m evals.retrieval_gate --canaries   # what CI runs: retrieval against the stored baseline
-python -m pytest -q test_*.py               # 34 tests: chunks, support checks, ops checks, regression rule
-
-cp .env.example .env && uvicorn service.app:app --env-file .env
+make index                                # read, chunk and embed 47 pages, record the corpus version
+make ask Q="How do I clean up an effect?"
+make gate                                 # what CI runs: retrieval against the stored baseline
+make test                                 # 52 tests, no model needed
+make eval NAME=baseline                   # full evaluation, needs Ollama
+make serve                                # API on localhost:8000
 ```
 
 Sample request:
@@ -87,16 +81,16 @@ Sample traces: [docs/sample_traces/](docs/sample_traces/).
 
 | # | Stage | Key decision and evidence | Code | Write-up |
 |---|---|---|---|---|
-| 1 | Embeddings baseline | One vector per page fails on details deep in long pages: verified that a missed term sat at character 4,019 of a 61,954-character page, past the 256-token window | `ingest.py`, `baseline.py` | [ERROR_ANALYSIS](docs/ERROR_ANALYSIS.md), [DESIGN](docs/DESIGN.md) |
-| 2 | Chunking | Heading-aware chunks (200 tokens, 30 overlap, sized to the model's limit) recovered all three page-level misses but lost on broad topic questions | `chunking.py`, `eval_chunks.py`, `validate_chunks.py` | [CHUNKING_REPORT](docs/CHUNKING_REPORT.md) |
-| 3 | Dense retrieval and failure taxonomy | CLI retriever that fails loudly on empty or out-of-sync indexes; 13 labelled failures in 10 categories, one hypothesis tested and refuted | `retrieve.py` | [FAILURE_TAXONOMY](docs/FAILURE_TAXONOMY.md) |
-| 4 | Hybrid search | Dense and BM25 tie overall but win on different queries; RRF lifts MRR@5 from 0.669 to 0.727 with no tuning; exact identifiers favour BM25, user wording favours dense | `lexical.py`, `eval_hybrid.py`, `query_modes.py` | [HYBRID_REPORT](docs/HYBRID_REPORT.md) |
-| 5 | Reranking | Precision@5 +0.037, no ranking gain, about 20x retrieval latency at retrieval level; pool recall saturates at N=25 | `rerank.py`, `eval_rerank.py` | [RERANK_REPORT](docs/RERANK_REPORT.md) |
-| 6 | Grounding and injection | Sentence-level citations under a JSON schema; lexical support checks; 5 injection attacks at 3 defense levels | `answer.py`, `support_check.py`, `injection_test.py` | [GROUNDING_REPORT](docs/GROUNDING_REPORT.md) |
-| 7 | Evaluation and regression | Multi-layer suite with thresholds; removing the reranker broke two thresholds end to end, so it stays | `eval_suite.py`, `compare_runs.py`, `ops_checks.py` | [EVAL_SPEC](docs/EVAL_SPEC.md), [REGRESSION_REPORT](docs/REGRESSION_REPORT.md) |
-| 8 | Orchestration and observability | Typed stages, explicit branches, per-stage traces; confidence threshold calibrated on in-scope vs out-of-scope queries | `rag_pipeline/`, `run_pipeline.py`, `calibrate_confidence.py` | [OBSERVABILITY_REPORT](docs/OBSERVABILITY_REPORT.md) |
+| 1 | Embeddings baseline | One vector per page fails on details deep in long pages: verified that a missed term sat at character 4,019 of a 61,954-character page, past the 256-token window | `index/ingest.py`, `experiments/page_baseline.py` | [ERROR_ANALYSIS](docs/ERROR_ANALYSIS.md), [DESIGN](docs/DESIGN.md) |
+| 2 | Chunking | Heading-aware chunks (200 tokens, 30 overlap, sized to the model's limit) recovered all three page-level misses but lost on broad topic questions | `index/chunking.py`, `experiments/chunking_comparison.py`, `index/validate.py` | [CHUNKING_REPORT](docs/CHUNKING_REPORT.md) |
+| 3 | Dense retrieval and failure taxonomy | CLI retriever that fails loudly on empty or out-of-sync indexes; 13 labelled failures in 10 categories, one hypothesis tested and refuted | `retrieval/dense.py` | [FAILURE_TAXONOMY](docs/FAILURE_TAXONOMY.md) |
+| 4 | Hybrid search | Dense and BM25 tie overall but win on different queries; RRF lifts MRR@5 from 0.669 to 0.727 with no tuning; exact identifiers favour BM25, user wording favours dense | `retrieval/lexical.py`, `experiments/hybrid_eval.py`, `experiments/query_modes.py` | [HYBRID_REPORT](docs/HYBRID_REPORT.md) |
+| 5 | Reranking | Precision@5 +0.037, no ranking gain, about 20x retrieval latency at retrieval level; pool recall saturates at N=25 | `retrieval/rerank.py`, `experiments/rerank_eval.py` | [RERANK_REPORT](docs/RERANK_REPORT.md) |
+| 6 | Grounding and injection | Sentence-level citations under a JSON schema; lexical support checks; 5 injection attacks at 3 defense levels | `generation/answer.py`, `generation/support.py`, `evals/injection.py` | [GROUNDING_REPORT](docs/GROUNDING_REPORT.md) |
+| 7 | Evaluation and regression | Multi-layer suite with thresholds; removing the reranker broke two thresholds end to end, so it stays | `evals/suite.py`, `evals/compare_runs.py`, `index/freshness.py` | [EVAL_SPEC](docs/EVAL_SPEC.md), [REGRESSION_REPORT](docs/REGRESSION_REPORT.md) |
+| 8 | Orchestration and observability | Typed stages, explicit branches, per-stage traces; confidence threshold calibrated on in-scope vs out-of-scope queries | `pipeline/`, `experiments/calibrate_confidence.py` | [OBSERVABILITY_REPORT](docs/OBSERVABILITY_REPORT.md) |
 | 9 | Service design | FastAPI `/v1` contract, env profiles, cache keyed by corpus version, health with freshness | `service/` | [ADR-001](docs/ADR-001-freshness-reliability.md), [DESIGN_MEMO](docs/DESIGN_MEMO.md) |
-| 10 | Latency and cost | Generation is 80% of p50; a leaner config was faster and cheaper but refused an answerable question, caught only by the full suite | `perf.py` | [PERFORMANCE_REPORT](docs/PERFORMANCE_REPORT.md), [OPERATING_PROFILE](docs/OPERATING_PROFILE.md) |
+| 10 | Latency and cost | Generation is 80% of p50; a leaner config was faster and cheaper but refused an answerable question, caught only by the full suite | `experiments/latency.py` | [PERFORMANCE_REPORT](docs/PERFORMANCE_REPORT.md), [OPERATING_PROFILE](docs/OPERATING_PROFILE.md) |
 
 Engineering narrative for interviews: [docs/NARRATIVE.md](docs/NARRATIVE.md).
 Readiness checklist (each stage -> artifact, metric, lesson): [docs/READINESS_CHECKLIST.md](docs/READINESS_CHECKLIST.md).
@@ -119,8 +113,6 @@ Readiness checklist (each stage -> artifact, metric, lesson): [docs/READINESS_CH
 - The generator and any judge would be the same local model; outputs vary between runs even at
   temperature 0.
 - Single machine, sequential requests; no concurrent load test.
-- The repository is flat: experiment scripts and pipeline modules share the root so that early
-  scripts keep working. A `src/` layout is a pending refactor.
 
 ## Next steps
 
@@ -141,15 +133,21 @@ reproduced the published retrieval numbers on a second machine, query by query. 
 ## Repository layout
 
 ```
-rag_pipeline/          orchestrator, typed contracts, stages, tracing
-service/               FastAPI app and configuration
-*.py                   pipeline stages and experiment scripts (see table above)
-evals/                 regression rule, retrieval gate, corpus lock, labelled dataset
-test_*.py              tests for chunk validation, support checks, ops checks, regression rule
-gold_set.json, reference_answers.json, out_of_scope.json, query_taxonomy.json   datasets
-docs/                  reports, ADR, design memo, diagrams, sample traces
+src/react_docs_rag/    the package
+  index/               read pages, chunk, embed, validate, detect stale content
+  retrieval/           dense, BM25, rank fusion, two-stage reranking
+  generation/          prompt, cited answer, support check
+  pipeline/            orchestrator, typed contracts, stages, tracing
+  service/             FastAPI app and configuration
+  defaults.py          pool size, context size, thresholds and model names
+evals/                 full suite, regression rule, retrieval gate, labelled datasets
+experiments/           one script per question asked while building it; src/ never imports them
+tests/                 unit tests, including every failure branch of the orchestrator
+docs/                  reports, decision records, design memo, sample traces
 results/               generated evaluation outputs (traces are not committed)
 ```
+
+In the tables and in `docs/`, a path such as `retrieval/rerank.py` is relative to `src/react_docs_rag/`.
 
 ## License
 

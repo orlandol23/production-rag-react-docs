@@ -23,11 +23,11 @@ import urllib.request
 from collections import Counter
 from pathlib import Path
 
-from answer import MODEL, OLLAMA_URL
-from rag_pipeline.orchestrator import K, LOW_CONFIDENCE, POOL_N
-from rag_pipeline.tracing import TRACE_DIR
-from rerank import RerankPipeline
-from run_pipeline import build, orchestrator
+from react_docs_rag.generation.answer import MODEL, OLLAMA_URL
+from react_docs_rag.defaults import CONTEXT_K, LOW_CONFIDENCE, POOL_N
+from react_docs_rag.pipeline.tracing import TRACE_DIR
+from react_docs_rag.retrieval.rerank import RerankPipeline
+from react_docs_rag.pipeline.run import build, orchestrator
 
 POOL_DIR = Path("evals/pool")
 LLM_QUESTIONS = POOL_DIR / "llm_questions_v1.json"
@@ -113,13 +113,13 @@ def llm_questions(chunks):
 
 
 def question_bank(chunks):
-    labels = load("query_taxonomy.json")["labels"]
+    labels = load("evals/golden/query_taxonomy.json")["labels"]
     bank = [{"id": g["query_id"], "question": g["query"], "origin": "human_reviewed",
              "expected_behavior": "answer", "relevant_doc_ids": g["relevant_doc_ids"],
-             "query_class": labels.get(g["query_id"]), "answerability": "in_scope"} for g in load("gold_set.json")]
+             "query_class": labels.get(g["query_id"]), "answerability": "in_scope"} for g in load("evals/golden/gold_set.json")]
     bank += [{"id": o["query_id"], "question": o["question"], "origin": "human_reviewed",
               "expected_behavior": "abstain", "relevant_doc_ids": [], "answerability": "out_of_scope_far"}
-             for o in load("out_of_scope.json")]
+             for o in load("evals/golden/out_of_scope.json")]
     for n in load("evals/handwritten_negatives.json"):
         answerability = {"adjacent_out_of_scope": "out_of_scope_adjacent", "mixed_scope": "out_of_scope_adjacent"}
         bank.append({"id": n["id"], "question": n["question"], "origin": "handwritten_negative",
@@ -171,7 +171,7 @@ def main() -> None:
     orch = orchestrator(build(pipe))
     orch.run("warm-up question about useState")  # discarded: loads the model into GPU memory
 
-    config = {"model": MODEL, "pool_n": POOL_N, "k": K, "low_confidence": LOW_CONFIDENCE,
+    config = {"model": MODEL, "pool_n": POOL_N, "k": CONTEXT_K, "low_confidence": LOW_CONFIDENCE,
               "corpus_version": corpus_version()}
     POOL_DIR.mkdir(parents=True, exist_ok=True)
     with open(OUTPUT, "w", encoding="utf-8") as f:

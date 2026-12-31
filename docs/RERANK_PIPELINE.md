@@ -27,4 +27,4 @@ Design notes:
   They order candidates; they are not probabilities and are not comparable with retrieval scores.
 - Stage 2 cost grows linearly with N, which is the trade-off measured in the cost and latency experiment.
 
-Code: `rerank.py` (`RerankPipeline.candidates`, `RerankPipeline.rerank`, `RerankPipeline.search`).
+Code: `retrieval/rerank.py` (`RerankPipeline.candidates`, `RerankPipeline.rerank`, `RerankPipeline.search`).

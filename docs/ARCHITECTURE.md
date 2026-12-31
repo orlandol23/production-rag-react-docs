@@ -4,18 +4,18 @@
 
 ```mermaid
 flowchart LR
-    subgraph rag_pipeline
+    subgraph pipeline
         C[contracts.py<br/>typed dataclasses]
         S[stages.py<br/>Retriever, Reranker,<br/>Generator, Validator]
         O[orchestrator.py<br/>branches + gates]
         T[tracing.py<br/>Tracer, JSONL spans]
     end
-    R[run_pipeline.py<br/>CLI + fault injection] --> O
+    R[pipeline/run.py<br/>CLI + fault injection] --> O
     O --> S
     O --> T
     S --> C
     O --> C
-    S -.reuses.-> L[lexical.py / eval_hybrid.py<br/>answer.py / support_check.py]
+    S --> L[retrieval/lexical.py, fusion.py<br/>generation/answer.py, support.py]
 ```
 
 ## Stage interfaces

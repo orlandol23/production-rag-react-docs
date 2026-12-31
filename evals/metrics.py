@@ -1,4 +1,4 @@
-"""Retrieval and context metrics as pure functions, so they can be tested without models."""
+"""Retrieval, context and answer metrics as pure functions, so they can be tested without models."""
 
 DOC_CUTOFF = 5
 
@@ -32,3 +32,11 @@ def context_precision(flags) -> float:
             hits += 1
             total += hits / i
     return total / hits if hits else 0.0
+
+
+def key_fact_coverage(raw: dict, facts: list) -> float:
+    """Share of reference facts whose wording (any accepted alternative) appears in the answer."""
+    if raw["abstained"]:
+        return 0.0
+    text = " ".join(s["text"] for s in raw["answer_sentences"]).lower()
+    return sum(any(alternative in text for alternative in fact) for fact in facts) / len(facts)

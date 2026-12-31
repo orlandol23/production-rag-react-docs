@@ -1,10 +1,10 @@
 # Orchestration and observability
 
-Code: `rag_pipeline/` (contracts, stages, orchestrator, tracing), `run_pipeline.py`.
+Code: `pipeline/` (contracts, stages, orchestrator, tracing), `pipeline/run.py`.
 Architecture and control flow diagrams: `ARCHITECTURE.md`.
 Traces: `results/traces/<scenario>.jsonl`, one JSON line per stage, keyed by `trace_id`.
 
-## Failure scenarios (`python run_pipeline.py --scenarios`)
+## Failure scenarios (`python -m react_docs_rag.pipeline.run --scenarios`)
 
 | Scenario | How it was triggered | Branch | Final status | User-visible behavior |
 |---|---|---|---|---|

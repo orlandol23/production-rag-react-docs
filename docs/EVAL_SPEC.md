@@ -7,24 +7,24 @@ Pipeline: ingest/chunk -> retrieve (hybrid RRF) -> rerank (top-25 -> top-5) -> g
 
 | Dataset | File | Rows | Labels | Status |
 |---|---|---|---|---|
-| Retrieval gold set | `gold_set.json` | 32 | relevant doc ids, query type | exists |
-| Reference answers | `reference_answers.json` | 10 | key facts the answer must state | exists |
-| Out-of-scope questions | `out_of_scope.json` | 5 | expected: abstain | exists |
-| Adversarial contexts | `injection_test.py` | 5 attacks | expected: payload never reaches the answer | exists |
+| Retrieval gold set | `evals/golden/gold_set.json` | 32 | relevant doc ids, query type | exists |
+| Reference answers | `evals/golden/reference_answers.json` | 10 | key facts the answer must state | exists |
+| Out-of-scope questions | `evals/golden/out_of_scope.json` | 5 | expected: abstain | exists |
+| Adversarial contexts | `evals/injection.py` | 5 attacks | expected: payload never reaches the answer | exists |
 | Pinned corpus | `evals/corpus.lock.json` | 47 pages | react.dev commit the labels were written against | exists |
-| Ops fixtures | `test_ops.py` | 7 | expected: detected before serving | exists |
+| Ops fixtures | `tests/test_freshness.py` | 7 | expected: detected before serving | exists |
 
 ## Metrics by stage
 
 | Stage | Metric | Definition | Diagnoses | Proposed threshold |
 |---|---|---|---|---|
-| Ingest / chunk | Rejected chunks | Records failing `validate_chunks.py` | Missing fields, oversized chunks | 0 |
+| Ingest / chunk | Rejected chunks | Records failing `index/validate.py` | Missing fields, oversized chunks | 0 |
 | Ingest / chunk | Index freshness | Index built from the current source files (hash match) | Stale content | must match |
 | Retrieve | hit@5 (= recall@5) | Queries with a relevant doc in the top 5 | Right evidence never fetched | >= 80% (26/32) and no regression |
 | Retrieve | MRR@5 | Mean 1 / rank of first relevant doc | Right evidence fetched but buried | no regression |
 | Rerank / context | precision@5 | Share of the 5 context chunks from relevant docs | Noise in the context | no regression |
 | Rerank / context | Context precision | Rank-weighted precision: relevant chunks near the top count more | Relevant chunks below noise | no regression |
-| Generate | Faithfulness | Share of answer sentences supported by cited sources (`support_check.py`) | Claims beyond the context | >= 90% of sentences |
+| Generate | Faithfulness | Share of answer sentences supported by cited sources (`generation/support.py`) | Claims beyond the context | >= 90% of sentences |
 | Generate | Citation validity | Share of citations that point to a label in the context | Invented or broken citations | 100% |
 | Generate | Abstention accuracy | Out-of-scope questions answered with an abstention | Fabrication when evidence is missing | 5/5 |
 | Generate | False abstention | In-scope reference questions wrongly abstained | Over-cautious generation | 0/10 |
@@ -40,7 +40,7 @@ Pipeline: ingest/chunk -> retrieve (hybrid RRF) -> rerank (top-25 -> top-5) -> g
 
 ## Regression rule
 
-Implemented once, in `evals/regression.py`, and used by `compare_runs.py` and the CI gate.
+Implemented once, in `evals/regression.py`, and used by `evals/compare_runs.py` and the CI gate.
 A change (chunking, retrieval, rerank, prompt, guardrail) is rejected when it:
 
 - breaks a threshold that the stored baseline passes,
@@ -49,7 +49,7 @@ A change (chunking, retrieval, rerank, prompt, guardrail) is rejected when it:
 
 The 0.02 margin is smaller than one lost query on hit@5 (1/32 = 0.031) and than one answer falling
 from rank 1 to rank 3 on MRR@5 (0.021), so a real loss is never absorbed. The two changes rejected
-before the margin existed are still rejected; a test in `test_retrieval_gate.py` keeps it that way.
+before the margin existed are still rejected; a test in `tests/test_retrieval_gate.py` keeps it that way.
 
 ## Which layer runs where
 
@@ -57,22 +57,22 @@ before the margin existed are still rejected; a test in `test_retrieval_gate.py`
 |---|---|---|---|
 | Unit tests | nothing | every pull request | yes |
 | Retrieval, context and confidence gate | pinned corpus, embedding model and reranker on CPU | every pull request (`evals/retrieval_gate.py`) | yes |
-| Generation, abstention and guardrails | the language model | by hand (`eval_suite.py`) | by `compare_runs.py` |
+| Generation, abstention and guardrails | the language model | by hand (`evals/suite.py`) | by `evals/compare_runs.py` |
 
-## Operational tests (`test_ops.py`, `ops_checks.py`)
+## Operational tests (`tests/test_freshness.py`, `index/freshness.py`)
 
 | Case | Type | How it is detected | Outcome |
 |---|---|---|---|
 | Page edited after the index was built | Stale content | SHA-256 per source file vs fingerprint saved at index time | flagged `stale` |
 | Page added, page removed | Stale content | Fingerprint key sets differ | flagged `added` / `removed` |
 | Unchanged corpus | Control | Fingerprints equal | clean |
-| Field renamed upstream (`source` -> `doc`) | Schema drift | `validate_chunks.py` required fields | rejected `missing_field` |
-| Empty `section` | Missing metadata | `validate_chunks.py` required fields | rejected `missing_field` |
+| Field renamed upstream (`source` -> `doc`) | Schema drift | `index/validate.py` required fields | rejected `missing_field` |
+| Empty `section` | Missing metadata | `index/validate.py` required fields | rejected `missing_field` |
 | Page lost its headings | Structure drift | Every chunk of a 4+ chunk page under `(intro)` | flagged `structure` |
 | Vector count differs from records | Index sync | Count comparison | flagged out of sync |
 
 All 7 tests pass. On the real corpus (2026-11-03): 0 stale, 0 added, 0 removed, 0 structure drift.
-`python ops_checks.py check` exits with code 1 on any finding, so it can gate a deploy.
+`python -m react_docs_rag.index.freshness check` exits with code 1 on any finding, so it can gate a deploy.
 
 ## Known limits
 
