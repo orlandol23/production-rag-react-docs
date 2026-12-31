@@ -1,5 +1,7 @@
 # Production RAG over the React docs: a case study
 
+![CI](https://github.com/orlandol23/production-rag-react-docs/actions/workflows/ci.yml/badge.svg)
+
 A retrieval-augmented question-answering service over the React "Learn" documentation, built
 stage by stage and measured at every stage: embeddings, chunking, hybrid retrieval, reranking,
 grounded generation with citations, a multi-layer evaluation suite, an orchestrator with explicit
@@ -64,7 +66,7 @@ python ops_checks.py snapshot     # record the corpus version the index was buil
 python run_pipeline.py "How do I clean up an effect?"
 python run_pipeline.py --scenarios          # 1 success + 5 failure branches, traces in results/traces/
 python eval_suite.py --name baseline        # full multi-layer evaluation
-python -m pytest -q                         # 25 tests: chunk validation, support checks, ops checks
+python -m pytest -q test_*.py               # 25 tests: chunk validation, support checks, ops checks
 
 cp .env.example .env && uvicorn service.app:app --env-file .env
 ```
@@ -125,7 +127,8 @@ Readiness checklist (each stage -> artifact, metric, lesson): [docs/READINESS_CH
 2. Stream tokens and cap output length: generation dominates latency and its tail follows output length.
 3. Semantic support checking (NLI or an LLM judge) alongside the lexical check.
 4. A tolerance margin in the regression rule so noise-level drops do not block changes.
-5. CI that runs the tests and the evaluation suite on every change.
+5. Run a small evaluation in CI. Today it runs the 25 unit tests, not the evaluation suite,
+   which needs the corpus and a local model.
 
 ## Repository layout
 
@@ -138,6 +141,11 @@ gold_set.json, reference_answers.json, out_of_scope.json, query_taxonomy.json   
 docs/                  reports, ADR, design memo, diagrams, sample traces
 results/               generated evaluation outputs (traces are not committed)
 ```
+
+## License
+
+The code is under the [MIT License](LICENSE). Passages quoted from the React documentation keep
+their own license, described below.
 
 ## Attribution
 
