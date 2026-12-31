@@ -62,7 +62,7 @@ ollama pull qwen2.5:7b
 make index                                # read, chunk and embed 47 pages, record the corpus version
 make ask Q="How do I clean up an effect?"
 make gate                                 # what CI runs: retrieval against the stored baseline
-make test                                 # 52 tests, no model needed
+make test                                 # 61 tests, no model needed
 make eval NAME=baseline                   # full evaluation, needs Ollama
 make serve                                # API on localhost:8000
 ```
@@ -108,7 +108,8 @@ Readiness checklist (each stage -> artifact, metric, lesson): [docs/READINESS_CH
 ## Limits
 
 - Small datasets: 32 retrieval queries, 10 reference answers, 5 out-of-scope questions. One row moves
-  a metric by several points.
+  a metric by several points. [Question set v2](evals/golden/QUESTION_SET_V2.md) adds 60 questions; an
+  assistant drafted them and they stay out of the blocking checks until they are reviewed.
 - Support checking is lexical; it misses meaning changes ("planned" -> "launched").
 - The generator and any judge would be the same local model; outputs vary between runs even at
   temperature 0.

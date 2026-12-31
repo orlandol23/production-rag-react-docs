@@ -19,6 +19,7 @@ from pathlib import Path
 import numpy as np
 
 from evals.metrics import context_precision, doc_order, first_relevant_rank, hit_rate, mean_reciprocal_rank
+from evals.questions import load_questions
 from evals.regression import compare
 from react_docs_rag.defaults import CONTEXT_K, CORPUS_DIR, LOW_CONFIDENCE, POOL_N
 from react_docs_rag.index.freshness import fingerprint
@@ -154,6 +155,23 @@ def run_canaries(pipe, gold: list, out_of_scope: list, base: dict) -> list:
     return missed
 
 
+def measure_question_set(pipe) -> dict:
+    """Question set v2: reported on every run, blocking only once Orlando has reviewed it."""
+    selected = load_questions()
+    answerable = [{"query_id": q["id"], "query": q["question"], "relevant_doc_ids": q["relevant_pages"]}
+                  for q in selected if q["answerable"]]
+    run = measure(pipe, answerable, [q for q in selected if not q["answerable"]])
+    return {**run, "reviewed": sum(q["review"] == "ok" for q in selected), "questions": len(selected)}
+
+
+def question_set_report(run: dict) -> str:
+    lines = [f"### Question set v2: {run['reviewed']} of {run['questions']} reviewed, does not block\n",
+             "| Metric | Value |", "|---|---|"]
+    lines += [f"| {name} | {value:g} |" for name, value in run["metrics"].items()]
+    missed = [row["query_id"] for row in run["per_query"] if row["rank"] is None]
+    return "\n".join(lines) + f"\n\nRelevant page outside the top 5: {', '.join(missed) or 'none'}\n"
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--canaries", action="store_true", help="also check that known-bad variants are rejected")
@@ -167,7 +185,7 @@ def main() -> int:
         return EXIT_WRONG_CORPUS
 
     pipe, gold, out_of_scope = RerankPipeline(), load(Path("evals/golden/gold_set.json")), load(Path("evals/golden/out_of_scope.json"))
-    run = {"corpus_version": found, **measure(pipe, gold, out_of_scope)}
+    run = {"corpus_version": found, **measure(pipe, gold, out_of_scope), "question_set_v2": measure_question_set(pipe)}
     target = BASELINE if args.update_baseline else OUTPUT
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(run, indent=1) + "\n", encoding="utf-8")
@@ -178,6 +196,7 @@ def main() -> int:
     base = load(BASELINE)
     findings = compare(base["metrics"], run["metrics"])
     publish(report(base, run, findings))
+    publish(question_set_report(run["question_set_v2"]))
     if args.canaries and (missed := run_canaries(pipe, gold, out_of_scope, base)):
         print(f"the gate accepted known-bad variants: {missed}", file=sys.stderr)
         return EXIT_BLIND_GATE
