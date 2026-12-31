@@ -26,6 +26,7 @@ flowchart LR
 | Reranker | `RetrievalResult`, k | `Context` (reranked, top logit) | cross-encoder ms-marco-MiniLM-L-6-v2 |
 | hybrid_context (fallback) | `RetrievalResult`, k | `Context` (not reranked, no score) | hybrid order |
 | Generator | `Context`, attempt, strict | `Draft` | qwen2.5:7b via Ollama, JSON schema |
+| correct_citations | `Draft`, `Context` | `Draft` | right claim, wrong label: cite the source that states it ([ADR-003](ADR-003-correct-citations-before-retry.md)) |
 | Validator | `Draft`, `Context` | `Validation` | `support_check` rules |
 | Orchestrator | question | `Answer` + trace | branches below |
 
@@ -39,17 +40,17 @@ flowchart TD
     Q[Question] --> RET[Retrieve top-25]
     RET -->|0 candidates| NR[no_results<br/>empty_retrieval]
     RET --> RR{Rerank}
-    RR -->|error| HY[Hybrid top-5<br/>notice: simplified retrieval<br/>gate skipped]
+    RR -->|error| HY[Hybrid top-8<br/>notice: simplified retrieval<br/>gate skipped]
     RR -->|ok| GATE{Top logit < -2.5?}
     GATE -->|yes| AB1[abstained<br/>low_confidence]
     GATE -->|no| GEN
     HY --> GEN{Generate}
     GEN -->|LLM down| DEG[degraded_sources_only<br/>list top sources]
     GEN -->|model abstains| AB2[abstained<br/>model_abstained]
-    GEN --> VAL{Validate}
+    GEN --> VAL{Correct labels,<br/>validate}
     VAL -->|pass| ANS[answered]
     VAL -->|fail, attempt 1| GEN2[Retry once<br/>strict prompt]
-    GEN2 --> VAL2{Validate}
+    GEN2 --> VAL2{Correct labels,<br/>validate}
     VAL2 -->|pass| ANS2[answered<br/>recovered_after_retry]
     VAL2 -->|fail| AB3[abstained<br/>unsupported_after_retry]
 ```

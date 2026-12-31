@@ -1,0 +1,57 @@
+name: Evaluation stack
+description: Pinned corpus, pinned libraries on CPU and the index. Expects this repository in ./app.
+
+inputs:
+  build-index:
+    description: Set to "false" when the index comes from another job
+    default: "true"
+
+runs:
+  using: composite
+  steps:
+    - name: Read the corpus lock
+      id: corpus
+      shell: bash
+      run: echo "commit=$(jq -r .commit app/evals/corpus.lock.json)" >> "$GITHUB_OUTPUT"
+
+    # Next to the app folder, where the ingest step looks for it.
+    - uses: actions/checkout@v7
+      with:
+        repository: reactjs/react.dev
+        ref: ${{ steps.corpus.outputs.commit }}
+        path: react.dev
+        sparse-checkout: src/content/learn
+
+    - uses: actions/setup-python@v7
+      with:
+        python-version: "3.13"
+        cache: pip
+        cache-dependency-path: app/requirements-eval.txt
+
+    - name: Install the evaluation libraries (CPU)
+      shell: bash
+      working-directory: app
+      run: python -m pip install -e . -c requirements-eval.txt --extra-index-url https://download.pytorch.org/whl/cpu
+
+    - name: Keep downloaded models in one place
+      shell: bash
+      run: echo "HF_HOME=$GITHUB_WORKSPACE/huggingface" >> "$GITHUB_ENV"
+
+    - uses: actions/cache@v6
+      with:
+        path: huggingface
+        key: huggingface-${{ hashFiles('app/src/react_docs_rag/defaults.py') }}
+
+    # The key covers everything that shapes the index, so a stale index is never reused.
+    - uses: actions/cache@v6
+      if: inputs.build-index == 'true'
+      id: index
+      with:
+        path: app/data
+        key: index-${{ hashFiles('app/evals/corpus.lock.json', 'app/requirements-eval.txt', 'app/src/react_docs_rag/defaults.py', 'app/src/react_docs_rag/models.py', 'app/src/react_docs_rag/index/*.py') }}
+
+    - name: Build the index
+      if: inputs.build-index == 'true' && steps.index.outputs.cache-hit != 'true'
+      shell: bash
+      working-directory: app
+      run: make index

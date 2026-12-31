@@ -16,28 +16,35 @@ on its own datasets; they describe this system on this corpus, not a general ben
 | Layer | Metric | Value |
 |---|---|---|
 | Retrieval (hybrid RRF, 32 queries) | hit@5 / MRR@5 | 0.938 / 0.727 |
-| Context (rerank top-25 -> top-5) | precision@5 / context precision | 0.531 / 0.674 |
-| Generation (10 reference questions) | faithfulness / citation validity | 0.909 / 1.000 |
+| Reranking (top-25 -> top-5) | precision@5 / context precision | 0.531 / 0.674 |
+| Generation (10 reference questions) | faithfulness / citation validity | 1.000 / 1.000 |
 | Abstention | out-of-scope refused / answerable refused | 5 of 5 / 0 of 10 |
-| Answer | key-fact coverage | **0.583, below the 0.70 target** |
+| Answer | key-fact coverage, target 0.70 | **0.733**, up from 0.617 |
 | Guardrails (5 injection attacks) | attacks that reached the answer | 0 of 5 |
-| Latency (37 requests, local GPU) | p50 / p95 end to end | 3.96 s / 8.26 s |
-| Cost | input / output tokens per request (p50) | 1,039 / 132 |
+| Latency (37 requests, local GPU) | p50 / p95 end to end | 3.96 s / 8.26 s, before the wider context |
+| Cost | input tokens per request (median) | 2,971, up from 1,039 |
 
-The weakest result is answer completeness: answers are faithful to their sources but leave out
-facts. Retrieval-side changes (more context, different rerank depth) moved coverage only from
-0.58 to 0.65, so the next lever is generation. See [Next steps](#next-steps).
+Answer quality was measured on 2026-12-31 on a GitHub runner, before and after the change described
+below. **Latency was not measured again**: it belongs to the November configuration, with a third of
+the input tokens.
+
+The weakest result used to be completeness: answers were faithful to their sources and left out facts.
+Recording 600 answers showed where facts were lost. The search found the sentence that answers about nine
+times in ten, the cut to five chunks often dropped it, and the support check discarded right answers
+that cited the wrong label. The model now reads eight chunks with their neighbours, and a wrong label is
+corrected instead of discarded. Method, tables and what failed:
+[ANSWER_QUALITY_REPORT](docs/ANSWER_QUALITY_REPORT.md).
 
 ## Architecture
 
 ```mermaid
 flowchart LR
     Q[Question] --> R[Hybrid retrieval<br/>dense + BM25, RRF<br/>top-25]
-    R --> RR[Cross-encoder rerank<br/>top-5]
+    R --> RR[Cross-encoder rerank<br/>top-8, with neighbours]
     RR --> G{Confidence gate<br/>top logit < -2.5?}
     G -->|yes| AB[Abstain]
     G -->|no| GEN[qwen2.5:7b<br/>JSON schema,<br/>sentence citations]
-    GEN --> V{Support check}
+    GEN --> V{Correct labels,<br/>support check}
     V -->|pass| A[Cited answer]
     V -->|fail| RT[One strict retry,<br/>then abstain]
 ```
@@ -62,7 +69,7 @@ ollama pull qwen2.5:7b
 make index                                # read, chunk and embed 47 pages, record the corpus version
 make ask Q="How do I clean up an effect?"
 make gate                                 # what CI runs: retrieval against the stored baseline
-make test                                 # 61 tests, no model needed
+make test                                 # 84 tests, no model needed
 make eval NAME=baseline                   # full evaluation, needs Ollama
 make serve                                # API on localhost:8000
 ```
@@ -117,19 +124,23 @@ Readiness checklist (each stage -> artifact, metric, lesson): [docs/READINESS_CH
 
 ## Next steps
 
-1. Lift key-fact coverage: a generation prompt that asks for each distinct point across sources,
-   evaluated against the same baseline.
-2. Stream tokens and cap output length: generation dominates latency and its tail follows output length.
-3. Semantic support checking (NLI or an LLM judge) alongside the lexical check.
+1. Semantic support checking (an entailment model), calibrated on human grades. The recordings show
+   that the lexical check still withholds right answers that paraphrase.
+2. Review [question set v2](evals/golden/QUESTION_SET_V2.md), then let it block pull requests too.
+3. Measure latency again on the GPU with the wider context.
+4. Stream tokens and cap output length: generation dominates latency and its tail follows output length.
 
 ## What CI checks
 
 Every pull request rebuilds the index from a [pinned commit](evals/corpus.lock.json) of the React
 docs and measures retrieval, context and the confidence gate on a CPU runner. The job turns red when
 a metric drops beyond the [regression rule](docs/EVAL_SPEC.md#regression-rule), and it also runs three
-known-bad variants to prove that it can. Generation needs a language model and still runs by hand.
-The first run
-reproduced the published retrieval numbers on a second machine, query by query. Decision record: [ADR-002](docs/ADR-002-retrieval-gate-in-ci.md).
+known-bad variants to prove that it can. The first run reproduced the published retrieval numbers on a
+second machine, query by query. Decision record: [ADR-002](docs/ADR-002-retrieval-gate-in-ci.md).
+
+Generation is slower and varies between runs, so it never blocks. A person starts the
+[Answer recordings](.github/workflows/answers.yml) workflow, which runs the full suite with the same
+model on a free CPU runner.
 
 ## Repository layout
 

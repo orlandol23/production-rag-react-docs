@@ -37,8 +37,9 @@ hosted LLM API, containerized service with several replicas, managed tracing (e.
 ## Recommendation
 
 For a documentation assistant with low traffic and a small public corpus: **Option A**, with
-streaming and a response cache. Its weakest point is answer completeness (key-fact coverage
-0.583), which is a generation problem, not an infrastructure one.
+streaming and a response cache. Its weakest point was answer completeness (key-fact coverage
+0.583), a context and validation problem and not an infrastructure one. It was fixed on 2026-12-31
+([ANSWER_QUALITY_REPORT](ANSWER_QUALITY_REPORT.md)).
 
 Move to **B or a hybrid** (local retrieval, hosted LLM) when one of these becomes true: traffic needs
 more than one GPU, uptime must survive host loss, or a hosted model clears the key-fact threshold

@@ -40,3 +40,10 @@ def key_fact_coverage(raw: dict, facts: list) -> float:
         return 0.0
     text = " ".join(s["text"] for s in raw["answer_sentences"]).lower()
     return sum(any(alternative in text for alternative in fact) for fact in facts) / len(facts)
+
+
+def evidence_recall(quotes: list, texts: list) -> float:
+    """Share of the labelled quotes that the given chunks contain, ignoring line breaks.
+    Page labels say the right page was found; this says the sentence that answers was found."""
+    available = " ".join(" ".join(text.split()) for text in texts)
+    return sum(" ".join(quote.split()) in available for quote in quotes) / len(quotes)

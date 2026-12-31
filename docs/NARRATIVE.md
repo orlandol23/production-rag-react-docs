@@ -47,7 +47,13 @@ show why this matters. Removing the reranker kept retrieval identical but droppe
 tokens, but refused an answerable question. Both were rejected by the rule, not by intuition.
 
 The suite also found a problem nothing else showed: key-fact coverage is 0.583 against a 0.70 target.
-Answers are faithful but incomplete. I also found and fixed a bug in my own regression rule: it
+Answers are faithful but incomplete, and I first blamed the generator. Labels for the exact sentence
+that answers each question (drafted with an AI assistant, my review is pending) and 600 recorded
+answers told another story. The search found the sentence about nine times in ten, the cut to five
+chunks often dropped it, and the support check was withholding right answers that cited the wrong
+label. Page-level metrics had hidden the first problem, and the pipeline had treated the second as an
+invented fact. Sending eight chunks with their neighbours and correcting wrong labels took coverage
+from 0.617 to 0.733 on the same runner, for 2.9 times the input tokens. I also found and fixed a bug in my own regression rule: it
 blocked changes that improved a metric that was already failing.
 
 ## 5. Failure handling
@@ -77,12 +83,12 @@ includes the corpus version, so a re-index never serves a stale answer.
 
 ## 7. What I would do next
 
-1. Fix completeness on the generation side, measured on the same suite.
+1. Replace the lexical support check with an entailment model: it still withholds answers that
+   paraphrase.
 2. Add streaming and output limits to cut perceived latency and the tail.
-3. Add semantic support checking: the lexical check would accept "planned for 2024" rewritten as
+3. Calibrate that check on human grades: the lexical one also accepts "planned for 2024" rewritten as
    "launched in 2024".
-4. Add a noise margin to the regression rule and run the suite in CI.
-5. Grow the datasets: with 10 reference questions, one answer moves a score by several points.
+4. Finish the human review of question set v2, so its results stop being provisional.
 
 ## Short version (60 seconds)
 
@@ -90,5 +96,6 @@ includes the corpus version, so a re-index never serves a stale answer.
 either retriever alone because they failed on different questions. The reranker looked expensive in
 isolation, but end-to-end evaluation showed it was what kept answers faithful, so it stayed. A faster,
 cheaper configuration was rejected because the suite caught it refusing an answerable question. The
-open problem is completeness: answers are faithful but miss facts, and the data says that is a
-generation problem, not a retrieval one."
+weakest metric was completeness, and the first diagnosis blamed the generator. Sentence-level labels
+showed that the context often lacked the answer and that the support check discarded right ones. Fixing
+both passed the target, and it costs almost three times the input tokens."

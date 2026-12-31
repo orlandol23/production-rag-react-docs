@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answer review</title>
+<style>
+/*STYLE*/
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <span id="count" aria-live="polite"></span>
+    <button id="export">Save answer_review_v2.json</button>
+  </div>
+  <div><progress id="bar" aria-label="Reviewed answers"></progress></div>
+</header>
+<main>
+  <p class="meta" id="meta"></p>
+  <h1 id="question" tabindex="-1"></h1>
+  <ol class="answer" id="answer"></ol>
+  <fieldset>
+    <legend>Do the passages below support every sentence?</legend>
+    <button data-field="supported" data-value="true">Yes (1)</button>
+    <button data-field="supported" data-value="false">No (2)</button>
+  </fieldset>
+  <fieldset>
+    <legend>Does it answer the question completely?</legend>
+    <button data-field="complete" data-value="true">Yes (3)</button>
+    <button data-field="complete" data-value="false">No (4)</button>
+  </fieldset>
+  <h2>Passages the model could use</h2>
+  <div id="sources"></div>
+  <h2><label for="note">Note</label></h2>
+  <textarea id="note"></textarea>
+  <nav><button id="previous">Previous</button><button id="next">Next</button></nav>
+</main>
+<script>
+const answers = /*ITEMS*/[];
+const KEY = "react-docs-rag-answer-review-v2";
+const $ = id => document.getElementById(id);
+const choices = document.querySelectorAll("[data-field]");
+const reviews = JSON.parse(localStorage.getItem(KEY) ?? "{}");
+const current = a => reviews[a.id]?.content_hash === a.content_hash ? reviews[a.id] : null;
+const finished = a => typeof current(a)?.supported === "boolean" && typeof current(a)?.complete === "boolean";
+let index = Math.max(0, answers.findIndex(a => !finished(a)));
+
+function element(tag, text, properties = {}) {
+  return Object.assign(document.createElement(tag), { textContent: text, ...properties });
+}
+
+function source({ label, page, section, text }) {
+  const details = element("details", "", { open: true });
+  details.append(element("summary", `${label}  ${page}: ${section}`), element("pre", text));
+  return details;
+}
+
+function render() {
+  const a = answers[index], review = current(a);
+  $("meta").textContent = `Answer ${index + 1} of ${answers.length}. The automatic verdict stays hidden.`;
+  $("question").textContent = a.question;
+  $("answer").replaceChildren(...a.sentences.map(s => element("li", `${s.text} [${s.citations.join(", ")}]`)));
+  $("sources").replaceChildren(...a.sources.map(source));
+  $("note").value = review?.note ?? "";
+  for (const button of choices)
+    button.setAttribute("aria-pressed", String(String(review?.[button.dataset.field]) === button.dataset.value));
+  const done = answers.filter(finished).length;
+  $("count").textContent = `${done} of ${answers.length} reviewed`;
+  $("bar").max = answers.length;
+  $("bar").value = done;
+  $("previous").disabled = index === 0;
+  $("next").disabled = index === answers.length - 1;
+}
+
+function save(changes) {
+  const a = answers[index];
+  reviews[a.id] = { note: "", ...current(a), content_hash: a.content_hash, ...changes };
+  localStorage.setItem(KEY, JSON.stringify(reviews));
+}
+
+function move(step) {
+  index = Math.min(answers.length - 1, Math.max(0, index + step));
+  render();
+  $("question").focus();
+  scrollTo(0, 0);
+}
+
+function choose({ field, value }) {
+  save({ [field]: value === "true", reviewed_on: new Date().toISOString().slice(0, 10) });
+  render();
+}
+
+function exportReviews() {
+  const decided = Object.fromEntries(answers.filter(finished).map(a => [a.id, reviews[a.id]]));
+  const file = new Blob([JSON.stringify({ version: "v2", reviews: decided }, null, 1) + "\n"], { type: "application/json" });
+  const link = element("a", "", { href: URL.createObjectURL(file), download: "answer_review_v2.json" });
+  link.click();
+  URL.revokeObjectURL(link.href);
+}
+
+for (const button of choices) button.onclick = () => choose(button.dataset);
+$("note").oninput = event => save({ note: event.target.value });
+$("previous").onclick = () => move(-1);
+$("next").onclick = () => move(1);
+$("export").onclick = exportReviews;
+document.addEventListener("keydown", event => {
+  if (event.target === $("note") || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (["1", "2", "3", "4"].includes(event.key)) return choose(choices[event.key - 1].dataset);
+  if (event.key === "ArrowLeft") move(-1);
+  if (event.key === "ArrowRight") move(1);
+});
+render();
+</script>
+</body>
+</html>

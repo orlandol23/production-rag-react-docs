@@ -1,12 +1,12 @@
 # Grounded answer contract
 
 Generator: `qwen2.5:7b` via Ollama (local, GPU), temperature 0.
-Context: hybrid top-25 -> cross-encoder rerank -> top-5 chunks, labelled `S1`..`S5`.
+Context: hybrid top-25 -> cross-encoder rerank -> top-8 chunks with their neighbours, labelled `S1`..`S8`.
 Code: `generation/answer.py`. Examples: `results/grounded_examples.md` (`python -m react_docs_rag.generation.answer --demo`).
 
 ## Prompt contract (system prompt)
 
-1. Every sentence must cite at least one source label (`S1`..`S5`).
+1. Every sentence must cite at least one source label (`S1`..`S8`).
 2. Only labels present in the sources may be cited.
 3. No facts beyond what the cited sources state; no outside knowledge.
 4. If the sources do not contain the answer: `abstained = true`, no answer sentences,
@@ -42,4 +42,5 @@ After generation, labels are mapped back to `chunk_id`, page and section.
 
 - The schema guarantees shape, not truth: a sentence can cite a real label that does not support it.
 - Abstention relies on the model's judgment; it is not calibrated against a score threshold.
-- The context window is 4,096 tokens; five 200-token chunks fit, larger K may not.
+- The context window is set to 8,192 tokens in `generation/answer.py`. Ollama cuts a longer prompt
+  without an error, so a larger K has to be checked against it.

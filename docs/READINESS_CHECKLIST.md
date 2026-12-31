@@ -12,7 +12,7 @@ lesson per stage. All metrics were measured in this repository.
 | Reranking | `retrieval/rerank.py`, `docs/RERANK_REPORT.md` | Precision@5 0.500 -> 0.537; pool recall saturates at N=25 | A reranker only reorders what retrieval returns; judge it end to end, not in isolation |
 | Grounding | `generation/answer.py`, `generation/support.py`, `docs/GROUNDING_REPORT.md` | Citation validity 1.000; correct abstention on out-of-corpus questions | Grounded is not the same as useful: a copying model passes support checks and still misses the point |
 | Unsafe context | `evals/injection.py` | 0 of 5 attacks reached the answer; 4 of 5 quarantined at ingest | Text filters catch instructions, not well-written false facts; a resisted attack does not prove a defense works |
-| Evaluation | `evals/suite.py`, `evals/compare_runs.py`, `docs/EVAL_SPEC.md` | Faithfulness 0.909; key-fact coverage 0.583 (fails 0.70) | Evaluate each stage separately; only the answer layer exposed the real weakness |
+| Evaluation | `evals/suite.py`, `evals/compare_runs.py`, `docs/EVAL_SPEC.md` | Faithfulness 0.909; key-fact coverage 0.583, then 0.733 with a wider context (target 0.70) | Evaluate each stage separately; only the answer layer exposed the real weakness |
 | Regression discipline | `docs/REGRESSION_REPORT.md`, `docs/PERFORMANCE_REPORT.md` | 2 changes rejected (no rerank, lean config) | Decide changes by a fixed rule on fixed datasets; the rule itself needs testing (mine had a bug) |
 | Operations | `index/freshness.py`, `tests/test_freshness.py` | 7 tests for stale content, schema drift, structure drift, index sync | Freshness and schema problems fail silently unless something checks for them |
 | Orchestration | `pipeline/`, `pipeline/run.py`, `docs/ARCHITECTURE.md` | 6 scenarios end in the expected branch; confidence threshold -2.5 with 0 false abstentions on 32 queries | Every failure needs an explicit, user-visible branch; thresholds on uncalibrated scores must come from data |
@@ -22,6 +22,6 @@ lesson per stage. All metrics were measured in this repository.
 
 ## Gaps still open
 
-- Key-fact coverage below target in every configuration tested.
-- Lexical support checking misses meaning changes.
+- Latency not measured since the context grew ([why it grew](ANSWER_QUALITY_REPORT.md)).
+- Lexical support checking misses meaning changes and rejects paraphrases.
 - No concurrent load test; datasets are small.

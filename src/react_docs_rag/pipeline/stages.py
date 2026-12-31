@@ -4,17 +4,18 @@
   Reranker.rerank(RetrievalResult, k)          -> Context
   hybrid_context(RetrievalResult, k)           -> Context        (degraded fallback)
   Generator.generate(Context, attempt, strict) -> Draft
+  correct_citations(Draft, Context)            -> Draft          (right claim, wrong label)
   Validator.validate(Draft, Context)           -> Validation
 
 Any stage can be swapped as long as
 it keeps its input and output types.
 """
-from dataclasses import asdict
+from dataclasses import asdict, replace
 
 import numpy as np
 
 from ..generation.answer import LAST_USAGE, MODEL, SYSTEM_PROMPT, build_sources, call_llm
-from ..generation.support import check_sentence
+from ..generation.support import blocking_issues, check_sentence, correct_citation
 from ..retrieval.fusion import rrf
 from .contracts import Candidate, Context, Draft, RetrievalResult, Sentence, Validation
 
@@ -22,8 +23,6 @@ STRICT_SUFFIX = """
 
 A previous answer contained claims that the sources do not state. Write only sentences
 that closely restate the sources, and cite the source of each sentence."""
-
-BLOCKING_ISSUES = {"unsupported", "citation_mismatch", "missing_citation", "invalid_citation"}
 
 
 class Retriever:
@@ -46,14 +45,15 @@ class Retriever:
 
 
 class Reranker:
-    def __init__(self, cross_encoder):
-        self.cross_encoder = cross_encoder
+    def __init__(self, cross_encoder, expander=None):
+        self.cross_encoder, self.expander = cross_encoder, expander
 
     def rerank(self, result: RetrievalResult, k: int) -> Context:
         scores = self.cross_encoder.predict([(result.query, c.text) for c in result.candidates])
         ranked = sorted(zip(result.candidates, scores), key=lambda pair: -pair[1])[:k]
         sources = tuple(Candidate(**{**asdict(c), "rerank_score": float(s)}) for c, s in ranked)
-        return Context(query=result.query, sources=sources, reranked=True, top_score=sources[0].rerank_score)
+        context = Context(query=result.query, sources=sources, reranked=True, top_score=sources[0].rerank_score)
+        return self.expander.expand(context) if self.expander else context
 
 
 def hybrid_context(result: RetrievalResult, k: int) -> Context:
@@ -68,24 +68,38 @@ def sources_for_prompt(context: Context):
 class Generator:
     model = MODEL
 
+    def __init__(self, system_prompt: str = SYSTEM_PROMPT):
+        self.system_prompt = system_prompt
+
     def generate(self, context: Context, attempt: int = 1, strict: bool = False) -> Draft:
         block, _ = sources_for_prompt(context)
-        prompt = SYSTEM_PROMPT + (STRICT_SUFFIX if strict else "")
+        prompt = self.system_prompt + (STRICT_SUFFIX if strict else "")
         raw = call_llm(context.query, block, prompt)
         sentences = tuple(Sentence(text=s["text"], citations=tuple(s["citations"])) for s in raw["answer_sentences"])
         return Draft(sentences=sentences, abstained=raw["abstained"], abstain_reason=raw["abstain_reason"],
                      attempt=attempt, usage=dict(LAST_USAGE))
 
 
+def labelled_texts(context: Context) -> dict:
+    _, labelled = sources_for_prompt(context)
+    return {label: {"text": candidate["text"]} for label, candidate in labelled.items()}
+
+
+def correct_citations(draft: Draft, context: Context) -> Draft:
+    """A small model often states a fact from S2 and cites S1. That needs a new label, not a new answer."""
+    sources = labelled_texts(context)
+    corrected = (correct_citation({"text": s.text, "citations": s.citations}, sources) for s in draft.sentences)
+    return replace(draft, sentences=tuple(Sentence(c["text"], tuple(c["citations"])) for c in corrected))
+
+
 class Validator:
     def validate(self, draft: Draft, context: Context) -> Validation:
-        _, labelled = sources_for_prompt(context)
-        sources = {label: {"text": c["text"]} for label, c in labelled.items()}
+        sources = labelled_texts(context)
         failing, cited_ok = [], 0
         for i, s in enumerate(draft.sentences):
-            codes = check_sentence({"text": s.text, "citations": list(s.citations)}, sources)
+            sentence = {"text": s.text, "citations": list(s.citations)}
             cited_ok += any(c in sources for c in s.citations)
-            if BLOCKING_ISSUES & set(codes):
-                failing.append((i, tuple(codes)))
+            if blocking_issues(sentence, sources):
+                failing.append((i, tuple(check_sentence(sentence, sources))))
         coverage = cited_ok / len(draft.sentences) if draft.sentences else 1.0
         return Validation(passed=not failing, issues=tuple(failing), citation_coverage=coverage)

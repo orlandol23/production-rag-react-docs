@@ -12,7 +12,7 @@ Branches:
 """
 from ..defaults import CONTEXT_K, LOW_CONFIDENCE, POOL_N
 from .contracts import Answer
-from .stages import hybrid_context
+from .stages import correct_citations, hybrid_context
 from .tracing import Tracer
 
 MAX_ATTEMPTS = 2
@@ -83,8 +83,11 @@ class Orchestrator:
                                     notice=draft.abstain_reason)
 
             with tracer.span("validate") as attrs:
+                generated, draft = draft, correct_citations(draft, context)
                 validation = self.validator.validate(draft, context)
-                attrs.update(passed=validation.passed, citation_coverage=round(validation.citation_coverage, 2),
+                attrs.update(passed=validation.passed,
+                             corrected_citations=sum(a != b for a, b in zip(generated.sentences, draft.sentences)),
+                             citation_coverage=round(validation.citation_coverage, 2),
                              failing_sentences=[{"index": i, "issues": list(codes)} for i, codes in validation.issues])
             if validation.passed:
                 if attempt > 1:

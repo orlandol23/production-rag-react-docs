@@ -1,0 +1,433 @@
+{
+ "variant": "no_internal_page",
+ "groups": {
+  "v1": {
+   "metrics": {
+    "hit@5": 0.9375,
+    "mrr@5": 0.7266
+   },
+   "per_question": [
+    {
+     "id": "q01",
+     "rank": 4
+    },
+    {
+     "id": "q02",
+     "rank": 1
+    },
+    {
+     "id": "q03",
+     "rank": null
+    },
+    {
+     "id": "q04",
+     "rank": 1
+    },
+    {
+     "id": "q05",
+     "rank": 1
+    },
+    {
+     "id": "q06",
+     "rank": 2
+    },
+    {
+     "id": "q07",
+     "rank": null
+    },
+    {
+     "id": "q08",
+     "rank": 1
+    },
+    {
+     "id": "q09",
+     "rank": 1
+    },
+    {
+     "id": "q10",
+     "rank": 2
+    },
+    {
+     "id": "q11",
+     "rank": 1
+    },
+    {
+     "id": "q12",
+     "rank": 4
+    },
+    {
+     "id": "q13",
+     "rank": 1
+    },
+    {
+     "id": "q14",
+     "rank": 1
+    },
+    {
+     "id": "q15",
+     "rank": 1
+    },
+    {
+     "id": "q16",
+     "rank": 2
+    },
+    {
+     "id": "q17",
+     "rank": 1
+    },
+    {
+     "id": "q18",
+     "rank": 1
+    },
+    {
+     "id": "q19",
+     "rank": 1
+    },
+    {
+     "id": "q20",
+     "rank": 2
+    },
+    {
+     "id": "q21",
+     "rank": 2
+    },
+    {
+     "id": "q22",
+     "rank": 1
+    },
+    {
+     "id": "q23",
+     "rank": 1
+    },
+    {
+     "id": "q24",
+     "rank": 1
+    },
+    {
+     "id": "q25",
+     "rank": 2
+    },
+    {
+     "id": "q26",
+     "rank": 2
+    },
+    {
+     "id": "q27",
+     "rank": 2
+    },
+    {
+     "id": "q28",
+     "rank": 1
+    },
+    {
+     "id": "q29",
+     "rank": 2
+    },
+    {
+     "id": "q30",
+     "rank": 1
+    },
+    {
+     "id": "q31",
+     "rank": 1
+    },
+    {
+     "id": "q32",
+     "rank": 4
+    }
+   ]
+  },
+  "dev": {
+   "metrics": {
+    "hit@5": 0.9565,
+    "mrr@5": 0.9058,
+    "evidence@25": 0.8696,
+    "evidence@5": 0.6304
+   },
+   "per_question": [
+    {
+     "id": "v2-01",
+     "rank": 1,
+     "evidence_in_pool": 1.0,
+     "evidence_in_context": 1.0
+    },
+    {
+     "id": "v2-03",
+     "rank": null,
+     "evidence_in_pool": 0.0,
+     "evidence_in_context": 0.0
+    },
+    {
+     "id": "v2-05",
+     "rank": 1,
+     "evidence_in_pool": 1.0,
+     "evidence_in_context": 1.0
+    },
+    {
+     "id": "v2-07",
+     "rank": 1,
+     "evidence_in_pool": 1.0,
+     "evidence_in_context": 0.5
+    },
+    {
+     "id": "v2-09",
+     "rank": 1,
+     "evidence_in_pool": 1.0,
+     "evidence_in_context": 0.0
+    },
+    {
+     "id": "v2-11",
+     "rank": 1,
+     "evidence_in_pool": 1.0,
+     "evidence_in_context": 1.0
+    },
+    {
+     "id": "v2-13",
+     "rank": 1,
+     "evidence_in_pool": 1.0,
+     "evidence_in_context": 1.0
+    },
+    {
+     "id": "v2-15",
+     "rank": 1,
+     "evidence_in_pool": 0.0,
+     "evidence_in_context": 0.0
+    },
+    {
+     "id": "v2-17",
+     "rank": 1,
+     "evidence_in_pool": 1.0,
+     "evidence_in_context": 1.0
+    },
+    {
+     "id": "v2-19",
+     "rank": 1,
+     "evidence_in_pool": 1.0,
+     "evidence_in_context": 0.0
+    },
+    {
+     "id": "v2-21",
+     "rank": 1,
+     "evidence_in_pool": 1.0,
+     "evidence_in_context": 1.0
+    },
+    {
+     "id": "v2-23",
+     "rank": 1,
+     "evidence_in_pool": 1.0,
+     "evidence_in_context": 1.0
+    },
+    {
+     "id": "v2-25",
+     "rank": 2,
+     "evidence_in_pool": 1.0,
+     "evidence_in_context": 0.0
+    },
+    {
+     "id": "v2-27",
+     "rank": 3,
+     "evidence_in_pool": 0.0,
+     "evidence_in_context": 0.0
+    },
+    {
+     "id": "v2-29",
+     "rank": 1,
+     "evidence_in_pool": 1.0,
+     "evidence_in_context": 1.0
+    },
+    {
+     "id": "v2-31",
+     "rank": 1,
+     "evidence_in_pool": 1.0,
+     "evidence_in_context": 1.0
+    },
+    {
+     "id": "v2-33",
+     "rank": 1,
+     "evidence_in_pool": 1.0,
+     "evidence_in_context": 0.0
+    },
+    {
+     "id": "v2-35",
+     "rank": 1,
+     "evidence_in_pool": 1.0,
+     "evidence_in_context": 1.0
+    },
+    {
+     "id": "v2-37",
+     "rank": 1,
+     "evidence_in_pool": 1.0,
+     "evidence_in_context": 1.0
+    },
+    {
+     "id": "v2-39",
+     "rank": 1,
+     "evidence_in_pool": 1.0,
+     "evidence_in_context": 1.0
+    },
+    {
+     "id": "v2-41",
+     "rank": 1,
+     "evidence_in_pool": 1.0,
+     "evidence_in_context": 1.0
+    },
+    {
+     "id": "v2-43",
+     "rank": 1,
+     "evidence_in_pool": 1.0,
+     "evidence_in_context": 1.0
+    },
+    {
+     "id": "v2-45",
+     "rank": 1,
+     "evidence_in_pool": 1.0,
+     "evidence_in_context": 0.0
+    }
+   ]
+  },
+  "test": {
+   "metrics": {
+    "hit@5": 0.9091,
+    "mrr@5": 0.7803,
+    "evidence@25": 0.9318,
+    "evidence@5": 0.5455
+   },
+   "per_question": [
+    {
+     "id": "v2-02",
+     "rank": 3,
+     "evidence_in_pool": 0.0,
+     "evidence_in_context": 0.0
+    },
+    {
+     "id": "v2-04",
+     "rank": null,
+     "evidence_in_pool": 1.0,
+     "evidence_in_context": 0.0
+    },
+    {
+     "id": "v2-06",
+     "rank": 1,
+     "evidence_in_pool": 0.5,
+     "evidence_in_context": 0.0
+    },
+    {
+     "id": "v2-08",
+     "rank": 1,
+     "evidence_in_pool": 1.0,
+     "evidence_in_context": 1.0
+    },
+    {
+     "id": "v2-10",
+     "rank": 1,
+     "evidence_in_pool": 1.0,
+     "evidence_in_context": 1.0
+    },
+    {
+     "id": "v2-12",
+     "rank": 2,
+     "evidence_in_pool": 1.0,
+     "evidence_in_context": 1.0
+    },
+    {
+     "id": "v2-14",
+     "rank": 1,
+     "evidence_in_pool": 1.0,
+     "evidence_in_context": 1.0
+    },
+    {
+     "id": "v2-16",
+     "rank": 1,
+     "evidence_in_pool": 1.0,
+     "evidence_in_context": 1.0
+    },
+    {
+     "id": "v2-18",
+     "rank": 2,
+     "evidence_in_pool": 1.0,
+     "evidence_in_context": 1.0
+    },
+    {
+     "id": "v2-20",
+     "rank": 1,
+     "evidence_in_pool": 1.0,
+     "evidence_in_context": 1.0
+    },
+    {
+     "id": "v2-22",
+     "rank": null,
+     "evidence_in_pool": 1.0,
+     "evidence_in_context": 0.0
+    },
+    {
+     "id": "v2-24",
+     "rank": 1,
+     "evidence_in_pool": 1.0,
+     "evidence_in_context": 1.0
+    },
+    {
+     "id": "v2-26",
+     "rank": 1,
+     "evidence_in_pool": 1.0,
+     "evidence_in_context": 1.0
+    },
+    {
+     "id": "v2-28",
+     "rank": 2,
+     "evidence_in_pool": 1.0,
+     "evidence_in_context": 0.0
+    },
+    {
+     "id": "v2-30",
+     "rank": 1,
+     "evidence_in_pool": 1.0,
+     "evidence_in_context": 0.0
+    },
+    {
+     "id": "v2-32",
+     "rank": 1,
+     "evidence_in_pool": 1.0,
+     "evidence_in_context": 1.0
+    },
+    {
+     "id": "v2-34",
+     "rank": 1,
+     "evidence_in_pool": 1.0,
+     "evidence_in_context": 0.0
+    },
+    {
+     "id": "v2-36",
+     "rank": 1,
+     "evidence_in_pool": 1.0,
+     "evidence_in_context": 0.0
+    },
+    {
+     "id": "v2-38",
+     "rank": 1,
+     "evidence_in_pool": 1.0,
+     "evidence_in_context": 0.0
+    },
+    {
+     "id": "v2-40",
+     "rank": 1,
+     "evidence_in_pool": 1.0,
+     "evidence_in_context": 1.0
+    },
+    {
+     "id": "v2-42",
+     "rank": 3,
+     "evidence_in_pool": 1.0,
+     "evidence_in_context": 0.0
+    },
+    {
+     "id": "v2-44",
+     "rank": 1,
+     "evidence_in_pool": 1.0,
+     "evidence_in_context": 1.0
+    }
+   ]
+  }
+ },
+ "index_seconds": 56.5,
+ "ms_per_question": 645
+}

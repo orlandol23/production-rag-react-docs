@@ -27,6 +27,7 @@ STOPWORDS = {
     "at", "from", "is", "are", "was", "were", "be", "it", "its", "this", "that", "these", "those",
     "you", "your", "can", "will", "do", "does", "how", "what", "which", "when", "so", "not", "use",
 }
+BLOCKING_ISSUES = {"unsupported", "citation_mismatch", "missing_citation", "invalid_citation"}
 ABSOLUTES = {"always", "never", "guaranteed", "guarantees", "impossible", "every", "only", "must"}
 
 
@@ -61,6 +62,20 @@ def check_sentence(sentence: dict, sources: dict) -> list:
     if any(w in ABSOLUTES and w not in cited_words for w in sentence["text"].lower().split()):
         issues.append("overstatement")
     return issues
+
+
+def blocking_issues(sentence: dict, sources: dict) -> set:
+    """The issues that keep a sentence from the reader. An overstatement is only reported."""
+    return BLOCKING_ISSUES & set(check_sentence(sentence, sources))
+
+
+def correct_citation(sentence: dict, sources: dict) -> dict:
+    """Point a sentence that cites the wrong source at the one source that does support it, if any."""
+    if not sources or not blocking_issues(sentence, sources):
+        return sentence
+    label, best = max(((label, coverage(sentence["text"], [s["text"]])) for label, s in sources.items()),
+                      key=lambda pair: pair[1])
+    return {**sentence, "citations": [label]} if best >= SUPPORT_THRESHOLD else sentence
 
 
 def check_answer(result: dict) -> dict:

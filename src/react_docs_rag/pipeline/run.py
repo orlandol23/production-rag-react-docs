@@ -9,6 +9,7 @@ can be exercised on demand. "empty_retrieval" and "low_confidence" use real inpu
 import argparse
 from pathlib import Path
 
+from ..defaults import WIDEN_CONTEXT
 from ..retrieval.rerank import RerankPipeline
 from .contracts import Draft, Sentence
 from .orchestrator import Orchestrator
@@ -41,9 +42,10 @@ class HallucinatesOnce:
         return self.real.generate(context, attempt, strict)
 
 
-def build(pipe):
+def build(pipe, widen=WIDEN_CONTEXT):
     stages = {"retriever": Retriever(pipe.embedder, pipe.bm25, pipe.vectors, pipe.chunks),
-              "reranker": Reranker(pipe.reranker), "generator": Generator(), "validator": Validator()}
+              "reranker": Reranker(pipe.reranker, pipe.expander if widen else None),
+              "generator": Generator(), "validator": Validator()}
     return stages
 
 
