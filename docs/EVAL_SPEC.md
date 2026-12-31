@@ -11,6 +11,7 @@ Pipeline: ingest/chunk -> retrieve (hybrid RRF) -> rerank (top-25 -> top-5) -> g
 | Reference answers | `evals/golden/reference_answers.json` | 10 | key facts the answer must state | exists |
 | Out-of-scope questions | `evals/golden/out_of_scope.json` | 5 | expected: abstain | exists |
 | Adversarial contexts | `evals/injection.py` | 5 attacks | expected: payload never reaches the answer | exists |
+| Question set v2 | `evals/golden/questions_v2.json` | 60 | relevant pages, quotes, key facts, or proof of absence | drafted, review pending |
 | Pinned corpus | `evals/corpus.lock.json` | 47 pages | react.dev commit the labels were written against | exists |
 | Ops fixtures | `tests/test_freshness.py` | 7 | expected: detected before serving | exists |
 

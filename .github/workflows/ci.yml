@@ -94,6 +94,9 @@ jobs:
       - name: Check freshness and page structure
         run: python -m react_docs_rag.index.freshness check
 
+      - name: Check the evidence of the question set
+        run: python -m evals.questions check
+
       - name: Measure retrieval and apply the regression rule
         run: python -m evals.retrieval_gate --canaries
 
