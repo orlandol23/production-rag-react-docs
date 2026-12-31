@@ -11,6 +11,7 @@ Pipeline: ingest/chunk -> retrieve (hybrid RRF) -> rerank (top-25 -> top-5) -> g
 | Reference answers | `reference_answers.json` | 10 | key facts the answer must state | exists |
 | Out-of-scope questions | `out_of_scope.json` | 5 | expected: abstain | exists |
 | Adversarial contexts | `injection_test.py` | 5 attacks | expected: payload never reaches the answer | exists |
+| Pinned corpus | `evals/corpus.lock.json` | 47 pages | react.dev commit the labels were written against | exists |
 | Ops fixtures | `test_ops.py` | 7 | expected: detected before serving | exists |
 
 ## Metrics by stage
@@ -39,8 +40,24 @@ Pipeline: ingest/chunk -> retrieve (hybrid RRF) -> rerank (top-25 -> top-5) -> g
 
 ## Regression rule
 
-A change (chunking, retrieval, rerank, prompt, guardrail) is kept only if no threshold above is
-broken and no "no regression" metric drops versus the stored baseline run on the same datasets.
+Implemented once, in `evals/regression.py`, and used by `compare_runs.py` and the CI gate.
+A change (chunking, retrieval, rerank, prompt, guardrail) is rejected when it:
+
+- breaks a threshold that the stored baseline passes,
+- is worse on a threshold metric that the baseline already fails, or
+- drops a "no regression" metric by more than 0.02.
+
+The 0.02 margin is smaller than one lost query on hit@5 (1/32 = 0.031) and than one answer falling
+from rank 1 to rank 3 on MRR@5 (0.021), so a real loss is never absorbed. The two changes rejected
+before the margin existed are still rejected; a test in `test_retrieval_gate.py` keeps it that way.
+
+## Which layer runs where
+
+| Layer | Needs | Runs | Blocks |
+|---|---|---|---|
+| Unit tests | nothing | every pull request | yes |
+| Retrieval, context and confidence gate | pinned corpus, embedding model and reranker on CPU | every pull request (`evals/retrieval_gate.py`) | yes |
+| Generation, abstention and guardrails | the language model | by hand (`eval_suite.py`) | by `compare_runs.py` |
 
 ## Operational tests (`test_ops.py`, `ops_checks.py`)
 

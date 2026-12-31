@@ -1,0 +1,9 @@
+# Exact versions behind the retrieval baseline (evals/baselines/retrieval.json).
+# requirements.txt stays open for day-to-day use; CI and baseline updates use this file.
+# CPU build of PyTorch: add --extra-index-url https://download.pytorch.org/whl/cpu
+sentence-transformers==6.3.0
+transformers==5.27.1
+torch==2.16.0
+numpy==2.6.0
+rank-bm25==0.2.2
+langchain-text-splitters==1.2.0
