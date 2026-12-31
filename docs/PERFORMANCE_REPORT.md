@@ -1,5 +1,8 @@
 # Latency, cost and quality
 
+> **2026-12-31:** the default is now eight chunks with neighbours ([ADR-004](ADR-004-wider-context.md)).
+> The latency and token numbers below describe the November configuration.
+
 Hardware: one desktop; LLM `qwen2.5:7b` on the GPU via Ollama; embeddings, BM25 and cross-encoder on CPU.
 Scripts: `python -m experiments.latency profile`, `python -m experiments.latency experiments`, `evals/suite.py`, `evals/compare_runs.py`.
 
@@ -73,6 +76,9 @@ model abstained. The latency experiment alone could not show this cost.
 
 Key-fact coverage stays below 0.70 in every configuration, rising only from 0.58 to 0.65 with
 more context. Retrieval knobs do not fix it; the next lever is generation (prompt or model).
+
+> **Correction, 2026-12-31.** That conclusion did not survive sentence-level labels: five chunks often leave out the
+> paragraph that answers, although they come from the right page. See [ANSWER_QUALITY_REPORT](ANSWER_QUALITY_REPORT.md).
 
 ## Limits
 

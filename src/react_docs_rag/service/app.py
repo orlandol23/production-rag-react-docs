@@ -19,7 +19,7 @@ from pydantic import BaseModel, Field
 from ..generation.answer import OLLAMA_URL
 from ..index.freshness import CORPUS_DIR, FINGERPRINT, check_freshness, check_sync, fingerprint
 from ..pipeline.orchestrator import Orchestrator
-from ..pipeline.stages import Generator, Reranker, Retriever, Validator
+from ..pipeline.run import build
 from ..pipeline.tracing import TRACE_DIR
 from ..retrieval.rerank import RerankPipeline
 from .config import load_settings
@@ -73,8 +73,7 @@ async def lifespan(app: FastAPI):
     state.update(
         settings=settings, chunks_by_id={c["chunk_id"]: c for c in pipe.chunks}, pipe=pipe,
         orchestrator=Orchestrator(
-            Retriever(pipe.embedder, pipe.bm25, pipe.vectors, pipe.chunks), Reranker(pipe.reranker),
-            Generator(), Validator(), low_confidence=settings.low_confidence,
+            **build(pipe, widen=settings.widen_context), low_confidence=settings.low_confidence,
             pool_n=settings.pool_n, k=settings.k, use_reranker=settings.rerank_enabled),
         cache=OrderedDict(),
     )

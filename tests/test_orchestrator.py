@@ -6,6 +6,7 @@ import pytest
 from react_docs_rag.pipeline import tracing
 from react_docs_rag.pipeline.contracts import Candidate, Context, Draft, RetrievalResult, Sentence, Validation
 from react_docs_rag.pipeline.orchestrator import Orchestrator
+from react_docs_rag.pipeline.stages import Validator as RealValidator
 
 CANDIDATES = tuple(Candidate(f"page::{i}", "page", "Section", f"text {i}", i) for i in range(1, 8))
 CLAIM = (Sentence("Return a cleanup function.", ("S1",)),)
@@ -107,7 +108,7 @@ def test_withheld_answer_never_reaches_the_user():
 def test_degraded_modes_tell_the_user():
     assert "simplified retrieval" in run(reranker=Reranker(error=RuntimeError("down"))).notice
     down = run(generator=Generator(error=ConnectionError("down")))
-    assert len(down.sources) == 5 and "unavailable" in down.notice
+    assert len(down.sources) == len(CANDIDATES) and "unavailable" in down.notice
 
 
 def test_trace_records_the_path_and_the_error(trace_dir):
@@ -116,3 +117,12 @@ def test_trace_records_the_path_and_the_error(trace_dir):
     assert [r.get("stage") for r in records[1:]] == ["retrieve", "rerank", "fallback", "generate", "validate", "final"]
     assert records[2]["status"] == "error" and "down" in records[2]["error"]
     assert "text 1" not in json.dumps(records)  # chunk text stays out of the logs
+
+
+def test_wrong_label_is_corrected_without_a_second_generation():
+    pages = tuple(Candidate(f"page::{i}", "page", "Section", text, i)
+                  for i, text in enumerate(["Keys identify list items.", CLAIM[0].text], 1))
+    generator = Generator()  # always cites S1
+    answer = run(retriever=Retriever(pages), generator=generator, validator=RealValidator())
+    assert answer.sentences[0].citations == ("S2",)
+    assert generator.strict_flags == [False]

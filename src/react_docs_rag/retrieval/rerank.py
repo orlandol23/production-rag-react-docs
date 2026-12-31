@@ -13,11 +13,12 @@ import time
 
 import numpy as np
 
-from ..defaults import CHUNK_STRATEGY, DATA, RERANKER
+from ..defaults import CHUNK_STRATEGY, CONTEXT_K, DATA, POOL_N, RERANKER, WIDEN_CONTEXT
 from ..files import load_json, load_jsonl
 from ..models import load_embedder, load_reranker
 from .fusion import rrf
 from .lexical import BM25Index
+from .neighbours import NeighbourExpander
 
 
 class RerankPipeline:
@@ -30,6 +31,7 @@ class RerankPipeline:
         self.embedder = load_embedder(manifest["model"])
         self.bm25 = BM25Index(self.chunks)
         self.reranker = load_reranker(reranker_name)
+        self.expander = NeighbourExpander(self.chunks, {d["doc_id"]: d["text"] for d in load_jsonl(DATA / "docs.jsonl")})
 
     def candidates(self, query: str, n: int) -> np.ndarray:
         """Stage 1: chunk indices of the top-N hybrid (RRF) candidates, best first."""
@@ -61,6 +63,14 @@ class RerankPipeline:
             "ms_rerank": (t2 - t1) * 1000,
             "pairs_scored": len(pool),
         }
+
+    def context(self, query: str, n: int = POOL_N, k: int = CONTEXT_K, widen: bool = WIDEN_CONTEXT) -> list:
+        """What the generator reads: the top-K hits, each with its neighbours unless `widen` is off."""
+        hits = self.search(query, n, k)["after"]
+        if not widen:
+            return hits
+        texts = self.expander.texts([hit["chunk_id"] for hit in hits])
+        return [{**hit, "text": texts[hit["chunk_id"]]} for hit in hits if hit["chunk_id"] in texts]
 
     def _hit(self, i: int, **extra) -> dict:
         c = self.chunks[i]

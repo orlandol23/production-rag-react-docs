@@ -27,6 +27,9 @@ Supported = at least 60% of the sentence's content tokens appear in the cited so
 Failure examples covered by tests: missing citation, invented label (S7), invented fact,
 citation pointing to the wrong source, absolute claim not in the source, abstain flag with an answer.
 
+Since 2026-12-31 a right claim with the wrong label is corrected before it is judged
+([ADR-003](ADR-003-correct-citations-before-retry.md)).
+
 On the 6 real answers all checks passed, including the two weak answers above.
 **Grounded is not the same as useful:** a copying model passes a lexical support check while
 missing the point of the question. Catching that needs a relevance or completeness check

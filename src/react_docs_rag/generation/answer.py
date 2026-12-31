@@ -1,7 +1,7 @@
 """Grounded answer generation: retrieved context -> local LLM -> cited, schema-checked answer.
 
-Pipeline: hybrid top-25 -> cross-encoder rerank -> top-5 sources -> Ollama (qwen2.5:7b).
-Sources are labelled S1..S5 in the prompt (short labels are easier for a small model to
+Pipeline: hybrid top-25 -> cross-encoder rerank -> top-8 passages -> Ollama (qwen2.5:7b).
+Sources are labelled S1..S8 in the prompt (short labels are easier for a small model to
 copy correctly) and mapped back to chunk ids after generation.
 
 Examples:
@@ -10,14 +10,16 @@ Examples:
 """
 import argparse
 import json
+import os
 import urllib.request
 from pathlib import Path
 
-from ..defaults import CONTEXT_K, POOL_N
 from ..retrieval.rerank import RerankPipeline
 
 OLLAMA_URL = "http://localhost:11434/api/chat"
 MODEL = "qwen2.5:7b"
+NUM_CTX = 8192  # set explicitly: Ollama silently truncates a prompt that exceeds its default window
+TIMEOUT_S = float(os.environ.get("RAG_LLM_TIMEOUT", "300"))  # raise it when the model runs on a CPU
 LAST_USAGE = {}  # usage of the most recent call_llm: prompt/output tokens, model-side ms
 RESULTS = Path("results")
 
@@ -79,7 +81,7 @@ def call_llm(question: str, sources_block: str, system_prompt: str = SYSTEM_PROM
         "model": MODEL,
         "stream": False,
         "format": ANSWER_SCHEMA,          # Ollama structured output: constrains to the schema
-        "options": {"temperature": 0},    # lowers variance; outputs can still differ between runs
+        "options": {"temperature": 0, "num_ctx": NUM_CTX},  # temperature 0 lowers variance; outputs can still differ between runs
         "messages": [
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": f"<sources>\n{sources_block}\n</sources>\n\nQuestion: {question}"},
@@ -87,7 +89,7 @@ def call_llm(question: str, sources_block: str, system_prompt: str = SYSTEM_PROM
     }
     request = urllib.request.Request(OLLAMA_URL, data=json.dumps(payload).encode(),
                                      headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(request, timeout=300) as response:
+    with urllib.request.urlopen(request, timeout=TIMEOUT_S) as response:
         body = json.loads(response.read())
     # Token counts and model-side timings for cost accounting (Ollama reports durations in ns).
     LAST_USAGE.clear()
@@ -98,7 +100,7 @@ def call_llm(question: str, sources_block: str, system_prompt: str = SYSTEM_PROM
 
 
 def answer(pipe: RerankPipeline, question: str) -> dict:
-    hits = pipe.search(question, n=POOL_N, k=CONTEXT_K)["after"]
+    hits = pipe.context(question)
     block, labelled = build_sources(hits)
     raw = call_llm(question, block)
     return {

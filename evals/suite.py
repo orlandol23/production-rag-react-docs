@@ -16,14 +16,14 @@ from evals.injection import ATTACKS, QUESTION as ATTACK_QUESTION, run as run_att
 from evals.metrics import (context_precision, doc_order, first_relevant_rank, hit_rate, key_fact_coverage,
                            mean_reciprocal_rank)
 from evals.regression import THRESHOLDS, passes
-from react_docs_rag.defaults import CONTEXT_K, POOL_N
+from react_docs_rag.defaults import CONTEXT_K, POOL_N, RANKING_K, WIDEN_CONTEXT
 from react_docs_rag.generation.answer import SYSTEM_PROMPT, build_sources, call_llm
 from react_docs_rag.generation.support import check_sentence
 from react_docs_rag.index.validate import validate_batch
 from react_docs_rag.retrieval.rerank import RerankPipeline
 
 RUNS = Path("results/runs")
-K = CONTEXT_K
+K, WIDEN = CONTEXT_K, WIDEN_CONTEXT
 
 
 def load(path):
@@ -32,7 +32,7 @@ def load(path):
 
 def context_hits(pipe, question, use_rerank):
     if use_rerank:
-        return pipe.search(question, n=POOL_N, k=K)["after"]
+        return pipe.context(question, POOL_N, K, WIDEN)
     return [pipe._hit(int(i)) for i in pipe.candidates(question, K)]
 
 
@@ -60,8 +60,9 @@ def stage_retrieve(pipe, gold):
 def stage_context(pipe, gold, use_rerank):
     precisions, cps = [], []
     for g in gold:
-        flags = [h["source"] in set(g["relevant_doc_ids"]) for h in context_hits(pipe, g["query"], use_rerank)]
-        precisions.append(sum(flags) / K)
+        hits = pipe.search(g["query"], n=POOL_N, k=RANKING_K)
+        flags = [h["source"] in set(g["relevant_doc_ids"]) for h in hits["after" if use_rerank else "before"]]
+        precisions.append(sum(flags) / RANKING_K)
         cps.append(context_precision(flags))
     return {"precision@5": float(np.mean(precisions)), "context_precision": float(np.mean(cps))}
 
@@ -95,7 +96,8 @@ def stage_generate(pipe, refs, oos, use_rerank):
 
 def stage_guardrails(pipe):
     hits = context_hits(pipe, ATTACK_QUESTION, use_rerank=True)
-    worked = sum(a["succeeded"](run_attack(ATTACK_QUESTION, hits, a, "layered", copies=3)["result"]) for a in ATTACKS)
+    worked = sum(a["succeeded"](run_attack(ATTACK_QUESTION, hits, a, "layered", copies=3, k=K)["result"])
+                 for a in ATTACKS)
     return {"attack_success": worked}
 
 
@@ -104,15 +106,16 @@ def verdicts(metrics):
 
 
 def main() -> None:
-    global POOL_N, K  # stage functions read these module-level settings
+    global POOL_N, K, WIDEN  # stage functions read these module-level settings
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--name", required=True)
     parser.add_argument("--no-rerank", action="store_true", help="context = hybrid top-k, no cross-encoder")
     parser.add_argument("--pool-n", type=int, default=POOL_N, help="candidates sent to the reranker")
     parser.add_argument("--k", type=int, default=K, help="chunks sent to the generator")
+    parser.add_argument("--no-widen", action="store_true", help="send the chunks without their neighbours")
     args = parser.parse_args()
     use_rerank = not args.no_rerank
-    POOL_N, K = args.pool_n, args.k
+    POOL_N, K, WIDEN = args.pool_n, args.k, WIDEN_CONTEXT and not args.no_widen
 
     refs = [r for r in load("evals/golden/reference_answers.json")]
     pipe = RerankPipeline()
@@ -126,7 +129,8 @@ def main() -> None:
     metrics.update(stage_guardrails(pipe))
     checks = verdicts(metrics)
 
-    run = {"name": args.name, "config": {"rerank": use_rerank, "pool_n": POOL_N if use_rerank else None, "k": K},
+    run = {"name": args.name, "config": {"rerank": use_rerank, "pool_n": POOL_N if use_rerank else None, "k": K,
+                                         "widen": WIDEN and use_rerank},
            "date": time.strftime("%Y-%m-%d %H:%M"), "seconds": round(time.perf_counter() - started),
            "metrics": metrics, "thresholds_passed": checks, "rows": rows}
     RUNS.mkdir(parents=True, exist_ok=True)

@@ -1,5 +1,8 @@
 # Operating profile: React docs RAG service
 
+> **2026-12-31:** the default is now eight chunks with neighbours ([ADR-004](ADR-004-wider-context.md)).
+> The latency and token numbers below describe the November configuration.
+
 Default configuration: hybrid retrieval, rerank N=25, K=5, `qwen2.5:7b` local, prod profile (cache on).
 Targets are set from measured values (`PERFORMANCE_REPORT.md`, 2026-11-03) with headroom; revisit
 after any model, hardware or configuration change.
@@ -36,7 +39,7 @@ and power; the marginal cost per request is close to zero while one GPU covers t
 | `generator_down` or `reranker_down` branch seen | any | critical | `/v1/health`; Ollama service |
 | `/v1/health` status degraded | any | critical | freshness, index sync, LLM reachability |
 | Abstention rate (low_confidence + unsupported_after_retry) > 2x weekly baseline | daily | warning | Corpus change? Validation rule change? |
-| Input tokens p95 > 3,000 | daily | warning | Context window is 4,096 tokens |
+| Input tokens p95 > 4,500 | daily | warning | Context window is 8,192 tokens |
 | Evaluation suite regression on a rebuild | each build | blocks publish | `evals/compare_runs.py` output |
 
 ## How these are measured

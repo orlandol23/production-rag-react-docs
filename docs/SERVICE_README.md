@@ -74,7 +74,8 @@ or the LLM is unreachable. Freshness reports counts of stale, added and removed 
 |---|---|---|---|
 | `RAG_RERANK_ENABLED` | true | true | Cross-encoder stage on or off |
 | `RAG_POOL_N` | 25 | 25 | Candidates sent to the reranker |
-| `RAG_K` | 5 | 5 | Chunks sent to the LLM |
+| `RAG_K` | 8 | 8 | Chunks sent to the LLM |
+| `RAG_WIDEN_CONTEXT` | true | true | Send each chunk with its neighbours from the same section |
 | `RAG_LOW_CONFIDENCE` | -2.5 | -2.5 | Abstain below this rerank logit |
 | `RAG_CACHE_ENABLED` | false | true | Response cache |
 | `RAG_CACHE_SIZE` | 0 | 512 | LRU entries |

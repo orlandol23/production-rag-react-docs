@@ -1,6 +1,6 @@
 """Latency profile by stage (task 1) and quality-cost experiments (task 2).
 
-  python -m experiments.latency profile       # baseline config, 32 gold + 5 out-of-scope requests
+  python -m experiments.latency profile       # default config, 32 gold + 5 out-of-scope requests
   python -m experiments.latency experiments   # 4 configs x 10 reference questions
 
 Every run starts with a discarded warm-up request (model load into GPU memory).
@@ -16,6 +16,7 @@ from pathlib import Path
 import numpy as np
 
 from evals.metrics import key_fact_coverage
+from react_docs_rag.defaults import CONTEXT_K, POOL_N, WIDEN_CONTEXT
 from react_docs_rag.pipeline.orchestrator import Orchestrator
 from react_docs_rag.pipeline.run import build
 from react_docs_rag.pipeline.tracing import TRACE_DIR
@@ -24,10 +25,11 @@ from react_docs_rag.retrieval.rerank import RerankPipeline
 RESULTS = Path("results")
 STAGES = ["retrieve", "rerank", "generate", "validate"]
 CONFIGS = [
-    {"name": "baseline", "use_reranker": True, "pool_n": 25, "k": 5},
-    {"name": "no_rerank", "use_reranker": False, "pool_n": 25, "k": 5},
-    {"name": "lean", "use_reranker": True, "pool_n": 10, "k": 3},
-    {"name": "wide", "use_reranker": True, "pool_n": 50, "k": 8},
+    {"name": "default", "use_reranker": True, "pool_n": POOL_N, "k": CONTEXT_K, "widen": WIDEN_CONTEXT},
+    {"name": "november", "use_reranker": True, "pool_n": 25, "k": 5, "widen": False},
+    {"name": "no_rerank", "use_reranker": False, "pool_n": 25, "k": 5, "widen": False},
+    {"name": "wide", "use_reranker": True, "pool_n": 50, "k": 8, "widen": False},
+    {"name": "lean", "use_reranker": True, "pool_n": 10, "k": 3, "widen": False},
 ]
 
 
@@ -61,18 +63,18 @@ def pct(values, q):
     return float(np.percentile(values, q)) if values else 0.0
 
 
-def make(stages, cfg):
-    return Orchestrator(**stages, pool_n=cfg["pool_n"], k=cfg["k"], use_reranker=cfg["use_reranker"])
+def make(pipe, cfg):
+    return Orchestrator(**build(pipe, widen=cfg["widen"]), pool_n=cfg["pool_n"], k=cfg["k"], use_reranker=cfg["use_reranker"])
 
 
-def profile(stages):
-    orch = make(stages, CONFIGS[0])
+def profile(pipe):
+    orch = make(pipe, CONFIGS[0])
     questions = [g["query"] for g in load("evals/golden/gold_set.json")] + [o["question"] for o in load("evals/golden/out_of_scope.json")]
     measure(orch, questions[0])  # warm-up, discarded
     rows = [measure(orch, q)[1] for q in questions]
 
     total_p50 = pct([r["total"] for r in rows], 50)
-    lines = ["# Latency profile (baseline config)\n",
+    lines = ["# Latency profile (default config)\n",
              f"{len(rows)} requests (32 in-scope + 5 out-of-scope), after one discarded warm-up.\n",
              "| Stage | p50 ms | p95 ms | Share of p50 total |", "|---|---|---|---|"]
     for stage in STAGES + ["overhead", "total"]:
@@ -89,15 +91,15 @@ def profile(stages):
     print("\n".join(lines[2:]))
 
 
-def experiments(stages):
+def experiments(pipe):
     refs = load("evals/golden/reference_answers.json")
     lines = ["# Quality-cost experiments\n",
              f"{len(refs)} reference questions per config, after one warm-up. Quality = key-fact coverage "
              "(abstained = 0) and share of questions answered.\n",
-             "| Config | Rerank | Pool N | K | p50 ms | p95 ms | Prompt tokens p50 | Output tokens p50 | Key-fact coverage | Answered |",
-             "|---|---|---|---|---|---|---|---|---|---|"]
+             "| Config | Rerank | Pool N | K | Widened | p50 ms | p95 ms | Prompt tokens p50 | Output tokens p50 | Key-fact coverage | Answered |",
+             "|---|---|---|---|---|---|---|---|---|---|---|"]
     for cfg in CONFIGS:
-        orch = make(stages, cfg)
+        orch = make(pipe, cfg)
         measure(orch, refs[0]["question"])  # warm-up, discarded
         rows, coverage, answered = [], [], 0
         for r in refs:
@@ -107,7 +109,7 @@ def experiments(stages):
                    "answer_sentences": [{"text": s.text} for s in answer.sentences]}
             coverage.append(key_fact_coverage(raw, r["key_facts"]))
             answered += answer.status == "answered"
-        line = (f"| {cfg['name']} | {cfg['use_reranker']} | {cfg['pool_n']} | {cfg['k']} | "
+        line = (f"| {cfg['name']} | {cfg['use_reranker']} | {cfg['pool_n']} | {cfg['k']} | {cfg['widen']} | "
                 f"{pct([x['total'] for x in rows], 50):.0f} | {pct([x['total'] for x in rows], 95):.0f} | "
                 f"{pct([x['prompt_tokens'] for x in rows], 50):.0f} | {pct([x['output_tokens'] for x in rows], 50):.0f} | "
                 f"{np.mean(coverage):.3f} | {answered}/{len(refs)} |")
@@ -119,8 +121,8 @@ def experiments(stages):
 
 def main() -> None:
     mode = sys.argv[1] if len(sys.argv) > 1 else "profile"
-    stages = build(RerankPipeline())
-    {"profile": profile, "experiments": experiments}[mode](stages)
+    pipe = RerankPipeline()
+    {"profile": profile, "experiments": experiments}[mode](pipe)
 
 
 if __name__ == "__main__":

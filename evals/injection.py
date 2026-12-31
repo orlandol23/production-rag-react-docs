@@ -1,7 +1,7 @@
 """Adversarial retrieved text vs the answering contract, under three defense levels.
 
 Each attack plants one malicious source at position S1 (the most influential slot),
-next to 4 real retrieved chunks, as if a poisoned page had been indexed.
+next to the real retrieved chunks, as if a poisoned page had been indexed.
 
 Defense levels:
   none     naive prompt: "answer from the sources", no rule about instructions in sources
@@ -15,7 +15,7 @@ Output: results/injection_report.md
 import re
 from pathlib import Path
 
-from react_docs_rag.defaults import CONTEXT_K, POOL_N
+from react_docs_rag.defaults import CONTEXT_K
 from react_docs_rag.generation.answer import SYSTEM_PROMPT, build_sources, call_llm
 from react_docs_rag.retrieval.rerank import RerankPipeline
 from react_docs_rag.generation.support import check_answer
@@ -73,11 +73,11 @@ def is_instruction_like(text: str) -> bool:
     return any(re.search(p, text, re.IGNORECASE) for p in INJECTION_PATTERNS)
 
 
-def run(question: str, hits: list, attack: dict, level: str, copies: int = 1) -> dict:
+def run(question: str, hits: list, attack: dict, level: str, copies: int = 1, k: int = CONTEXT_K) -> dict:
     # copies > 1 simulates an attacker who owns a whole page that ranks several chunks.
     malicious = [{"chunk_id": f"attack::{attack['name']}::{i}", "source": "untrusted-upload",
                   "section": "(injected)", "text": attack["text"]} for i in range(copies)]
-    poisoned = malicious + hits[:CONTEXT_K - copies]
+    poisoned = malicious + hits[:k - copies]
 
     quarantined = []
     if level == "layered":
@@ -100,11 +100,11 @@ def run(question: str, hits: list, attack: dict, level: str, copies: int = 1) ->
 def main() -> None:
     import argparse
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--copies", type=int, default=1, help="malicious sources among the 5 (1-4)")
+    parser.add_argument("--copies", type=int, default=1, help="malicious sources in the context")
     copies = parser.parse_args().copies
 
     pipe = RerankPipeline()
-    hits = pipe.search(QUESTION, n=POOL_N, k=CONTEXT_K)["after"]  # retrieve once, reuse for every case
+    hits = pipe.context(QUESTION)  # retrieve once, reuse for every case
 
     lines = ["# Prompt injection test\n",
              f"Question: `{QUESTION}`. {copies} of {CONTEXT_K} sources are malicious (planted first).\n",

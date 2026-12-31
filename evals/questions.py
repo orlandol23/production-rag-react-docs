@@ -21,8 +21,8 @@ from react_docs_rag.files import load_json
 
 QUESTIONS = Path("evals/golden/questions_v2.json")
 REVIEW = Path("evals/golden/review_v2.json")
-PAGE_TEMPLATE = Path("evals/review/template.html")
-PAGE = Path("evals/review/index.html")
+REVIEW_DIR = Path("evals/review")
+PAGE = REVIEW_DIR / "index.html"
 
 DECISIONS = ("ok", "change", "drop")
 
@@ -95,10 +95,16 @@ def status() -> int:
     return 0
 
 
+def fill_template(name: str, items: list) -> str:
+    """A self-contained page: items and styles are written into the HTML, so it opens from disk."""
+    data = json.dumps([{**item, "content_hash": content_hash(item)} for item in items], ensure_ascii=False)
+    template = (REVIEW_DIR / f"{name}.template.html").read_text(encoding="utf-8")
+    style = (REVIEW_DIR / "style.css").read_text(encoding="utf-8")
+    return template.replace("/*STYLE*/", style).replace("/*ITEMS*/[]", data.replace("</", "<\\/"))
+
+
 def render_page() -> str:
-    items = [{**q, "content_hash": content_hash(q)} for q in load_json(QUESTIONS)]
-    data = json.dumps(items, ensure_ascii=False).replace("</", "<\\/")
-    return PAGE_TEMPLATE.read_text(encoding="utf-8").replace("/*QUESTIONS*/[]", data)
+    return fill_template("questions", load_json(QUESTIONS))
 
 
 def page() -> int:

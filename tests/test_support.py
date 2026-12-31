@@ -1,5 +1,7 @@
 """Supported and unsupported outputs, with one test per failure rule."""
-from react_docs_rag.generation.support import check_answer, check_sentence
+import pytest
+
+from react_docs_rag.generation.support import blocking_issues, check_answer, check_sentence, correct_citation
 
 SOURCES = {
     "S1": {"text": "Some Effects need to clean up. Return a cleanup function from your Effect "
@@ -50,3 +52,22 @@ def test_clean_abstention_passes():
     result = {"question": "q", "abstained": True, "abstain_reason": "not in sources",
               "answer_sentences": [], "sources": SOURCES}
     assert check_answer(result)["passed"]
+
+
+@pytest.mark.parametrize("citations", [["S1"], [], ["S7"]])
+def test_right_claim_with_the_wrong_label_gets_the_source_that_states_it(citations):
+    claim = {"text": "flushSync forces React to update the DOM synchronously.", "citations": citations}
+    corrected = correct_citation(claim, SOURCES)
+    assert corrected["citations"] == ["S2"] and not blocking_issues(corrected, SOURCES)
+
+
+def test_correction_leaves_good_citations_and_invented_claims_alone():
+    good = {"text": "Return a cleanup function from your Effect.", "citations": ["S1"]}
+    invented = {"text": "Effects run inside a Web Worker thread managed by the browser scheduler.", "citations": ["S1"]}
+    assert correct_citation(good, SOURCES) is good
+    assert correct_citation(invented, SOURCES) is invented
+
+
+def test_correction_needs_one_source_that_states_the_claim_not_a_mix():
+    mixed = {"text": "flushSync wrapped code disconnect chat server cleanup", "citations": []}
+    assert correct_citation(mixed, SOURCES) is mixed

@@ -18,10 +18,10 @@ from pathlib import Path
 
 import numpy as np
 
-from evals.metrics import context_precision, doc_order, first_relevant_rank, hit_rate, mean_reciprocal_rank
+from evals.metrics import context_precision, doc_order, evidence_recall, first_relevant_rank, hit_rate, mean_reciprocal_rank
 from evals.questions import load_questions
 from evals.regression import compare
-from react_docs_rag.defaults import CONTEXT_K, CORPUS_DIR, LOW_CONFIDENCE, POOL_N
+from react_docs_rag.defaults import CORPUS_DIR, LOW_CONFIDENCE, POOL_N, RANKING_K
 from react_docs_rag.index.freshness import fingerprint
 from react_docs_rag.index.validate import validate_batch
 from react_docs_rag.retrieval.rerank import RerankPipeline
@@ -36,7 +36,7 @@ EXIT_REJECTED, EXIT_WRONG_CORPUS, EXIT_BLIND_GATE = 1, 2, 3
 @dataclass(frozen=True)
 class Config:
     pool_n: int = POOL_N
-    k: int = CONTEXT_K
+    k: int = RANKING_K
     use_bm25: bool = True
     use_reranker: bool = True
     vector_shift: int = 0  # simulates an index whose vectors no longer match their chunks
@@ -161,6 +161,9 @@ def measure_question_set(pipe) -> dict:
     answerable = [{"query_id": q["id"], "query": q["question"], "relevant_doc_ids": q["relevant_pages"]}
                   for q in selected if q["answerable"]]
     run = measure(pipe, answerable, [q for q in selected if not q["answerable"]])
+    found = [evidence_recall([e["quote"] for e in q["evidence"]], [hit["text"] for hit in pipe.context(q["question"])])
+             for q in selected if q["answerable"]]
+    run["metrics"]["evidence_in_context"] = round(float(np.mean(found)), 4)
     return {**run, "reviewed": sum(q["review"] == "ok" for q in selected), "questions": len(selected)}
 
 

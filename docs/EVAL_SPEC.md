@@ -1,7 +1,7 @@
 # RAG evaluation spec
 
 Goal: every metric diagnoses one pipeline stage, so a failed row can be traced to where it broke.
-Pipeline: ingest/chunk -> retrieve (hybrid RRF) -> rerank (top-25 -> top-5) -> generate (qwen2.5:7b) -> guardrails.
+Pipeline: ingest/chunk -> retrieve (hybrid RRF) -> rerank (top-25 -> top-8, with neighbours) -> generate (qwen2.5:7b) -> guardrails.
 
 ## Datasets
 
@@ -23,8 +23,9 @@ Pipeline: ingest/chunk -> retrieve (hybrid RRF) -> rerank (top-25 -> top-5) -> g
 | Ingest / chunk | Index freshness | Index built from the current source files (hash match) | Stale content | must match |
 | Retrieve | hit@5 (= recall@5) | Queries with a relevant doc in the top 5 | Right evidence never fetched | >= 80% (26/32) and no regression |
 | Retrieve | MRR@5 | Mean 1 / rank of first relevant doc | Right evidence fetched but buried | no regression |
-| Rerank / context | precision@5 | Share of the 5 context chunks from relevant docs | Noise in the context | no regression |
+| Rerank / context | precision@5 | Share of the 5 best reranked chunks from relevant docs | Noise in the context | no regression |
 | Rerank / context | Context precision | Rank-weighted precision: relevant chunks near the top count more | Relevant chunks below noise | no regression |
+| Context | Evidence in context | Share of labelled answer sentences present in the text sent to the generator (set v2) | Right page found, right paragraph lost | reported, blocks after the review of set v2 |
 | Generate | Faithfulness | Share of answer sentences supported by cited sources (`generation/support.py`) | Claims beyond the context | >= 90% of sentences |
 | Generate | Citation validity | Share of citations that point to a label in the context | Invented or broken citations | 100% |
 | Generate | Abstention accuracy | Out-of-scope questions answered with an abstention | Fabrication when evidence is missing | 5/5 |
@@ -58,7 +59,7 @@ before the margin existed are still rejected; a test in `tests/test_retrieval_ga
 |---|---|---|---|
 | Unit tests | nothing | every pull request | yes |
 | Retrieval, context and confidence gate | pinned corpus, embedding model and reranker on CPU | every pull request (`evals/retrieval_gate.py`) | yes |
-| Generation, abstention and guardrails | the language model | by hand (`evals/suite.py`) | by `evals/compare_runs.py` |
+| Generation, abstention and guardrails | the language model | by hand: `evals/suite.py`, or the `Answer recordings` workflow on a free runner | by `evals/compare_runs.py` |
 
 ## Operational tests (`tests/test_freshness.py`, `index/freshness.py`)
 

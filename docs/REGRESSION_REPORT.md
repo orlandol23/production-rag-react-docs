@@ -29,7 +29,8 @@ generated answers above the faithfulness bar.
 
 - **Key-fact coverage fails in both runs** (0.583 and 0.650 vs 0.70). Context is good and
   answers are faithful but incomplete, which the triage order tags as a **generate** problem.
-  This is the failure the earlier layers could not see.
+  This is the failure the earlier layers could not see. *(Corrected on 2026-12-31: the context is
+  part of the cause. See [ANSWER_QUALITY_REPORT](ANSWER_QUALITY_REPORT.md).)*
 - Coverage was higher without the reranker. Hypothesis, not verified: the reranker
   concentrates the five chunks on one page, so the answer misses facts from a second page.
   With 10 questions, the difference is under one fact per question.
