@@ -28,16 +28,17 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
-      # Only what the tests import. The full requirements.txt pulls PyTorch.
+      # Models are loaded lazily, so the tests run without PyTorch.
       - name: Install test dependencies
-        run: python -m pip install numpy rank-bm25 pytest
+        run: |
+          python -m pip install numpy rank-bm25 pytest
+          python -m pip install --no-deps .
 
       - name: Compile every module
-        run: python -m compileall -q .
+        run: python -m compileall -q src evals experiments tests
 
-      # Explicit names: injection_test.py is an experiment that needs Ollama.
       - name: Test
-        run: python -m pytest -q test_ops.py test_retrieval_gate.py test_support_check.py test_validate_chunks.py
+        run: python -m pytest -q
 
   retrieval:
     name: Retrieval gate
@@ -72,32 +73,26 @@ jobs:
           cache-dependency-path: app/requirements-eval.txt
 
       - name: Install the evaluation stack (CPU)
-        run: python -m pip install -r requirements-eval.txt --extra-index-url https://download.pytorch.org/whl/cpu
+        run: python -m pip install -e . -c requirements-eval.txt --extra-index-url https://download.pytorch.org/whl/cpu
 
       - uses: actions/cache@v6
         with:
           path: ${{ env.HF_HOME }}
-          key: huggingface-${{ hashFiles('app/ingest.py', 'app/rerank.py') }}
+          key: huggingface-${{ hashFiles('app/src/react_docs_rag/defaults.py') }}
 
       # The key covers everything that shapes the index, so a stale index is never reused.
       - uses: actions/cache@v6
         id: index
         with:
           path: app/data
-          key: index-${{ hashFiles('app/evals/corpus.lock.json', 'app/requirements-eval.txt', 'app/ingest.py', 'app/chunking.py', 'app/eval_chunks.py') }}
+          key: index-${{ hashFiles('app/evals/corpus.lock.json', 'app/requirements-eval.txt', 'app/src/react_docs_rag/defaults.py', 'app/src/react_docs_rag/models.py', 'app/src/react_docs_rag/index/*.py') }}
 
       - name: Build the index
         if: steps.index.outputs.cache-hit != 'true'
-        run: |
-          python ingest.py
-          python chunking.py
-          python eval_chunks.py
-          python ops_checks.py snapshot
-          echo "Difference from the published chunking tables (empty means reproduced):"
-          git --no-pager diff --stat -- results/
+        run: make index
 
       - name: Check freshness and page structure
-        run: python ops_checks.py check
+        run: python -m react_docs_rag.index.freshness check
 
       - name: Measure retrieval and apply the regression rule
         run: python -m evals.retrieval_gate --canaries

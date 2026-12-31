@@ -37,5 +37,5 @@ gates yet: the structure baseline trails whole_doc on both, which later nodes sh
 | Broad topic queries ranking a summary page first | Yes | Known trade-off of chunking; target of reranking |
 | Exact API names ranked below rank 1 | Yes | Known dense-only gap; target of hybrid search |
 | Empty retrieval caused by a filter | Yes | Reported explicitly, never silent |
-| Missing or invalid chunk metadata | No | Blocked by `validate_chunks.py` before embedding |
-| Index out of sync with chunk records | No | `retrieve.py` refuses to run |
+| Missing or invalid chunk metadata | No | Blocked by `index/validate.py` before embedding |
+| Index out of sync with chunk records | No | `retrieval/dense.py` refuses to run |

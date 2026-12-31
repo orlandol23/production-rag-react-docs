@@ -2,7 +2,7 @@
 
 Generator: `qwen2.5:7b` (Ollama, local GPU, temperature 0, JSON-schema output).
 Context: hybrid top-25 -> cross-encoder rerank -> top-5 chunks labelled `S1`..`S5`.
-Contract: `GROUNDING_CONTRACT.md`. Code: `answer.py`, `support_check.py`, `injection_test.py`.
+Contract: `GROUNDING_CONTRACT.md`. Code: `generation/answer.py`, `generation/support.py`, `evals/injection.py`.
 
 ## 1. Grounded answers (`results/grounded_examples.md`)
 
@@ -18,7 +18,7 @@ Contract: `GROUNDING_CONTRACT.md`. Code: `answer.py`, `support_check.py`, `injec
 Every cited label existed. The model is strongly extractive: it copies source sentences,
 including ones that introduce a code block that is not in the answer.
 
-## 2. Support checks (`support_check.py`, 8 tests passing)
+## 2. Support checks (`generation/support.py`, 8 tests passing)
 
 Per sentence: `missing_citation`, `invalid_citation`, `unsupported`, `citation_mismatch`,
 `overstatement`. Per answer: `abstention_conflict`.

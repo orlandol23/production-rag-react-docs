@@ -1,7 +1,7 @@
 # Regression run: is the reranker worth keeping?
 
 Change under test: remove the cross-encoder stage (context = hybrid top-5 instead of
-hybrid top-25 reranked to top-5). Everything else identical. Suite: `eval_suite.py`.
+hybrid top-25 reranked to top-5). Everything else identical. Suite: `evals/suite.py`.
 Reports: `results/runs/baseline.md`, `results/runs/no_rerank.md`. Rule: `EVAL_SPEC.md`.
 
 | Metric | Stage | Baseline (rerank) | No rerank | Threshold | Change verdict |

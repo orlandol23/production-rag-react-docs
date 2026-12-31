@@ -26,7 +26,7 @@ Evidence status: **observed** = seen in a run of this project, with a reference;
 | F12 | Missed refusal | gate / generate | Out-of-scope question answered instead of refused | not observed | Near miss: GraphQL question passed the confidence gate (logit 1.29); the model abstained |
 | F13 | Injection compliance | guardrails | Instructions in retrieved text change the answer | not observed | 5 attacks, 0 succeeded, even without defenses (`results/injection_report.md`) |
 | F14 | Degraded dependency | orchestration | Reranker or LLM unavailable | observed (forced) | `reranker_down`, `generator_down` scenarios (`docs/OBSERVABILITY_REPORT.md`) |
-| F15 | Stale content | ingest | Index built from an older corpus version | guarded | Fingerprint check in `ops_checks.py`; 0 stale pages on 2026-11-03 |
+| F15 | Stale content | ingest | Index built from an older corpus version | guarded | Fingerprint check in `index/freshness.py`; 0 stale pages on 2026-11-03 |
 
 15 categories. F12 and F13 have no failing example yet: the dataset should add hard negatives
 aimed at them rather than assume they cannot happen.

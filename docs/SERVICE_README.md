@@ -9,8 +9,8 @@ Hybrid retrieval (dense + BM25, RRF) -> cross-encoder rerank -> local LLM (qwen2
 ```fish
 pip install fastapi uvicorn python-dotenv
 cp .env.example .env
-python ops_checks.py snapshot          # record the corpus version the index was built from
-uvicorn service.app:app --env-file .env
+python -m react_docs_rag.index.freshness snapshot          # record the corpus version the index was built from
+uvicorn react_docs_rag.service.app:app --env-file .env
 ```
 
 Interactive API docs (generated from the contract below): `http://127.0.0.1:8000/docs`.
@@ -88,7 +88,7 @@ serves a pre-index answer. Only `answered` responses are cached.
 ```mermaid
 flowchart LR
     U[Client] -->|HTTP /v1| API[FastAPI + uvicorn<br/>service/app.py]
-    API --> ORC[Orchestrator<br/>rag_pipeline/]
+    API --> ORC[Orchestrator<br/>pipeline/]
     ORC --> IDX[(Index files<br/>chunks.jsonl + vectors.npy)]
     ORC --> EMB[Embedder + BM25<br/>in process, CPU]
     ORC --> RR[Cross-encoder<br/>in process, CPU]

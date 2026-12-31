@@ -1,7 +1,7 @@
 # Latency, cost and quality
 
 Hardware: one desktop; LLM `qwen2.5:7b` on the GPU via Ollama; embeddings, BM25 and cross-encoder on CPU.
-Scripts: `perf.py profile`, `perf.py experiments`, `eval_suite.py`, `compare_runs.py`.
+Scripts: `python -m experiments.latency profile`, `python -m experiments.latency experiments`, `evals/suite.py`, `evals/compare_runs.py`.
 
 ## 1. Latency profile by stage (baseline: rerank N=25, K=5)
 

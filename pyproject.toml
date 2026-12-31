@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "react-docs-rag"
+version = "1.0.0"
+description = "Question answering over the React docs: hybrid retrieval, reranking, cited answers, measured at every stage"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "langchain-text-splitters",
+    "numpy",
+    "rank-bm25",
+    "sentence-transformers",
+]
+
+[project.optional-dependencies]
+service = ["fastapi", "python-dotenv", "uvicorn"]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]  # tests run from a clone, with or without an install

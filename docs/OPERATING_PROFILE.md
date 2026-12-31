@@ -37,13 +37,13 @@ and power; the marginal cost per request is close to zero while one GPU covers t
 | `/v1/health` status degraded | any | critical | freshness, index sync, LLM reachability |
 | Abstention rate (low_confidence + unsupported_after_retry) > 2x weekly baseline | daily | warning | Corpus change? Validation rule change? |
 | Input tokens p95 > 3,000 | daily | warning | Context window is 4,096 tokens |
-| Evaluation suite regression on a rebuild | each build | blocks publish | `compare_runs.py` output |
+| Evaluation suite regression on a rebuild | each build | blocks publish | `evals/compare_runs.py` output |
 
 ## How these are measured
 
 - Per-request stage timings, branch and token counts come from the JSONL traces
-  (`results/traces/`); `perf.py` aggregates them into p50 and p95.
-- Quality targets come from `eval_suite.py` on the fixed datasets, run on every rebuild.
+  (`results/traces/`); `experiments/latency.py` aggregates them into p50 and p95.
+- Quality targets come from `evals/suite.py` on the fixed datasets, run on every rebuild.
 - Freshness comes from `/v1/health` (fingerprint vs current source files).
 
 ## Known gap

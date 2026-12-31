@@ -21,9 +21,9 @@ prevented by a check in the pipeline.
 | 8 | `how do I clean up an effect?` (CLI) | Query ambiguity | Top 1 was "How to remove unnecessary Effects"; "clean up" read as "remove"; the cleanup section was not in the top 5 | observed |
 | 9 | `escape-hatches` in the same CLI result | Redundant overview content | Overview page took 2 of 5 slots, repeating content from the pages it summarizes | observed |
 | 10 | `--source page-that-does-not-exist` (CLI) | Empty retrieval | Filter matched no chunks; reported as `EMPTY RETRIEVAL`, exit code 2 | verified |
-| 11 | 65 `fixed` chunks over 254 tokens | Metadata / schema | Would have been silently truncated at embedding; rejected by `validate_chunks.py` | verified |
+| 11 | 65 `fixed` chunks over 254 tokens | Metadata / schema | Would have been silently truncated at embedding; rejected by `index/validate.py` | verified |
 | 12 | 3 `recursive` and 5 `structure` chunks under 8 tokens | Metadata / schema | Likely heading-only chunks; flagged, not rejected | verified |
-| 13 | Index rebuilt with a different chunk count | Stale content | Not observed. `retrieve.py` refuses to run when vectors and chunk records differ in count | guarded |
+| 13 | Index rebuilt with a different chunk count | Stale content | Not observed. `retrieval/dense.py` refuses to run when vectors and chunk records differ in count | guarded |
 
 ## Categories and remediation
 
@@ -43,5 +43,5 @@ prevented by a check in the pipeline.
 ## Notes
 
 - Causes marked "observed" are hypotheses until checked. Each has a test listed in
-  `ERROR_ANALYSIS.md` (node 1) or can be checked by rewording the query in `retrieve.py`.
+  `ERROR_ANALYSIS.md` (node 1) or can be checked by rewording the query in `retrieval/dense.py`.
 - One example can show more than one category (4 is both too fine and an overview page).

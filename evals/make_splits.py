@@ -18,7 +18,7 @@ import json
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from lexical import tokenize
+from react_docs_rag.retrieval.lexical import tokenize
 
 POOL = Path("evals/pool/candidates_v1.jsonl")
 OUTPUT = Path("evals/splits/split_manifest_v1.json")

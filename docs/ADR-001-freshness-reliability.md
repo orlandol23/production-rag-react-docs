@@ -15,8 +15,8 @@ Measured so far: full ingestion of 47 pages takes minutes on this machine; a req
 ### 1. Ingestion cadence
 
 - **Weekly scheduled job, plus on demand** after a known upstream docs release.
-- Steps: `git pull` -> fingerprint compare -> if anything changed: ingest, chunk, `validate_chunks.py`,
-  embed, run `eval_suite.py` -> publish.
+- Steps: `git pull` -> fingerprint compare -> if anything changed: ingest, chunk, `index/validate.py`,
+  embed, run `evals/suite.py` -> publish.
 - **Full rebuild for now.** At 47 pages a rebuild is cheap and avoids incremental bugs.
   Switch to incremental (delete all chunks of a changed or removed page by `source`, then upsert the
   new chunks) when a rebuild stops fitting the cadence.
@@ -37,7 +37,7 @@ Measured so far: full ingestion of 47 pages takes minutes on this machine; a req
 
 - Network steps (`git pull`, model downloads) retry 3 times with backoff.
 - A build is published only if: 0 rejected chunks, 0 structure-drift pages, and the evaluation suite
-  shows no regression against the current baseline (`compare_runs.py` verdict KEEP).
+  shows no regression against the current baseline (`evals/compare_runs.py` verdict KEEP).
 - A failed build keeps the last good version serving and raises an alert. Serving never stops
   because ingestion failed.
 
@@ -54,10 +54,10 @@ unsupported answer -> one strict retry, then abstain.
 |---|---|---|---|---|
 | R1 | LLM (Ollama) down or stuck | No answers | Sources-only degraded mode; systemd restart policy | `/v1/health` llm unreachable; `generator_down` branch in traces |
 | R2 | Stale index after upstream docs change | Confident, cited, outdated answers | Weekly rebuild; version-keyed cache | `/v1/health` freshness counts |
-| R3 | Bad ingest (renamed fields, pages without headings, empty pages) | Silent loss of citations or retrieval quality | Validation and structure gates block publish | `validate_chunks.py`, `ops_checks.py`, eval suite |
+| R3 | Bad ingest (renamed fields, pages without headings, empty pages) | Silent loss of citations or retrieval quality | Validation and structure gates block publish | `index/validate.py`, `index/freshness.py`, eval suite |
 | R4 | Embedding model or dimension change | Old and new vectors mixed, nonsense ranking | Full rebuild into a new version; manifest dimension assertion | Startup refuses mismatched dimensions |
 | R5 | Load spike on a single process | Requests queue behind a 2 to 5 s generation each | Timeouts, rate limit, response cache, streaming; replicas if traffic grows | Latency per stage in traces |
-| R6 | Malicious or misleading text upstream | Injected instructions or false facts in context | Ingest quarantine of instruction-like text; single trusted source repository | `injection_test.py`; quarantine counts at ingest |
+| R6 | Malicious or misleading text upstream | Injected instructions or false facts in context | Ingest quarantine of instruction-like text; single trusted source repository | `evals/injection.py`; quarantine counts at ingest |
 
 ## Consequences
 
