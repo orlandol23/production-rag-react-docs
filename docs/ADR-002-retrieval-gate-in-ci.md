@@ -37,6 +37,16 @@ Every run also measures three known-bad variants: no BM25, no reranker, and an i
 are shifted by one chunk. If the rule accepts any of them, the job fails (exit code 3). A check that
 has never been red proves nothing.
 
+## First run
+
+The baseline file was written from the numbers published in November, not from a CI run. The first
+run on a GitHub runner (2026-12-31, CPU, current library versions) returned the same metrics and the
+same rank for all 32 queries. The published retrieval numbers are reproducible on another machine.
+
+The canaries also showed a blind spot. Shifting every vector by one chunk leaves the page ranking
+untouched, because the neighbouring chunk usually belongs to the same page. Only the chunk-level
+metrics (precision@5, 0.53 to 0.41) and the confidence gate catch it.
+
 ## Consequences
 
 - A pull request that worsens search is blocked without a GPU and without a model provider.

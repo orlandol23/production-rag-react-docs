@@ -135,7 +135,8 @@ Every pull request rebuilds the index from a [pinned commit](evals/corpus.lock.j
 docs and measures retrieval, context and the confidence gate on a CPU runner. The job turns red when
 a metric drops beyond the [regression rule](docs/EVAL_SPEC.md#regression-rule), and it also runs three
 known-bad variants to prove that it can. Generation needs a language model and still runs by hand.
-Decision record: [ADR-002](docs/ADR-002-retrieval-gate-in-ci.md).
+The first run
+reproduced the published retrieval numbers on a second machine, query by query. Decision record: [ADR-002](docs/ADR-002-retrieval-gate-in-ci.md).
 
 ## Repository layout
 
