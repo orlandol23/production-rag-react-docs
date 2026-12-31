@@ -142,6 +142,11 @@ docs/                  reports, ADR, design memo, diagrams, sample traces
 results/               generated evaluation outputs (traces are not committed)
 ```
 
+## License
+
+The code is under the [MIT License](LICENSE). Passages quoted from the React documentation keep
+their own license, described below.
+
 ## Attribution
 
 The corpus is the React documentation from [reactjs/react.dev](https://github.com/reactjs/react.dev),
